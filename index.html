@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Riddhi Chaplot — AI Builder & Product Thinker</title>
+    <meta name="description"
+        content="Portfolio of Riddhi Chaplot — CSE (AI) student at Bennett University. Building at the intersection of AI, product, and impact." />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <!-- LOADER -->
+    <div class="loader" id="loader">
+        <div class="loader-inner">
+            <span>riddhi chaplot</span>
+            <div class="loader-bar"></div>
+        </div>
+    </div>
+
+    <!-- CURSOR -->
+    <div class="cursor-ring" id="cursorRing"></div>
+    <div class="cursor-dot" id="cursorDot"></div>
+
+    <!-- NAV -->
+    <nav class="nav" id="nav">
+        <div class="nav-logo">RC</div>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#journey">Journey</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#leadership">Leadership</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <button class="menu-btn" id="menuBtn" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <!-- MOBILE NAV -->
+    <div class="mobile-nav" id="mobileNav">
+        <a href="#about" class="mob-link">About</a>
+        <a href="#journey" class="mob-link">Journey</a>
+        <a href="#projects" class="mob-link">Projects</a>
+        <a href="#skills" class="mob-link">Skills</a>
+        <a href="#leadership" class="mob-link">Leadership</a>
+        <a href="#contact" class="mob-link">Contact</a>
+    </div>
+
+    <!-- ============ HERO ============ -->
+    <section class="hero section" id="hero">
+        <div class="container" style="max-width: 1200px;">
+            <div class="hero-layout">
+                <div>
+                    <p class="hero-hi">hey, i'm</p>
+                    <h1 class="hero-name">
+                        Riddhi
+                        <span class="last">Chaplot.</span>
+                    </h1>
+                    <p class="hero-desc">
+                        I build <strong>AI-powered systems</strong> and love turning ideas into meaningful products.
+                        3rd year CSE (AI) at Bennett University, currently exploring
+                        <strong>Generative AI</strong>, entrepreneurship, and building things that matter.
+                    </p>
+                    <div class="hero-btns">
+                        <a href="#projects" class="btn btn-fill">My Work ↓</a>
+                        <a href="#contact" class="btn btn-outline">Say Hello</a>
+                    </div>
+                </div>
+                <div class="hero-portrait">
+                    <svg class="ring-text" viewBox="0 0 200 200">
+                        <defs>
+                            <path id="cp" d="M 100,100 m -80,0 a 80,80 0 1,1 160,0 a 80,80 0 1,1 -160,0" />
+                        </defs>
+                        <text>
+                            <textPath href="#cp">AI ENTHUSIAST · BUILDER · DREAMER · CREATOR · </textPath>
+                        </text>
+                    </svg>
+                    <div class="hero-img-wrap">
+                        <img src="hero-photo.jpg" alt="Riddhi Chaplot" />
+                    </div>
+                    <div class="float-tag">Bennett University</div>
+                    <div class="float-tag">AI & ML</div>
+                    <div class="float-tag">Aspiring PM</div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-hint">
+            <span>Scroll</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+
+
+    <!-- ============ ABOUT ============ -->
+    <section class="section" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-img-box reveal">
+                    <div class="about-img">
+                        <img src="about-photo.jpg" alt="Riddhi" />
+                    </div>
+                    <div class="about-scribble">— that's me ✨</div>
+                </div>
+                <div class="about-text">
+                    <span class="sec-label reveal">About Me</span>
+                    <h2 class="sec-heading reveal">Where curiosity<br /><i>meets creation</i></h2>
+                    <div class="sec-line reveal"></div>
+                    <p class="reveal">
+                        Hi, I'm Riddhi, a Computer Science student specializing in Artificial Intelligence,
+                        driven by curiosity and a passion for building technology that solves real-world problems.
+                    </p>
+                    <p class="reveal">
+                        My work revolves around AI, machine learning, and problem solving, where I enjoy
+                        training models, building intelligent applications, and strengthening my foundation
+                        through data structures and algorithms. I'm particularly interested in creating
+                        systems that combine technical depth with real-world impact.
+                    </p>
+                    <p class="reveal">
+                        Beyond coding, I enjoy expressing creativity and connecting with people in different ways.
+                        I was a <strong>Junior Radio Jockey at 94.3 My FM</strong>, which taught me communication,
+                        confidence, and storytelling. I've also competed as a <strong>district-level badminton
+                            player</strong> and a <strong>state-level softball player</strong>, experiences that
+                        shaped my discipline and teamwork.
+                    </p>
+                    <p class="reveal">
+                        Outside of tech and sports, I also love <strong>painting</strong>, which is where
+                        my creativity finds its quiet space.
+                    </p>
+                    <p class="reveal">
+                        I'm currently focused on growing as an AI engineer, building meaningful projects,
+                        and exploring opportunities where technology, creativity, and impact come together.
+                    </p>
+                    <div class="stat-grid reveal">
+                        <div class="stat-card">
+                            <div class="stat-num">4+</div>
+                            <div class="stat-label">AI Projects Shipped</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-num">3rd</div>
+                            <div class="stat-label">Year — CSE (AI)</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-num">1</div>
+                            <div class="stat-label">Year as Club President</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-num">∞</div>
+                            <div class="stat-label">Curiosity Level</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ CINEMATIC PHOTO STRIP ============ -->
+    <div class="photo-strip reveal">
+        <div class="photo-strip-item">
+            <img src="hero-photo.jpg" alt="Riddhi" />
+        </div>
+        <div class="photo-strip-item">
+            <img src="about-photo.jpg" alt="Riddhi" />
+        </div>
+        <div class="photo-strip-item">
+            <img src="Riddhi_profile.jpg" alt="Riddhi" />
+        </div>
+    </div>
+
+    <!-- ============ QUOTE ============ -->
+    <div class="quote-block reveal">
+        <div class="container">
+            <q>The best way to predict the future is to build it.</q>
+            <cite>— my everyday mantra</cite>
+        </div>
+    </div>
+
+    <!-- ============ JOURNEY ============ -->
+    <section class="section" id="journey">
+        <div class="container">
+            <span class="sec-label reveal">My Journey</span>
+            <h2 class="sec-heading reveal">The path <i>so far</i></h2>
+            <div class="sec-line reveal"></div>
+
+            <div class="timeline">
+                <div class="tl-item reveal">
+                    <div class="tl-date">2023 — Present</div>
+                    <div class="tl-role">B.Tech in CSE (AI Specialization)</div>
+                    <div class="tl-org">Bennett University, Greater Noida</div>
+                    <div class="tl-desc">Deep-diving into AI, ML, data structures, and algorithms. Shipping projects
+                        that bridge cutting-edge research with real-world impact.</div>
+                </div>
+                <div class="tl-item reveal">
+                    <div class="tl-date">Aug 2024 — Aug 2025</div>
+                    <div class="tl-role">President, RPA Club</div>
+                    <div class="tl-org">Bennett University</div>
+                    <div class="tl-desc">Led the Robotic Process Automation Club for a full year — organizing workshops,
+                        hackathons, and tech talks. Built a community of automation enthusiasts from the ground up.
+                    </div>
+                </div>
+                <div class="tl-item reveal">
+                    <div class="tl-date">Aug 2024 — Aug 2025</div>
+                    <div class="tl-role">Student Section Representative</div>
+                    <div class="tl-org">IEEE — Bennett University</div>
+                    <div class="tl-desc">Represented the student body in IEEE activities — organizing technical events
+                        and fostering a culture of research and innovation on campus.</div>
+                </div>
+                <div class="tl-item reveal">
+                    <div class="tl-date">Aug 2023 — Aug 2024</div>
+                    <div class="tl-role">Core Member</div>
+                    <div class="tl-org">Google Developer Groups on Campus · AI Society</div>
+                    <div class="tl-desc">Active contributor across GDG and AI Society — organizing developer events,
+                        study jams, and driving technical initiatives.</div>
+                </div>
+                <div class="tl-item reveal">
+                    <div class="tl-date">Currently</div>
+                    <div class="tl-role">Exploring Generative AI</div>
+                    <div class="tl-org">Self-Learning & Building</div>
+                    <div class="tl-desc">Going deep with LLMs, diffusion models, and generative architectures. Building
+                        things that actually ship.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
+    <section class="section" id="projects">
+        <div class="container" style="max-width: 1200px;">
+            <span class="sec-label reveal">Selected Work</span>
+            <h2 class="sec-heading reveal">Things I've <i>built</i></h2>
+            <div class="sec-line reveal"></div>
+
+            <div class="bento">
+                <!-- CoreDump — Large -->
+                <div class="bento-card bc-lg reveal" id="proj-coredump">
+                    <div class="bc-num">01</div>
+                    <div class="bc-label">Featured Project</div>
+                    <h3 class="bc-title">CoreDump — Temporal Semantic Analysis Engine</h3>
+                    <p class="bc-desc">
+                        Watch your codebase evolve, commit by commit. Clones any GitHub repo,
+                        generates CodeBERT embeddings, stores them in Endee Vector DB, and reveals
+                        how code meaning drifts over time. Four interactive lenses — Drift Wave,
+                        Ghost Concepts, Architecture Map, and Health Summary.
+                    </p>
+                    <div class="bc-tags">
+                        <span class="bc-tag">CodeBERT</span>
+                        <span class="bc-tag">UMAP</span>
+                        <span class="bc-tag">Endee Vector DB</span>
+                        <span class="bc-tag">Streamlit</span>
+                        <span class="bc-tag">Plotly</span>
+                        <span class="bc-tag">GitPython</span>
+                    </div>
+                    <a href="https://coredump.onrender.com" target="_blank" class="bc-arrow">↗</a>
+                </div>
+
+                <!-- AI Caption Studio -->
+                <div class="bento-card bc-md reveal" id="proj-caption">
+                    <div class="bc-num">02</div>
+                    <div class="bc-label">CV + NLP</div>
+                    <h3 class="bc-title">AI Caption Studio</h3>
+                    <p class="bc-desc">
+                        Mood-based image captioning with CLIP + GPT-2. 12+ mood styles,
+                        trained on 8K+ pairs, optimized inference under 2 seconds.
+                    </p>
+                    <div class="bc-tags">
+                        <span class="bc-tag">CLIP</span>
+                        <span class="bc-tag">GPT-2</span>
+                        <span class="bc-tag">FastAPI</span>
+                        <span class="bc-tag">Python</span>
+                    </div>
+                    <span class="bc-arrow">↗</span>
+                </div>
+
+                <!-- HypothesisAI -->
+                <div class="bento-card bc-md reveal" id="proj-hypothesis">
+                    <div class="bc-num">03</div>
+                    <div class="bc-label">Research AI</div>
+                    <h3 class="bc-title">HypothesisAI</h3>
+                    <p class="bc-desc">
+                        End-to-end research validation. Statistical modeling meets LLM-powered
+                        interpretation. Automated arXiv literature retrieval, deployed as a public web tool.
+                    </p>
+                    <div class="bc-tags">
+                        <span class="bc-tag">Python</span>
+                        <span class="bc-tag">Streamlit</span>
+                        <span class="bc-tag">LLM APIs</span>
+                        <span class="bc-tag">arXiv</span>
+                    </div>
+                    <span class="bc-arrow">↗</span>
+                </div>
+
+                <!-- StockFlux — Wide -->
+                <div class="bento-card bc-wide reveal" id="proj-stockflux">
+                    <div class="bc-num">04</div>
+                    <div class="bc-label">Financial AI</div>
+                    <h3 class="bc-title">StockFlux — Stock Trend Prediction</h3>
+                    <p class="bc-desc">
+                        Interactive platform with LSTM-powered price prediction. Real-time market data,
+                        RSI, moving averages, and dynamic candlestick dashboards for retail investors.
+                    </p>
+                    <div class="bc-tags">
+                        <span class="bc-tag">Python</span>
+                        <span class="bc-tag">LSTM</span>
+                        <span class="bc-tag">Streamlit</span>
+                        <span class="bc-tag">Financial APIs</span>
+                    </div>
+                    <span class="bc-arrow">↗</span>
+                </div>
+
+                <!-- Currently exploring -->
+                <div class="bento-card bc-sm reveal"
+                    style="display:flex;align-items:center;justify-content:center;text-align:center;">
+                    <div>
+                        <div style="font-size:2rem;margin-bottom:12px;color:var(--maroon-light);">( ^ _ ^ )</div>
+                        <div class="bc-title" style="font-size:1.1rem;">Currently exploring</div>
+                        <p
+                            style="font-family:var(--font-accent);font-size:1.5rem;color:var(--maroon-light);margin-top:6px;">
+                            Gen AI & LLMs
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ SKILLS ============ -->
+    <section class="section" id="skills">
+        <div class="container" style="text-align:center;">
+            <span class="sec-label reveal">Toolkit</span>
+            <h2 class="sec-heading reveal" style="text-align:center;">What I <i>work with</i></h2>
+            <div class="sec-line reveal" style="margin:0 auto 40px;"></div>
+            <div class="skills-wrap reveal">
+                <span class="skill lit">Python</span>
+                <span class="skill">C++</span>
+                <span class="skill lit">Machine Learning</span>
+                <span class="skill">Deep Learning</span>
+                <span class="skill lit">Generative AI</span>
+                <span class="skill">NLP</span>
+                <span class="skill">Computer Vision</span>
+                <span class="skill lit">CLIP</span>
+                <span class="skill">GPT-2</span>
+                <span class="skill">LLM APIs</span>
+                <span class="skill">LSTM</span>
+                <span class="skill lit">FastAPI</span>
+                <span class="skill">Streamlit</span>
+                <span class="skill">Plotly</span>
+                <span class="skill lit">DSA</span>
+                <span class="skill">Git & GitHub</span>
+                <span class="skill">Docker</span>
+                <span class="skill">REST APIs</span>
+                <span class="skill lit">Product Management</span>
+                <span class="skill">Sentence Transformers</span>
+                <span class="skill">UMAP</span>
+                <span class="skill">Statistical Modeling</span>
+                <span class="skill">CodeBERT</span>
+                <span class="skill">Vector Databases</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ INTERESTS ============ -->
+    <section class="section" style="padding-top:0;">
+        <div class="container" style="text-align:center;">
+            <span class="sec-label reveal">beyond the keyboard</span>
+            <div class="interest-row reveal">
+                <div class="interest">
+                    <div class="interest-icon">♪</div>
+                    <div class="interest-name">Radio Jockey</div>
+                </div>
+                <div class="interest">
+                    <div class="interest-icon">◎</div>
+                    <div class="interest-name">Badminton</div>
+                </div>
+                <div class="interest">
+                    <div class="interest-icon">⚾</div>
+                    <div class="interest-name">Softball</div>
+                </div>
+                <div class="interest">
+                    <div class="interest-icon">✿</div>
+                    <div class="interest-name">Painting</div>
+                </div>
+                <div class="interest">
+                    <div class="interest-icon">★</div>
+                    <div class="interest-name">Entrepreneurship</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ LEADERSHIP ============ -->
+    <section class="section" id="leadership">
+        <div class="container">
+            <span class="sec-label reveal">Communities</span>
+            <h2 class="sec-heading reveal">Where I <i>lead & contribute</i></h2>
+            <div class="sec-line reveal"></div>
+            <div class="lead-grid">
+                <div class="lead-card reveal">
+                    <div class="lead-emoji">☆</div>
+                    <div class="lead-role">President</div>
+                    <div class="lead-org">RPA Club — Bennett University</div>
+                    <div class="lead-time">Aug 2024 — Aug 2025</div>
+                    <div class="lead-info">Led the Robotic Process Automation Club — curating workshops, hackathons,
+                        tech talks, and building a community of automation-minded students.</div>
+                </div>
+                <div class="lead-card reveal">
+                    <div class="lead-emoji">⌂</div>
+                    <div class="lead-role">Student Section Representative</div>
+                    <div class="lead-org">IEEE — Bennett University</div>
+                    <div class="lead-time">2024 — Aug 2025</div>
+                    <div class="lead-info">Representing the student body in IEEE activities — organizing technical
+                        events and fostering a culture of research and innovation.</div>
+                </div>
+                <div class="lead-card reveal">
+                    <div class="lead-emoji">△</div>
+                    <div class="lead-role">Core Member</div>
+                    <div class="lead-org">Google Developer Groups on Campus</div>
+                    <div class="lead-time">2023 — Aug 2024</div>
+                    <div class="lead-info">Organized developer events, study jams, and helped bridge the gap between
+                        campus talent and industry skills.</div>
+                </div>
+                <div class="lead-card reveal">
+                    <div class="lead-emoji">◇</div>
+                    <div class="lead-role">Core Member</div>
+                    <div class="lead-org">AI Society — Bennett University</div>
+                    <div class="lead-time">2023 — Aug 2024</div>
+                    <div class="lead-info">Drove AI awareness and hands-on learning on campus — from beginner workshops
+                        to advanced ML project showcases.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section contact" id="contact">
+        <div class="container">
+            <h2 class="contact-heading reveal">Let's create<br /><i>something together.</i></h2>
+            <p class="contact-sub reveal">
+                Actively looking for internships in <strong style="color:var(--maroon-light);">AI</strong> and
+                <strong style="color:var(--maroon-light);">Product Management</strong>.
+                Got something exciting? Let's talk.
+            </p>
+            <div class="contact-links reveal">
+                <a href="mailto:chaplotriddhi05@gmail.com" class="c-link">
+                    <svg viewBox="0 0 24 24">
+                        <rect x="2" y="4" width="20" height="16" rx="2" />
+                        <path d="M22 7l-10 6L2 7" />
+                    </svg>
+                    chaplotriddhi05@gmail.com
+                </a>
+                <a href="https://www.linkedin.com/in/chaplot05" target="_blank" class="c-link">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" />
+                        <rect x="2" y="9" width="4" height="12" />
+                        <circle cx="4" cy="4" r="2" />
+                    </svg>
+                    LinkedIn
+                </a>
+                <a href="https://github.com/Chaplot05" target="_blank" class="c-link">
+                    <svg viewBox="0 0 24 24">
+                        <path
+                            d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+                    </svg>
+                    GitHub
+                </a>
+            </div>
+            <p class="contact-note reveal">✉️ drop me a line — let's make something amazing happen.</p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>designed & built with <span class="heart">♥</span> by riddhi chaplot · 2026</p>
+    </footer>
+
+    <!-- ============ JAVASCRIPT ============ -->
+    <script>
+        // Loader
+        window.addEventListener('load', () => {
+            setTimeout(() => document.getElementById('loader').classList.add('hidden'), 2400);
+        });
+
+        // Ring + Dot cursor
+        const ring = document.getElementById('cursorRing');
+        const dot = document.getElementById('cursorDot');
+        let rx = 0, ry = 0, dx = 0, dy = 0, mx = 0, my = 0;
+
+        document.addEventListener('mousemove', e => {
+            mx = e.clientX;
+            my = e.clientY;
+        });
+
+        function renderCursor() {
+            // Dot follows tightly
+            dx += (mx - dx) * 0.35;
+            dy += (my - dy) * 0.35;
+            dot.style.left = dx + 'px';
+            dot.style.top = dy + 'px';
+
+            // Ring follows with delay
+            rx += (mx - rx) * 0.08;
+            ry += (my - ry) * 0.08;
+            ring.style.left = rx + 'px';
+            ring.style.top = ry + 'px';
+
+            requestAnimationFrame(renderCursor);
+        }
+        renderCursor();
+
+        // Hover expand ring
+        document.querySelectorAll('a, button, .bento-card, .stat-card, .lead-card, .skill, .btn, .c-link').forEach(el => {
+            el.addEventListener('mouseenter', () => ring.classList.add('hover'));
+            el.addEventListener('mouseleave', () => ring.classList.remove('hover'));
+        });
+
+        // Navbar scroll
+        const nav = document.getElementById('nav');
+        window.addEventListener('scroll', () => {
+            nav.classList.toggle('scrolled', window.scrollY > 60);
+        });
+
+        // Mobile menu
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileNav = document.getElementById('mobileNav');
+
+        menuBtn.addEventListener('click', () => {
+            menuBtn.classList.toggle('active');
+            mobileNav.classList.toggle('open');
+            document.body.style.overflow = mobileNav.classList.contains('open') ? 'hidden' : '';
+        });
+
+        document.querySelectorAll('.mob-link').forEach(l => {
+            l.addEventListener('click', () => {
+                menuBtn.classList.remove('active');
+                mobileNav.classList.remove('open');
+                document.body.style.overflow = '';
+            });
+        });
+
+        // Scroll reveal
+        const obs = new IntersectionObserver(entries => {
+            entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('vis'); });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+        document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(a => {
+            a.addEventListener('click', function (e) {
+                e.preventDefault();
+                const t = document.querySelector(this.getAttribute('href'));
+                if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+
+        // Tilt on bento cards
+        document.querySelectorAll('.bento-card').forEach(card => {
+            card.addEventListener('mousemove', e => {
+                const r = card.getBoundingClientRect();
+                const x = (e.clientX - r.left - r.width / 2) / 20;
+                const y = (e.clientY - r.top - r.height / 2) / 20;
+                card.style.transform = `perspective(800px) rotateX(${-y}deg) rotateY(${x}deg) translateY(-4px)`;
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = '';
+            });
+        });
+
+        // Stagger skills
+        const sw = document.querySelector('.skills-wrap');
+        const so = new IntersectionObserver(entries => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    e.target.querySelectorAll('.skill').forEach((s, i) => {
+                        s.style.opacity = '0';
+                        s.style.transform = 'translateY(16px)';
+                        s.style.transition = `all 0.4s ${i * 0.035}s cubic-bezier(0.16, 1, 0.3, 1)`;
+                        setTimeout(() => { s.style.opacity = '1'; s.style.transform = 'translateY(0)'; }, 30);
+                    });
+                    so.unobserve(e.target);
+                }
+            });
+        }, { threshold: 0.25 });
+        if (sw) so.observe(sw);
+
+        // Magnetic buttons
+        document.querySelectorAll('.btn, .c-link').forEach(b => {
+            b.addEventListener('mousemove', e => {
+                const r = b.getBoundingClientRect();
+                const x = e.clientX - r.left - r.width / 2;
+                const y = e.clientY - r.top - r.height / 2;
+                b.style.transform = `translate(${x * 0.15}px, ${y * 0.15}px)`;
+            });
+            b.addEventListener('mouseleave', () => { b.style.transform = ''; });
+        });
+
+        // Counter animation
+        document.querySelectorAll('.stat-card').forEach(card => {
+            const co = new IntersectionObserver(entries => {
+                entries.forEach(e => {
+                    if (e.isIntersecting) {
+                        const el = e.target.querySelector('.stat-num');
+                        const txt = el.textContent;
+                        const n = parseInt(txt);
+                        if (!isNaN(n) && n > 0 && n < 100) {
+                            let c = 0;
+                            const iv = setInterval(() => {
+                                c += Math.max(1, Math.floor(n / 15));
+                                if (c >= n) { c = n; clearInterval(iv); }
+                                el.textContent = c + (txt.includes('+') ? '+' : '');
+                            }, 60);
+                        }
+                        co.unobserve(e.target);
+                    }
+                });
+            }, { threshold: 0.5 });
+            co.observe(card);
+        });
+
+        // Konami code easter egg
+        let kc = [];
+        const ks = [38, 38, 40, 40, 37, 39, 37, 39, 66, 65];
+        document.addEventListener('keydown', e => {
+            kc.push(e.keyCode);
+            kc = kc.slice(-10);
+            if (kc.toString() === ks.toString()) {
+                document.body.style.transition = 'filter 0.8s';
+                document.body.style.filter = 'hue-rotate(180deg)';
+                setTimeout(() => { document.body.style.filter = ''; }, 3000);
+            }
+        });
+
+        console.log('%c✨ Hey curious one! Welcome to the console. — Riddhi', 'color:#b197fc;font-size:14px;');
+    </script>
+</body>
+
+</html>
