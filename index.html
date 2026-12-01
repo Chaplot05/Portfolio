@@ -4,33 +4,52 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Riddhi Chaplot — AI Builder & Product Thinker</title>
+    <title>Riddhi Chaplot — Product Manager · AI Builder</title>
     <meta name="description"
-        content="Portfolio of Riddhi Chaplot — CSE (AI) student at Bennett University. Building at the intersection of AI, product, and impact." />
-    <link rel="stylesheet" href="style.css" />
+        content="PM portfolio of Riddhi Chaplot — shipping products at the intersection of AI, user research, and business impact." />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/cursor.css" />
+    <link rel="stylesheet" href="css/loader.css" />
+    <link rel="stylesheet" href="css/nav.css" />
+    <link rel="stylesheet" href="css/hero.css" />
+    <link rel="stylesheet" href="css/about.css" />
+    <link rel="stylesheet" href="css/journey.css" />
+    <link rel="stylesheet" href="css/projects.css" />
+    <link rel="stylesheet" href="css/skills.css" />
+    <link rel="stylesheet" href="css/leadership.css" />
+    <link rel="stylesheet" href="css/contact.css" />
+    <link rel="stylesheet" href="css/product-thinking.css" />
+    <link rel="stylesheet" href="css/music.css" />
+    <link rel="stylesheet" href="css/footer.css" />
 </head>
 
 <body>
 
+    <!-- READING PROGRESS THREAD -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
     <!-- LOADER -->
     <div class="loader" id="loader">
         <div class="loader-inner">
-            <span>riddhi chaplot</span>
-            <div class="loader-bar"></div>
+            <div class="polaroid-loader" aria-hidden="true">
+                <div class="polaroid-photo"></div>
+            </div>
+            <span class="loader-name">riddhi chaplot</span>
         </div>
     </div>
 
     <!-- CURSOR -->
-    <div class="cursor-ring" id="cursorRing"></div>
+    <div class="cursor-ring" id="cursorRing"><span class="cursor-label" id="cursorLabel"></span></div>
     <div class="cursor-dot" id="cursorDot"></div>
 
     <!-- NAV -->
     <nav class="nav" id="nav">
-        <div class="nav-logo">RC</div>
+        <a href="#hero" class="nav-logo">RC</a>
         <ul class="nav-links">
             <li><a href="#about">About</a></li>
             <li><a href="#journey">Journey</a></li>
             <li><a href="#projects">Projects</a></li>
+            <li><a href="product.html" class="nav-product">Product Portfolio</a></li>
             <li><a href="#skills">Skills</a></li>
             <li><a href="#leadership">Leadership</a></li>
             <li><a href="#contact">Contact</a></li>
@@ -45,6 +64,7 @@
         <a href="#about" class="mob-link">About</a>
         <a href="#journey" class="mob-link">Journey</a>
         <a href="#projects" class="mob-link">Projects</a>
+        <a href="product.html" class="mob-link" style="color: var(--olive);">Product Portfolio</a>
         <a href="#skills" class="mob-link">Skills</a>
         <a href="#leadership" class="mob-link">Leadership</a>
         <a href="#contact" class="mob-link">Contact</a>
@@ -52,105 +72,131 @@
 
     <!-- ============ HERO ============ -->
     <section class="hero section" id="hero">
-        <div class="container" style="max-width: 1200px;">
+        <div class="container" style="max-width: 1280px;">
             <div class="hero-layout">
-                <div>
-                    <p class="hero-hi">hey, i'm</p>
+                <!-- Left: Greeting, Bold Name & CTAs (overlapping left edge of portrait) -->
+                <div class="hero-left">
+                    <p class="hero-hi">hi, i'm</p>
                     <h1 class="hero-name">
                         Riddhi
                         <span class="last">Chaplot.</span>
                     </h1>
-                    <p class="hero-desc">
-                        I build <strong>AI-powered systems</strong> and love turning ideas into meaningful products.
-                        3rd year CSE (AI) at Bennett University, currently exploring
-                        <strong>Generative AI</strong>, entrepreneurship, and building things that matter.
-                    </p>
                     <div class="hero-btns">
-                        <a href="#projects" class="btn btn-fill">My Work ↓</a>
+                        <a href="product.html" class="btn btn-vault">Product Portfolio ↗</a>
+                        <a href="Riddhi_resume.pdf" target="_blank" class="btn btn-fill">Resume</a>
                         <a href="#contact" class="btn btn-outline">Say Hello</a>
                     </div>
                 </div>
+
+                <!-- Center: Soft Blended Portrait -->
                 <div class="hero-portrait">
-                    <svg class="ring-text" viewBox="0 0 200 200">
-                        <defs>
-                            <path id="cp" d="M 100,100 m -80,0 a 80,80 0 1,1 160,0 a 80,80 0 1,1 -160,0" />
-                        </defs>
-                        <text>
-                            <textPath href="#cp">AI ENTHUSIAST · BUILDER · DREAMER · CREATOR · </textPath>
-                        </text>
-                    </svg>
                     <div class="hero-img-wrap">
                         <img src="hero-photo.jpg" alt="Riddhi Chaplot" />
                     </div>
-                    <div class="float-tag">Bennett University</div>
-                    <div class="float-tag">AI & ML</div>
-                    <div class="float-tag">Aspiring PM</div>
+                </div>
+
+                <!-- Right: Personal Summary (overlapping right edge of portrait) -->
+                <div class="hero-right">
+                    <div class="hero-summary">
+                        <p>A CS student specializing in <strong>AI</strong>, with a soft spot for product, problem-solving, and building things that people actually enjoy using.</p>
+                        <p>I've worked across AI-powered products, and love getting involved in everything from understanding user problems to turning ideas into actual experiences. I like working at the intersection of <strong>tech, product, growth, and strategy</strong>.</p>
+                        <p>Outside the tech bubble, I'm usually painting, anchoring, creating content, organizing events, exploring random ideas, or getting a little too invested in a creative side quest.</p>
+                        <p>Basically, I like building things, asking questions, and figuring out what's next.</p>
+                    </div>
                 </div>
             </div>
-        </div>
-        <div class="scroll-hint">
-            <span>Scroll</span>
-            <div class="scroll-line"></div>
         </div>
     </section>
 
 
 
     <!-- ============ ABOUT ============ -->
-    <section class="section" id="about">
+    <section class="section section-blush" id="about">
         <div class="container">
-            <div class="about-grid">
-                <div class="about-img-box reveal">
-                    <div class="about-img">
-                        <img src="about-photo.jpg" alt="Riddhi" />
+            <div class="about-header text-center reveal">
+                <h2 class="sec-heading">me <i>core</i></h2>
+                <div class="sec-line"></div>
+            </div>
+
+            <div class="about-layout reveal">
+                <!-- Left Column -->
+                <div class="about-col about-left">
+                    <div class="about-point">
+                        <!-- To add photos for Point 01, put <img src="photo.jpg" alt="" /> inside each .p-photo -->
+                        <div class="point-polaroids" aria-hidden="true">
+                            <div class="p-card p1"><div class="p-photo"></div></div>
+                            <div class="p-card p2"><div class="p-photo"></div></div>
+                            <div class="p-card p3"><div class="p-photo"></div></div>
+                        </div>
+                        <div class="point-body">
+                            <span class="point-num">01.</span>
+                            <p>Final year CS student who thinks in user stories and builds with AI</p>
+                        </div>
                     </div>
-                    <div class="about-scribble">— that's me ✨</div>
+                    <div class="about-point">
+                        <div class="point-polaroids" aria-hidden="true">
+                            <div class="p-card p1"><div class="p-photo"></div></div>
+                            <div class="p-card p2"><div class="p-photo"></div></div>
+                            <div class="p-card p3"><div class="p-photo"></div></div>
+                        </div>
+                        <div class="point-body">
+                            <span class="point-num">02.</span>
+                            <p>Obsessed with product teardowns — I reverse-engineer why apps succeed</p>
+                        </div>
+                    </div>
+                    <div class="about-point">
+                        <div class="point-polaroids" aria-hidden="true">
+                            <div class="p-card p1"><div class="p-photo"></div></div>
+                            <div class="p-card p2"><div class="p-photo"></div></div>
+                            <div class="p-card p3"><div class="p-photo"></div></div>
+                        </div>
+                        <div class="point-body">
+                            <span class="point-num">03.</span>
+                            <p>Artist, athlete, RJ — diverse perspectives fuel my product intuition</p>
+                        </div>
+                    </div>
                 </div>
-                <div class="about-text">
-                    <span class="sec-label reveal">About Me</span>
-                    <h2 class="sec-heading reveal">Where curiosity<br /><i>meets creation</i></h2>
-                    <div class="sec-line reveal"></div>
-                    <p class="reveal">
-                        Hi, I'm Riddhi, a Computer Science student specializing in Artificial Intelligence,
-                        driven by curiosity and a passion for building technology that solves real-world problems.
-                    </p>
-                    <p class="reveal">
-                        My work revolves around AI, machine learning, and problem solving, where I enjoy
-                        training models, building intelligent applications, and strengthening my foundation
-                        through data structures and algorithms. I'm particularly interested in creating
-                        systems that combine technical depth with real-world impact.
-                    </p>
-                    <p class="reveal">
-                        Beyond coding, I enjoy expressing creativity and connecting with people in different ways.
-                        I was a <strong>Junior Radio Jockey at 94.3 My FM</strong>, which taught me communication,
-                        confidence, and storytelling. I've also competed as a <strong>district-level badminton
-                            player</strong> and a <strong>state-level softball player</strong>, experiences that
-                        shaped my discipline and teamwork.
-                    </p>
-                    <p class="reveal">
-                        Outside of tech and sports, I also love <strong>painting</strong>, which is where
-                        my creativity finds its quiet space.
-                    </p>
-                    <p class="reveal">
-                        I'm currently focused on growing as an AI engineer, building meaningful projects,
-                        and exploring opportunities where technology, creativity, and impact come together.
-                    </p>
-                    <div class="stat-grid reveal">
-                        <div class="stat-card">
-                            <div class="stat-num">4+</div>
-                            <div class="stat-label">AI Projects Shipped</div>
+
+                <!-- Center Circular Image -->
+                <div class="about-img-box">
+                    <div class="about-img">
+                        <img src="riddhi-circle.png" alt="Riddhi Chaplot" />
+                    </div>
+                </div>
+
+                <!-- Right Column -->
+                <div class="about-col about-right">
+                    <div class="about-point">
+                        <div class="point-polaroids" aria-hidden="true">
+                            <div class="p-card p1"><div class="p-photo"></div></div>
+                            <div class="p-card p2"><div class="p-photo"></div></div>
+                            <div class="p-card p3"><div class="p-photo"></div></div>
                         </div>
-                        <div class="stat-card">
-                            <div class="stat-num">3rd</div>
-                            <div class="stat-label">Year — CSE (AI)</div>
+                        <div class="point-body">
+                            <span class="point-num">04.</span>
+                            <p>Thrive in ambiguity — new teams, new constraints, I figure it out fast</p>
                         </div>
-                        <div class="stat-card">
-                            <div class="stat-num">1</div>
-                            <div class="stat-label">Year as Club President</div>
+                    </div>
+                    <div class="about-point">
+                        <div class="point-polaroids" aria-hidden="true">
+                            <div class="p-card p1"><div class="p-photo"></div></div>
+                            <div class="p-card p2"><div class="p-photo"></div></div>
+                            <div class="p-card p3"><div class="p-photo"></div></div>
                         </div>
-                        <div class="stat-card">
-                            <div class="stat-num">∞</div>
-                            <div class="stat-label">Curiosity Level</div>
+                        <div class="point-body">
+                            <span class="point-num">05.</span>
+                            <p>I take full ownership of my work, always see it through</p>
+                        </div>
+                    </div>
+                    <div class="about-point">
+                        <div class="point-polaroids" aria-hidden="true">
+                            <div class="p-card p1"><div class="p-photo"></div></div>
+                            <div class="p-card p2"><div class="p-photo"></div></div>
+                            <div class="p-card p3"><div class="p-photo"></div></div>
+                        </div>
+                        <div class="point-body">
+                            <span class="point-num">06.</span>
+                            <p>0→1 thinker — give me a problem space, I'll ship a solution</p>
                         </div>
                     </div>
                 </div>
@@ -158,170 +204,344 @@
         </div>
     </section>
 
-    <!-- ============ CINEMATIC PHOTO STRIP ============ -->
-    <div class="photo-strip reveal">
-        <div class="photo-strip-item">
-            <img src="hero-photo.jpg" alt="Riddhi" />
-        </div>
-        <div class="photo-strip-item">
-            <img src="about-photo.jpg" alt="Riddhi" />
-        </div>
-        <div class="photo-strip-item">
-            <img src="Riddhi_profile.jpg" alt="Riddhi" />
-        </div>
-    </div>
-
     <!-- ============ QUOTE ============ -->
     <div class="quote-block reveal">
         <div class="container">
-            <q>The best way to predict the future is to build it.</q>
-            <cite>— my everyday mantra</cite>
+            <q>Fall in love with the problem, not the solution.</q>
+            <cite>— Uri Levine, co-founder of Waze</cite>
         </div>
     </div>
 
     <!-- ============ JOURNEY ============ -->
     <section class="section" id="journey">
         <div class="container">
-            <span class="sec-label reveal">My Journey</span>
             <h2 class="sec-heading reveal">The path <i>so far</i></h2>
             <div class="sec-line reveal"></div>
 
-            <div class="timeline">
-                <div class="tl-item reveal">
-                    <div class="tl-date">2023 — Present</div>
-                    <div class="tl-role">B.Tech in CSE (AI Specialization)</div>
-                    <div class="tl-org">Bennett University, Greater Noida</div>
-                    <div class="tl-desc">Deep-diving into AI, ML, data structures, and algorithms. Shipping projects
-                        that bridge cutting-edge research with real-world impact.</div>
-                </div>
-                <div class="tl-item reveal">
-                    <div class="tl-date">Aug 2024 — Aug 2025</div>
-                    <div class="tl-role">President, RPA Club</div>
-                    <div class="tl-org">Bennett University</div>
-                    <div class="tl-desc">Led the Robotic Process Automation Club for a full year — organizing workshops,
-                        hackathons, and tech talks. Built a community of automation enthusiasts from the ground up.
+            <div class="journey-scroll-frame reveal" id="journeyFrame">
+                <div class="journey-scroll" id="journeyScroll">
+                    <div class="journey-path">
+                        <!-- 01: Yardstick Internship (May 2026 — Jul 2026) -->
+                        <div class="path-row">
+                            <div class="path-card is-featured">
+                                <div class="path-tab">
+                                    <span class="path-kind">Internship</span>
+                                    <span class="tl-date">May 2026 — Jul 2026</span>
+                                </div>
+                                <div class="path-body">
+                                    <h3 class="tl-role">Product + AI Engineering Intern</h3>
+                                    <div class="tl-org">Yardstick, Bangalore</div>
+                                    <p class="tl-desc">Drove product research for gingerlabs.ai — defined user personas, mapped competitor landscapes, and engineered embedded AI solutions for SaaS platforms. Bridged product strategy with technical execution.</p>
+                                </div>
+                            </div>
+                            <div class="path-node">01</div>
+                        </div>
+
+                        <!-- 02: RPA Club (Aug 2024 — Aug 2025) -->
+                        <div class="path-row">
+                            <div class="path-node">02</div>
+                            <div class="path-card">
+                                <div class="path-tab">
+                                    <span class="path-kind">Leadership</span>
+                                    <span class="tl-date">Aug 2024 — Aug 2025</span>
+                                </div>
+                                <div class="path-body">
+                                    <h3 class="tl-role">President, RPA Club</h3>
+                                    <div class="tl-org">Bennett University</div>
+                                    <p class="tl-desc">Managed a product roadmap of 12+ events — workshops, hackathons, and tech talks. Ran feedback loops with members to iterate on event quality. Built a community of automation enthusiasts from scratch.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 03: IEEE (Aug 2024 — Aug 2025) -->
+                        <div class="path-row">
+                            <div class="path-card">
+                                <div class="path-tab">
+                                    <span class="path-kind">Leadership</span>
+                                    <span class="tl-date">Aug 2024 — Aug 2025</span>
+                                </div>
+                                <div class="path-body">
+                                    <h3 class="tl-role">Student Section Representative</h3>
+                                    <div class="tl-org">IEEE — Bennett University</div>
+                                    <p class="tl-desc">Represented the student body in IEEE — owned stakeholder communication, organized cross-functional technical events, and drove research culture on campus.</p>
+                                </div>
+                            </div>
+                            <div class="path-node">03</div>
+                        </div>
+
+                        <!-- 04: Education (2023 — Present) -->
+                        <div class="path-row">
+                            <div class="path-node">04</div>
+                            <div class="path-card">
+                                <div class="path-tab">
+                                    <span class="path-kind">Education</span>
+                                    <span class="tl-date">2023 — Present</span>
+                                </div>
+                                <div class="path-body">
+                                    <h3 class="tl-role">B.Tech in CSE (AI Specialization)</h3>
+                                    <div class="tl-org">Bennett University, Greater Noida</div>
+                                    <p class="tl-desc">Deep-diving into AI, ML, and product thinking. Shipping end-to-end projects that bridge user needs with cutting-edge technology.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 05: GDG & AI Society (Aug 2023 — Aug 2024) -->
+                        <div class="path-row">
+                            <div class="path-card">
+                                <div class="path-tab">
+                                    <span class="path-kind">Community</span>
+                                    <span class="tl-date">Aug 2023 — Aug 2024</span>
+                                </div>
+                                <div class="path-body">
+                                    <h3 class="tl-role">Core Member</h3>
+                                    <div class="tl-org">Google Developer Groups on Campus · AI Society</div>
+                                    <p class="tl-desc">Active contributor across GDG and AI Society — organizing developer events, study jams, and bridging campus talent with industry skills.</p>
+                                </div>
+                            </div>
+                            <div class="path-node">05</div>
+                        </div>
                     </div>
-                </div>
-                <div class="tl-item reveal">
-                    <div class="tl-date">Aug 2024 — Aug 2025</div>
-                    <div class="tl-role">Student Section Representative</div>
-                    <div class="tl-org">IEEE — Bennett University</div>
-                    <div class="tl-desc">Represented the student body in IEEE activities — organizing technical events
-                        and fostering a culture of research and innovation on campus.</div>
-                </div>
-                <div class="tl-item reveal">
-                    <div class="tl-date">Aug 2023 — Aug 2024</div>
-                    <div class="tl-role">Core Member</div>
-                    <div class="tl-org">Google Developer Groups on Campus · AI Society</div>
-                    <div class="tl-desc">Active contributor across GDG and AI Society — organizing developer events,
-                        study jams, and driving technical initiatives.</div>
-                </div>
-                <div class="tl-item reveal">
-                    <div class="tl-date">Currently</div>
-                    <div class="tl-role">Exploring Generative AI</div>
-                    <div class="tl-org">Self-Learning & Building</div>
-                    <div class="tl-desc">Going deep with LLMs, diffusion models, and generative architectures. Building
-                        things that actually ship.</div>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- ============ PROJECTS ============ -->
-    <section class="section" id="projects">
-        <div class="container" style="max-width: 1200px;">
-            <span class="sec-label reveal">Selected Work</span>
-            <h2 class="sec-heading reveal">Things I've <i>built</i></h2>
+    <section class="section section-wine-deep" id="projects">
+        <div class="container">
+            <div class="projects-header reveal">
+                <div>
+                    <h2 class="sec-heading">Things I've <i>built</i></h2>
+                    <div class="sec-line" style="margin-bottom: 14px;"></div>
+                    <p class="projects-hint">Click side tapes or use arrows to flip through products</p>
+                </div>
+            </div>
+
+            <div class="cf-stage-wrap reveal">
+                <div class="cf-stage" id="projectsCoverflow">
+                    <!-- 01: CoreDump -->
+                    <article class="cf-card" id="proj-coredump" data-index="0" data-pos="0">
+                        <div class="cf-cassette">
+                            <div class="cf-cassette-top">
+                                <span class="cf-side-label">FEATURED PRODUCT</span>
+                                <span class="cf-track-badge">01 ★</span>
+                            </div>
+                            <div class="cf-tape-window" aria-hidden="true">
+                                <div class="cf-reel"></div>
+                                <div class="cf-tape-bridge"></div>
+                                <div class="cf-reel"></div>
+                            </div>
+                        </div>
+                        <div class="cf-body">
+                            <h3 class="bc-title">CoreDump — Temporal Semantic Analysis Engine</h3>
+                            <div class="bc-problem"><strong>Problem:</strong> Dev teams lose track of how architectural decisions evolve across hundreds of commits.</div>
+                            <p class="bc-desc">
+                                Built end-to-end from user research to deployment. Clones any GitHub repo,
+                                generates CodeBERT embeddings, and reveals semantic drift over time across four interactive lenses.
+                            </p>
+                            <div class="bc-impact"><span>🎯</span> Led 0→1 product development · 4 analysis lenses · Deployed on Render</div>
+                            <div class="bc-tags">
+                                <span class="bc-tag">CodeBERT</span>
+                                <span class="bc-tag">UMAP</span>
+                                <span class="bc-tag">Endee Vector DB</span>
+                                <span class="bc-tag">Streamlit</span>
+                                <span class="bc-tag">Plotly</span>
+                            </div>
+                            <a href="https://coredump.onrender.com" target="_blank" class="bc-arrow" aria-label="Open CoreDump">↗</a>
+                        </div>
+                    </article>
+
+                    <!-- 02: AI Caption Studio -->
+                    <article class="cf-card" id="proj-caption" data-index="1" data-pos="1">
+                        <div class="cf-cassette">
+                            <div class="cf-cassette-top">
+                                <span class="cf-side-label">CV + NLP</span>
+                                <span class="cf-track-badge">02 ★</span>
+                            </div>
+                            <div class="cf-tape-window" aria-hidden="true">
+                                <div class="cf-reel"></div>
+                                <div class="cf-tape-bridge"></div>
+                                <div class="cf-reel"></div>
+                            </div>
+                        </div>
+                        <div class="cf-body">
+                            <h3 class="bc-title">AI Caption Studio</h3>
+                            <div class="bc-problem"><strong>Problem:</strong> Generic image captions miss emotional context and creative nuance.</div>
+                            <p class="bc-desc">
+                                Mood-based image captioning with CLIP + GPT-2. 12+ mood styles,
+                                trained on 8K+ pairs, optimized inference under 2 seconds.
+                            </p>
+                            <div class="bc-impact"><span>🎯</span> 12 mood styles · 8K+ training pairs · Sub-2s inference</div>
+                            <div class="bc-tags">
+                                <span class="bc-tag">CLIP</span>
+                                <span class="bc-tag">GPT-2</span>
+                                <span class="bc-tag">FastAPI</span>
+                                <span class="bc-tag">Python</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 03: HypothesisAI -->
+                    <article class="cf-card" id="proj-hypothesis" data-index="2" data-pos="2">
+                        <div class="cf-cassette">
+                            <div class="cf-cassette-top">
+                                <span class="cf-side-label">RESEARCH AI</span>
+                                <span class="cf-track-badge">03 ★</span>
+                            </div>
+                            <div class="cf-tape-window" aria-hidden="true">
+                                <div class="cf-reel"></div>
+                                <div class="cf-tape-bridge"></div>
+                                <div class="cf-reel"></div>
+                            </div>
+                        </div>
+                        <div class="cf-body">
+                            <h3 class="bc-title">HypothesisAI</h3>
+                            <div class="bc-problem"><strong>Problem:</strong> Researchers spend hours on manual hypothesis validation and literature review.</div>
+                            <p class="bc-desc">
+                                End-to-end research validation tool. Statistical modeling meets LLM-powered
+                                interpretation. Automated arXiv literature retrieval, deployed as a public web tool.
+                            </p>
+                            <div class="bc-impact"><span>🎯</span> Automated validation pipeline · Public deployment · arXiv integration</div>
+                            <div class="bc-tags">
+                                <span class="bc-tag">Python</span>
+                                <span class="bc-tag">Streamlit</span>
+                                <span class="bc-tag">LLM APIs</span>
+                                <span class="bc-tag">arXiv</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 04: StockFlux -->
+                    <article class="cf-card" id="proj-stockflux" data-index="3" data-pos="-2">
+                        <div class="cf-cassette">
+                            <div class="cf-cassette-top">
+                                <span class="cf-side-label">FINANCIAL AI</span>
+                                <span class="cf-track-badge">04 ★</span>
+                            </div>
+                            <div class="cf-tape-window" aria-hidden="true">
+                                <div class="cf-reel"></div>
+                                <div class="cf-tape-bridge"></div>
+                                <div class="cf-reel"></div>
+                            </div>
+                        </div>
+                        <div class="cf-body">
+                            <h3 class="bc-title">StockFlux — Stock Trend Prediction</h3>
+                            <div class="bc-problem"><strong>Problem:</strong> Retail investors are overwhelmed by raw market data and lack actionable signals.</div>
+                            <p class="bc-desc">
+                                Designed for decision simplification — LSTM-powered price prediction with real-time market data,
+                                RSI, moving averages, and dynamic candlestick dashboards.
+                            </p>
+                            <div class="bc-impact"><span>🎯</span> Visual decision dashboards · Real-time data · Retail investor focus</div>
+                            <div class="bc-tags">
+                                <span class="bc-tag">Python</span>
+                                <span class="bc-tag">LSTM</span>
+                                <span class="bc-tag">Streamlit</span>
+                                <span class="bc-tag">Financial APIs</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 05: Currently Exploring -->
+                    <article class="cf-card" data-index="4" data-pos="-1">
+                        <div class="cf-cassette">
+                            <div class="cf-cassette-top">
+                                <span class="cf-side-label">SIDE B · UP NEXT</span>
+                                <span class="cf-track-badge">05 ★</span>
+                            </div>
+                            <div class="cf-tape-window" aria-hidden="true">
+                                <div class="cf-reel"></div>
+                                <div class="cf-tape-bridge"></div>
+                                <div class="cf-reel"></div>
+                            </div>
+                        </div>
+                        <div class="cf-body" style="justify-content:center;align-items:center;text-align:center;">
+                            <div style="font-family:var(--mono);font-size:1.7rem;margin-bottom:14px;color:var(--olive);">( ^ _ ^ )</div>
+                            <h3 class="bc-title" style="font-size:1.2rem;">Currently exploring</h3>
+                            <p style="font-family:var(--serif);font-style:italic;font-size:1.95rem;color:var(--olive-bright);margin:6px 0 14px;">
+                                Gen AI & LLMs
+                            </p>
+                            <p class="bc-desc" style="flex:0;max-width:260px;">
+                                Experimenting with agentic workflows, AI evals, and human-centered 0→1 product experiences.
+                            </p>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Carousel Controls -->
+                <div class="cf-controls">
+                    <button class="cf-btn" id="cfPrev" aria-label="Previous project">←</button>
+                    <div class="cf-dots" id="cfDots">
+                        <button class="cf-dot active" data-index="0">01 CoreDump</button>
+                        <button class="cf-dot" data-index="1">02 Caption</button>
+                        <button class="cf-dot" data-index="2">03 Hypothesis</button>
+                        <button class="cf-dot" data-index="3">04 StockFlux</button>
+                        <button class="cf-dot" data-index="4">05 Next</button>
+                    </div>
+                    <button class="cf-btn" id="cfNext" aria-label="Next project">→</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ PRODUCT THINKING ============ -->
+    <section class="section section-blush" id="product-thinking">
+        <div class="container">
+            <h2 class="sec-heading reveal">How I <i>think</i></h2>
             <div class="sec-line reveal"></div>
 
-            <div class="bento">
-                <!-- CoreDump — Large -->
-                <div class="bento-card bc-lg reveal" id="proj-coredump">
-                    <div class="bc-num">01</div>
-                    <div class="bc-label">Featured Project</div>
-                    <h3 class="bc-title">CoreDump — Temporal Semantic Analysis Engine</h3>
-                    <p class="bc-desc">
-                        Watch your codebase evolve, commit by commit. Clones any GitHub repo,
-                        generates CodeBERT embeddings, stores them in Endee Vector DB, and reveals
-                        how code meaning drifts over time. Four interactive lenses — Drift Wave,
-                        Ghost Concepts, Architecture Map, and Health Summary.
-                    </p>
-                    <div class="bc-tags">
-                        <span class="bc-tag">CodeBERT</span>
-                        <span class="bc-tag">UMAP</span>
-                        <span class="bc-tag">Endee Vector DB</span>
-                        <span class="bc-tag">Streamlit</span>
-                        <span class="bc-tag">Plotly</span>
-                        <span class="bc-tag">GitPython</span>
-                    </div>
-                    <a href="https://coredump.onrender.com" target="_blank" class="bc-arrow">↗</a>
+            <!-- Process Stepper -->
+            <div class="pm-process reveal">
+                <div class="pm-step">
+                    <div class="pm-step-icon">🔍</div>
+                    <div class="pm-step-label">Discover</div>
+                    <div class="pm-step-sub">User Research & Problem Space</div>
                 </div>
-
-                <!-- AI Caption Studio -->
-                <div class="bento-card bc-md reveal" id="proj-caption">
-                    <div class="bc-num">02</div>
-                    <div class="bc-label">CV + NLP</div>
-                    <h3 class="bc-title">AI Caption Studio</h3>
-                    <p class="bc-desc">
-                        Mood-based image captioning with CLIP + GPT-2. 12+ mood styles,
-                        trained on 8K+ pairs, optimized inference under 2 seconds.
-                    </p>
-                    <div class="bc-tags">
-                        <span class="bc-tag">CLIP</span>
-                        <span class="bc-tag">GPT-2</span>
-                        <span class="bc-tag">FastAPI</span>
-                        <span class="bc-tag">Python</span>
-                    </div>
-                    <span class="bc-arrow">↗</span>
+                <div class="pm-step-connector"></div>
+                <div class="pm-step">
+                    <div class="pm-step-icon">🎯</div>
+                    <div class="pm-step-label">Define</div>
+                    <div class="pm-step-sub">PRDs, User Stories & Prioritization</div>
                 </div>
-
-                <!-- HypothesisAI -->
-                <div class="bento-card bc-md reveal" id="proj-hypothesis">
-                    <div class="bc-num">03</div>
-                    <div class="bc-label">Research AI</div>
-                    <h3 class="bc-title">HypothesisAI</h3>
-                    <p class="bc-desc">
-                        End-to-end research validation. Statistical modeling meets LLM-powered
-                        interpretation. Automated arXiv literature retrieval, deployed as a public web tool.
-                    </p>
-                    <div class="bc-tags">
-                        <span class="bc-tag">Python</span>
-                        <span class="bc-tag">Streamlit</span>
-                        <span class="bc-tag">LLM APIs</span>
-                        <span class="bc-tag">arXiv</span>
-                    </div>
-                    <span class="bc-arrow">↗</span>
+                <div class="pm-step-connector"></div>
+                <div class="pm-step">
+                    <div class="pm-step-icon">✏️</div>
+                    <div class="pm-step-label">Design</div>
+                    <div class="pm-step-sub">Wireframes & Prototyping</div>
                 </div>
-
-                <!-- StockFlux — Wide -->
-                <div class="bento-card bc-wide reveal" id="proj-stockflux">
-                    <div class="bc-num">04</div>
-                    <div class="bc-label">Financial AI</div>
-                    <h3 class="bc-title">StockFlux — Stock Trend Prediction</h3>
-                    <p class="bc-desc">
-                        Interactive platform with LSTM-powered price prediction. Real-time market data,
-                        RSI, moving averages, and dynamic candlestick dashboards for retail investors.
-                    </p>
-                    <div class="bc-tags">
-                        <span class="bc-tag">Python</span>
-                        <span class="bc-tag">LSTM</span>
-                        <span class="bc-tag">Streamlit</span>
-                        <span class="bc-tag">Financial APIs</span>
-                    </div>
-                    <span class="bc-arrow">↗</span>
+                <div class="pm-step-connector"></div>
+                <div class="pm-step">
+                    <div class="pm-step-icon">⚒️</div>
+                    <div class="pm-step-label">Build</div>
+                    <div class="pm-step-sub">Ship with Engineering</div>
                 </div>
+                <div class="pm-step-connector"></div>
+                <div class="pm-step">
+                    <div class="pm-step-icon">📊</div>
+                    <div class="pm-step-label">Measure</div>
+                    <div class="pm-step-sub">Analytics, Iterate & Learn</div>
+                </div>
+            </div>
 
-                <!-- Currently exploring -->
-                <div class="bento-card bc-sm reveal"
-                    style="display:flex;align-items:center;justify-content:center;text-align:center;">
-                    <div>
-                        <div style="font-size:2rem;margin-bottom:12px;color:var(--maroon-light);">( ^ _ ^ )</div>
-                        <div class="bc-title" style="font-size:1.1rem;">Currently exploring</div>
-                        <p
-                            style="font-family:var(--font-accent);font-size:1.5rem;color:var(--maroon-light);margin-top:6px;">
-                            Gen AI & LLMs
-                        </p>
-                    </div>
+            <!-- Product Teardowns -->
+            <h3 class="pt-sub-heading reveal">Product Teardowns</h3>
+            <div class="teardown-grid">
+                <div class="teardown-card reveal">
+                    <div class="td-icon">🚲</div>
+                    <h4 class="td-product">Swiggy’s Onboarding Flow</h4>
+                    <p class="td-insight">Swiggy reduces time-to-first-order by auto-detecting location and showing hyper-local restaurants within 3 taps. The genius is in what they <em>remove</em> — no sign-up wall before browsing.</p>
+                    <div class="td-takeaway"><strong>Key Insight:</strong> Reduce friction before value delivery. Let users experience the product before asking for commitment.</div>
+                </div>
+                <div class="teardown-card reveal">
+                    <div class="td-icon">📝</div>
+                    <h4 class="td-product">Notion’s Pricing Strategy</h4>
+                    <p class="td-insight">Notion’s free tier is generous enough to create power users, but team collaboration is the wedge that drives upgrades. The pricing page itself is a masterclass in value anchoring.</p>
+                    <div class="td-takeaway"><strong>Key Insight:</strong> Free-to-paid conversion works best when the upgrade unlocks collaboration, not just features.</div>
+                </div>
+                <div class="teardown-card reveal">
+                    <div class="td-icon">💳</div>
+                    <h4 class="td-product">CRED’s Gamification Loop</h4>
+                    <p class="td-insight">CRED turns the boring act of bill payment into a dopamine hit — scratch cards, coins, and exclusive rewards. They’ve built a habit loop around a traditionally low-engagement action.</p>
+                    <div class="td-takeaway"><strong>Key Insight:</strong> Gamification works when the reward feels earned and the core action becomes the trigger for the next loop.</div>
                 </div>
             </div>
         </div>
@@ -330,34 +550,56 @@
     <!-- ============ SKILLS ============ -->
     <section class="section" id="skills">
         <div class="container" style="text-align:center;">
-            <span class="sec-label reveal">Toolkit</span>
             <h2 class="sec-heading reveal" style="text-align:center;">What I <i>work with</i></h2>
             <div class="sec-line reveal" style="margin:0 auto 40px;"></div>
-            <div class="skills-wrap reveal">
-                <span class="skill lit">Python</span>
-                <span class="skill">C++</span>
-                <span class="skill lit">Machine Learning</span>
-                <span class="skill">Deep Learning</span>
-                <span class="skill lit">Generative AI</span>
-                <span class="skill">NLP</span>
-                <span class="skill">Computer Vision</span>
-                <span class="skill lit">CLIP</span>
-                <span class="skill">GPT-2</span>
-                <span class="skill">LLM APIs</span>
-                <span class="skill">LSTM</span>
-                <span class="skill lit">FastAPI</span>
-                <span class="skill">Streamlit</span>
-                <span class="skill">Plotly</span>
-                <span class="skill lit">DSA</span>
-                <span class="skill">Git & GitHub</span>
-                <span class="skill">Docker</span>
-                <span class="skill">REST APIs</span>
-                <span class="skill lit">Product Management</span>
-                <span class="skill">Sentence Transformers</span>
-                <span class="skill">UMAP</span>
-                <span class="skill">Statistical Modeling</span>
-                <span class="skill">CodeBERT</span>
-                <span class="skill">Vector Databases</span>
+
+            <div class="skills-categorized reveal">
+                <div class="skill-category">
+                    <div class="skill-cat-label">🎯 Product</div>
+                    <div class="skill-cat-tags">
+                        <span class="skill lit">User Research</span>
+                        <span class="skill lit">PRDs</span>
+                        <span class="skill">Wireframing</span>
+                        <span class="skill">Roadmapping</span>
+                        <span class="skill">Prioritization</span>
+                        <span class="skill">Product Analytics</span>
+                        <span class="skill">Competitive Analysis</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <div class="skill-cat-label">🤖 AI / Tech</div>
+                    <div class="skill-cat-tags">
+                        <span class="skill lit">Python</span>
+                        <span class="skill lit">Machine Learning</span>
+                        <span class="skill">Deep Learning</span>
+                        <span class="skill lit">Generative AI</span>
+                        <span class="skill">NLP</span>
+                        <span class="skill">Computer Vision</span>
+                        <span class="skill">LLM APIs</span>
+                        <span class="skill">Vector Databases</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <div class="skill-cat-label">📊 Analytics</div>
+                    <div class="skill-cat-tags">
+                        <span class="skill">Statistical Modeling</span>
+                        <span class="skill">Plotly</span>
+                        <span class="skill">Data Visualization</span>
+                        <span class="skill">A/B Testing</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <div class="skill-cat-label">🛠️ Tools</div>
+                    <div class="skill-cat-tags">
+                        <span class="skill">Figma</span>
+                        <span class="skill">Notion</span>
+                        <span class="skill">Git & GitHub</span>
+                        <span class="skill">Streamlit</span>
+                        <span class="skill">FastAPI</span>
+                        <span class="skill">Docker</span>
+                        <span class="skill">REST APIs</span>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -365,7 +607,6 @@
     <!-- ============ INTERESTS ============ -->
     <section class="section" style="padding-top:0;">
         <div class="container" style="text-align:center;">
-            <span class="sec-label reveal">beyond the keyboard</span>
             <div class="interest-row reveal">
                 <div class="interest">
                     <div class="interest-icon">♪</div>
@@ -392,9 +633,8 @@
     </section>
 
     <!-- ============ LEADERSHIP ============ -->
-    <section class="section" id="leadership">
+    <section class="section section-wine-deep" id="leadership">
         <div class="container">
-            <span class="sec-label reveal">Communities</span>
             <h2 class="sec-heading reveal">Where I <i>lead & contribute</i></h2>
             <div class="sec-line reveal"></div>
             <div class="lead-grid">
@@ -403,32 +643,28 @@
                     <div class="lead-role">President</div>
                     <div class="lead-org">RPA Club — Bennett University</div>
                     <div class="lead-time">Aug 2024 — Aug 2025</div>
-                    <div class="lead-info">Led the Robotic Process Automation Club — curating workshops, hackathons,
-                        tech talks, and building a community of automation-minded students.</div>
+                    <div class="lead-info">Managed a product roadmap of 12+ events — workshops, hackathons, and tech talks. Ran user feedback surveys to iterate on event quality and drove community growth from the ground up.</div>
                 </div>
                 <div class="lead-card reveal">
                     <div class="lead-emoji">⌂</div>
                     <div class="lead-role">Student Section Representative</div>
                     <div class="lead-org">IEEE — Bennett University</div>
                     <div class="lead-time">2024 — Aug 2025</div>
-                    <div class="lead-info">Representing the student body in IEEE activities — organizing technical
-                        events and fostering a culture of research and innovation.</div>
+                    <div class="lead-info">Owned stakeholder communication between students and IEEE leadership. Organized cross-functional technical events and fostered a culture of research and innovation.</div>
                 </div>
                 <div class="lead-card reveal">
                     <div class="lead-emoji">△</div>
                     <div class="lead-role">Core Member</div>
                     <div class="lead-org">Google Developer Groups on Campus</div>
                     <div class="lead-time">2023 — Aug 2024</div>
-                    <div class="lead-info">Organized developer events, study jams, and helped bridge the gap between
-                        campus talent and industry skills.</div>
+                    <div class="lead-info">Organized developer events and study jams — bridging the gap between campus talent and industry skills through hands-on learning experiences.</div>
                 </div>
                 <div class="lead-card reveal">
                     <div class="lead-emoji">◇</div>
                     <div class="lead-role">Core Member</div>
                     <div class="lead-org">AI Society — Bennett University</div>
                     <div class="lead-time">2023 — Aug 2024</div>
-                    <div class="lead-info">Drove AI awareness and hands-on learning on campus — from beginner workshops
-                        to advanced ML project showcases.</div>
+                    <div class="lead-info">Drove AI awareness and hands-on learning on campus — from beginner workshops to advanced ML project showcases. Helped shape the community’s direction and programming.</div>
                 </div>
             </div>
         </div>
@@ -437,10 +673,10 @@
     <!-- ============ CONTACT ============ -->
     <section class="section contact" id="contact">
         <div class="container">
-            <h2 class="contact-heading reveal">Let's create<br /><i>something together.</i></h2>
+            <h2 class="contact-heading reveal">Let's build<br /><i>something users love.</i></h2>
             <p class="contact-sub reveal">
-                Actively looking for internships in <strong style="color:var(--maroon-light);">AI</strong> and
-                <strong style="color:var(--maroon-light);">Product Management</strong>.
+                Looking for <strong>Product Management</strong> roles
+                where I can combine user empathy with technical depth.
                 Got something exciting? Let's talk.
             </p>
             <div class="contact-links reveal">
@@ -471,6 +707,33 @@
         </div>
     </section>
 
+    <!-- FLOATING SPOTIFY VIBE PLAYER -->
+    <div class="vibe-player" id="vibePlayer">
+        <div class="vibe-disc" id="vibeDisc" title="Click to Play/Pause Vibe Track"></div>
+        <div class="vibe-waves">
+            <span class="vibe-wave-bar"></span>
+            <span class="vibe-wave-bar"></span>
+            <span class="vibe-wave-bar"></span>
+        </div>
+        <div class="vibe-info">
+            <span class="vibe-title">Midnight Focus <span style="font-size:0.6rem;">🎧</span></span>
+            <span class="vibe-artist">Lofi Study Chill · Riddhi's Mix</span>
+        </div>
+        <button class="vibe-btn" id="vibeToggleBtn" aria-label="Toggle Play">
+            <svg id="vibeIconPlay" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+            <svg id="vibeIconPause" viewBox="0 0 24 24" style="display:none;"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
+        </button>
+        <a href="https://open.spotify.com" target="_blank" class="spotify-pill" title="Open in Spotify">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+            Spotify
+        </a>
+    </div>
+
+    <!-- AUDIO ELEMENT (Chill Royalty-Free Lo-Fi Stream) -->
+    <audio id="vibeAudio" preload="none" loop>
+        <source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=lofi-study-112191.mp3" type="audio/mpeg">
+    </audio>
+
     <!-- FOOTER -->
     <footer class="footer">
         <p>designed & built with <span class="heart">♥</span> by riddhi chaplot · 2026</p>
@@ -480,47 +743,260 @@
     <script>
         // Loader
         window.addEventListener('load', () => {
-            setTimeout(() => document.getElementById('loader').classList.add('hidden'), 2400);
+            setTimeout(() => document.getElementById('loader').classList.add('hidden'), 950);
         });
 
-        // Ring + Dot cursor
+        // Floating Vibe / Spotify Player
+        const vibePlayer = document.getElementById('vibePlayer');
+        const vibeAudio = document.getElementById('vibeAudio');
+        const vibeToggleBtn = document.getElementById('vibeToggleBtn');
+        const vibeDisc = document.getElementById('vibeDisc');
+        const vibeIconPlay = document.getElementById('vibeIconPlay');
+        const vibeIconPause = document.getElementById('vibeIconPause');
+
+        function toggleVibe() {
+            if (vibeAudio.paused) {
+                vibeAudio.play().then(() => {
+                    vibePlayer.classList.add('is-playing');
+                    vibeIconPlay.style.display = 'none';
+                    vibeIconPause.style.display = 'block';
+                }).catch(err => {
+                    console.log('Playback requires user gesture or network', err);
+                });
+            } else {
+                vibeAudio.pause();
+                vibePlayer.classList.remove('is-playing');
+                vibeIconPlay.style.display = 'block';
+                vibeIconPause.style.display = 'none';
+            }
+        }
+
+        vibeToggleBtn.addEventListener('click', toggleVibe);
+        vibeDisc.addEventListener('click', toggleVibe);
+
+        // Velocity-aware Morphing Cursor + Context Pills + Click Ripple
         const ring = document.getElementById('cursorRing');
         const dot = document.getElementById('cursorDot');
-        let rx = 0, ry = 0, dx = 0, dy = 0, mx = 0, my = 0;
+        const cursorLabel = document.getElementById('cursorLabel');
+        const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-        document.addEventListener('mousemove', e => {
-            mx = e.clientX;
-            my = e.clientY;
-        });
+        if (isFinePointer && ring && dot) {
+            let rx = window.innerWidth / 2, ry = window.innerHeight / 2;
+            let dx = rx, dy = ry, mx = rx, my = ry;
+            let cursorActive = false;
 
-        function renderCursor() {
-            // Dot follows tightly
-            dx += (mx - dx) * 0.35;
-            dy += (my - dy) * 0.35;
-            dot.style.left = dx + 'px';
-            dot.style.top = dy + 'px';
+            document.addEventListener('mousemove', e => {
+                mx = e.clientX;
+                my = e.clientY;
+                if (!cursorActive) {
+                    cursorActive = true;
+                    document.body.classList.add('has-custom-cursor');
+                    ring.classList.add('visible');
+                    dot.classList.add('visible');
+                }
+            });
 
-            // Ring follows with delay
-            rx += (mx - rx) * 0.08;
-            ry += (my - ry) * 0.08;
-            ring.style.left = rx + 'px';
-            ring.style.top = ry + 'px';
+            document.addEventListener('mouseleave', () => {
+                ring.classList.remove('visible');
+                dot.classList.remove('visible');
+                cursorActive = false;
+            });
 
-            requestAnimationFrame(renderCursor);
+            document.addEventListener('mousedown', e => {
+                ring.classList.add('clicking');
+                dot.classList.add('clicking');
+                const ripple = document.createElement('div');
+                ripple.className = 'cursor-ripple';
+                ripple.style.left = e.clientX + 'px';
+                ripple.style.top = e.clientY + 'px';
+                document.body.appendChild(ripple);
+                setTimeout(() => ripple.remove(), 500);
+            });
+
+            document.addEventListener('mouseup', () => {
+                ring.classList.remove('clicking');
+                dot.classList.remove('clicking');
+            });
+
+            function renderCursor() {
+                dx += (mx - dx) * 0.42;
+                dy += (my - dy) * 0.42;
+                dot.style.left = dx + 'px';
+                dot.style.top = dy + 'px';
+
+                const vx = mx - rx;
+                const vy = my - ry;
+                rx += vx * 0.14;
+                ry += vy * 0.14;
+                ring.style.left = rx + 'px';
+                ring.style.top = ry + 'px';
+
+                if (!ring.classList.contains('has-label') && !ring.classList.contains('clicking')) {
+                    const speed = Math.min(Math.hypot(vx, vy), 45);
+                    const stretch = 1 + (speed / 45) * 0.35;
+                    const squash = 1 - (speed / 45) * 0.18;
+                    const angle = Math.atan2(vy, vx) * (180 / Math.PI);
+                    ring.style.transform = `translate(-50%, -50%) rotate(${angle}deg) scale(${stretch}, ${squash})`;
+                } else if (!ring.classList.contains('clicking')) {
+                    ring.style.transform = 'translate(-50%, -50%)';
+                }
+
+                requestAnimationFrame(renderCursor);
+            }
+            renderCursor();
+
+            function setCursorLabel(text) {
+                if (text) {
+                    cursorLabel.textContent = text;
+                    ring.classList.add('has-label');
+                    ring.classList.remove('hover');
+                    dot.classList.add('hidden-dot');
+                } else {
+                    ring.classList.remove('has-label');
+                    dot.classList.remove('hidden-dot');
+                }
+            }
+
+            // Contextual pills on rich elements
+            const labelMap = [
+                { sel: '.bc-arrow', label: 'LIVE ↗' },
+                { sel: '.teardown-card', label: 'INSIGHT' },
+                { sel: '.vibe-player', label: 'VIBE ♪' },
+                { sel: '.btn-vault', label: 'EXPLORE ↗' },
+                { sel: '.c-link', label: 'CONNECT ↗' }
+            ];
+
+            labelMap.forEach(({ sel, label }) => {
+                document.querySelectorAll(sel).forEach(el => {
+                    el.addEventListener('mouseenter', () => setCursorLabel(label));
+                    el.addEventListener('mouseleave', () => setCursorLabel(''));
+                });
+            });
+
+            // Standard ring expand for links & buttons
+            document.querySelectorAll('a:not(.btn-vault):not(.c-link):not(.bc-arrow), button, .lead-card, .skill, .btn:not(.btn-vault), .pm-step, .skill-category, .cf-card, .path-card').forEach(el => {
+                el.addEventListener('mouseenter', () => {
+                    if (!ring.classList.contains('has-label')) ring.classList.add('hover');
+                });
+                el.addEventListener('mouseleave', () => ring.classList.remove('hover'));
+            });
         }
-        renderCursor();
 
-        // Hover expand ring
-        document.querySelectorAll('a, button, .bento-card, .stat-card, .lead-card, .skill, .btn, .c-link').forEach(el => {
-            el.addEventListener('mouseenter', () => ring.classList.add('hover'));
-            el.addEventListener('mouseleave', () => ring.classList.remove('hover'));
+        // Projects 3D Cassette Coverflow
+        const cfCards = Array.from(document.querySelectorAll('#projectsCoverflow .cf-card'));
+        const cfDots = Array.from(document.querySelectorAll('#cfDots .cf-dot'));
+        const cfPrev = document.getElementById('cfPrev');
+        const cfNext = document.getElementById('cfNext');
+        const cfStage = document.getElementById('projectsCoverflow');
+        let cfActive = 0;
+
+        function updateCoverflow(idx) {
+            const total = cfCards.length;
+            if (!total) return;
+            cfActive = ((idx % total) + total) % total;
+
+            cfCards.forEach((card, i) => {
+                let offset = (i - cfActive + total) % total;
+                if (offset > Math.floor(total / 2)) offset -= total;
+                card.setAttribute('data-pos', String(offset));
+            });
+
+            cfDots.forEach((dotEl, i) => {
+                dotEl.classList.toggle('active', i === cfActive);
+            });
+        }
+
+        cfCards.forEach((card, i) => {
+            card.addEventListener('click', () => {
+                if (i !== cfActive) updateCoverflow(i);
+            });
         });
 
-        // Navbar scroll
+        cfDots.forEach((dotEl, i) => {
+            dotEl.addEventListener('click', () => updateCoverflow(i));
+        });
+
+        if (cfPrev) cfPrev.addEventListener('click', () => updateCoverflow(cfActive - 1));
+        if (cfNext) cfNext.addEventListener('click', () => updateCoverflow(cfActive + 1));
+
+        // Touch swipe support for Coverflow
+        if (cfStage) {
+            let touchStartX = 0;
+            cfStage.addEventListener('touchstart', e => {
+                touchStartX = e.changedTouches[0].clientX;
+            }, { passive: true });
+            cfStage.addEventListener('touchend', e => {
+                const dxSwipe = e.changedTouches[0].clientX - touchStartX;
+                if (Math.abs(dxSwipe) > 40) {
+                    updateCoverflow(cfActive + (dxSwipe < 0 ? 1 : -1));
+                }
+            }, { passive: true });
+        }
+
+        updateCoverflow(0);
+
+        // Journey internal scroll fade indicator (hands off naturally to page scroll at ends)
+        const journeyScroll = document.getElementById('journeyScroll');
+        const journeyFrame = document.getElementById('journeyFrame');
+        if (journeyScroll && journeyFrame) {
+            journeyScroll.addEventListener('scroll', () => {
+                const top = journeyScroll.scrollTop;
+                const atEnd = top + journeyScroll.clientHeight >= journeyScroll.scrollHeight - 12;
+                journeyFrame.classList.toggle('is-scrolled', top > 12);
+                journeyFrame.classList.toggle('at-bottom', atEnd);
+            }, { passive: true });
+        }
+
+        // Me Core: tap/click support so 3 Polaroids fan out on touch devices too
+        const aboutPoints = document.querySelectorAll('.about-point');
+        aboutPoints.forEach(pt => {
+            pt.addEventListener('click', e => {
+                e.stopPropagation();
+                const wasActive = pt.classList.contains('active');
+                aboutPoints.forEach(p => p.classList.remove('active'));
+                if (!wasActive) pt.classList.add('active');
+            });
+        });
+        document.addEventListener('click', () => {
+            aboutPoints.forEach(p => p.classList.remove('active'));
+        });
+
+        // Navbar scroll + Adaptive Blush blending + Reading Progress Thread + Active section link
         const nav = document.getElementById('nav');
-        window.addEventListener('scroll', () => {
-            nav.classList.toggle('scrolled', window.scrollY > 60);
-        });
+        const scrollProgress = document.getElementById('scrollProgress');
+        const navSectionLinks = document.querySelectorAll('.nav-links a[href^="#"]');
+        const trackedSections = Array.from(navSectionLinks)
+            .map(a => document.querySelector(a.getAttribute('href')))
+            .filter(Boolean);
+        const blushBands = Array.from(document.querySelectorAll('.section-blush, .quote-block, .contact'));
+
+        function updateNavState() {
+            const y = window.scrollY;
+            nav.classList.toggle('scrolled', y > 40);
+
+            const navY = y + 32;
+            const overBlush = blushBands.some(el => navY >= el.offsetTop && navY < el.offsetTop + el.offsetHeight);
+            nav.classList.toggle('nav-blush', overBlush);
+
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            if (docHeight > 0 && scrollProgress) {
+                scrollProgress.style.width = Math.min(100, (y / docHeight) * 100) + '%';
+            }
+
+            let currentId = '';
+            trackedSections.forEach(sec => {
+                if (y >= sec.offsetTop - 200) {
+                    currentId = '#' + sec.id;
+                }
+            });
+            navSectionLinks.forEach(link => {
+                link.classList.toggle('active', link.getAttribute('href') === currentId);
+            });
+        }
+
+        window.addEventListener('scroll', updateNavState, { passive: true });
+        window.addEventListener('resize', updateNavState, { passive: true });
+        updateNavState();
 
         // Mobile menu
         const menuBtn = document.getElementById('menuBtn');
@@ -556,34 +1032,21 @@
             });
         });
 
-        // Tilt on bento cards
-        document.querySelectorAll('.bento-card').forEach(card => {
-            card.addEventListener('mousemove', e => {
-                const r = card.getBoundingClientRect();
-                const x = (e.clientX - r.left - r.width / 2) / 20;
-                const y = (e.clientY - r.top - r.height / 2) / 20;
-                card.style.transform = `perspective(800px) rotateX(${-y}deg) rotateY(${x}deg) translateY(-4px)`;
-            });
-            card.addEventListener('mouseleave', () => {
-                card.style.transform = '';
-            });
-        });
-
         // Stagger skills
-        const sw = document.querySelector('.skills-wrap');
+        const sw = document.querySelector('.skills-categorized');
         const so = new IntersectionObserver(entries => {
             entries.forEach(e => {
                 if (e.isIntersecting) {
                     e.target.querySelectorAll('.skill').forEach((s, i) => {
                         s.style.opacity = '0';
-                        s.style.transform = 'translateY(16px)';
-                        s.style.transition = `all 0.4s ${i * 0.035}s cubic-bezier(0.16, 1, 0.3, 1)`;
+                        s.style.transform = 'translateY(14px)';
+                        s.style.transition = `all 0.4s ${i * 0.025}s cubic-bezier(0.16, 1, 0.3, 1)`;
                         setTimeout(() => { s.style.opacity = '1'; s.style.transform = 'translateY(0)'; }, 30);
                     });
                     so.unobserve(e.target);
                 }
             });
-        }, { threshold: 0.25 });
+        }, { threshold: 0.2 });
         if (sw) so.observe(sw);
 
         // Magnetic buttons

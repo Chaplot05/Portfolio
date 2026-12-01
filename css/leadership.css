@@ -1,0 +1,87 @@
+/* ============================================================
+   LEADERSHIP & COMMUNITY — Deep Wine Room
+   ============================================================ */
+.lead-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-top: 40px;
+}
+
+.lead-card {
+    background: var(--wine);
+    border: 1px solid var(--blush-border);
+    border-radius: 16px;
+    padding: 28px;
+    transition: all 0.4s var(--ease);
+    position: relative;
+    overflow: hidden;
+}
+
+.lead-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--olive);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.5s var(--ease);
+}
+
+.lead-card:hover {
+    border-color: var(--olive);
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(15, 0, 4, 0.4);
+}
+
+.lead-card:hover::before {
+    transform: scaleX(1);
+}
+
+.lead-emoji {
+    font-size: 1.4rem;
+    margin-bottom: 14px;
+    color: var(--olive);
+    font-weight: 700;
+}
+
+.lead-role {
+    font-family: var(--display);
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--blush);
+    margin-bottom: 6px;
+    letter-spacing: -0.01em;
+}
+
+.lead-org {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--olive-bright);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 8px;
+}
+
+.lead-time {
+    font-family: var(--mono);
+    font-weight: 400;
+    font-size: 0.74rem;
+    color: var(--blush-muted);
+    margin-bottom: 14px;
+}
+
+.lead-info {
+    font-size: 0.88rem;
+    color: var(--blush-soft);
+    line-height: 1.65;
+}
+
+@media (max-width: 768px) {
+    .lead-grid {
+        grid-template-columns: 1fr;
+    }
+}

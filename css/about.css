@@ -1,0 +1,328 @@
+/* ============================================================
+   ABOUT SECTION — Blush Pink Editorial Band + Polaroid Hover
+   ============================================================ */
+
+#about .container {
+    max-width: 1260px;
+}
+
+.about-header {
+    text-align: center;
+    margin-bottom: 76px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.about-header .sec-line {
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 0;
+}
+
+/* About Layout */
+.about-layout {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 48px;
+    align-items: center;
+    justify-content: center;
+}
+
+.about-col {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    width: 100%;
+}
+
+.about-left {
+    text-align: right;
+}
+
+.about-right {
+    text-align: left;
+}
+
+.about-left .about-point {
+    margin-left: auto;
+    max-width: 460px;
+    width: 100%;
+}
+
+.about-right .about-point {
+    margin-right: auto;
+    max-width: 460px;
+    width: 100%;
+}
+
+/* Point Wrapper & Stacking Context */
+.about-point {
+    position: relative;
+    z-index: 1;
+    cursor: pointer;
+    transition: z-index 0s;
+}
+
+.about-point:hover,
+.about-point.active {
+    z-index: 25;
+}
+
+.point-body {
+    position: relative;
+    z-index: 2;
+    background: rgba(255, 255, 255, 0.38);
+    border: 1px solid rgba(95, 5, 28, 0.14);
+    border-radius: 14px;
+    padding: 20px 24px;
+    transition: all 0.35s var(--ease);
+    text-align: left;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.point-num {
+    font-family: var(--mono);
+    font-weight: 700;
+    font-size: 0.78rem;
+    color: var(--wine-dark);
+    background: var(--olive);
+    padding: 3px 8px;
+    border-radius: 6px;
+    line-height: 1.4;
+    flex-shrink: 0;
+    margin-top: 2px;
+    transition: transform 0.3s var(--ease);
+}
+
+.about-point:hover .point-num,
+.about-point.active .point-num {
+    transform: scale(1.06);
+}
+
+.about-left .about-point:hover .point-body,
+.about-left .about-point.active .point-body {
+    border-color: var(--wine);
+    background: rgba(255, 241, 238, 0.86);
+    transform: translateX(-6px);
+    box-shadow: 0 12px 32px rgba(95, 5, 28, 0.14);
+}
+
+.about-right .about-point:hover .point-body,
+.about-right .about-point.active .point-body {
+    border-color: var(--wine);
+    background: rgba(255, 241, 238, 0.86);
+    transform: translateX(6px);
+    box-shadow: 0 12px 32px rgba(95, 5, 28, 0.14);
+}
+
+.about-point p {
+    font-size: 0.98rem;
+    font-weight: 500;
+    color: var(--wine);
+    line-height: 1.55;
+    margin-bottom: 0;
+}
+
+/* ============================================================
+   3 POLAROIDS IN BG PER POINT
+   ============================================================ */
+.point-polaroids {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.p-card {
+    position: absolute;
+    width: 86px;
+    height: 104px;
+    background: #FFF8F6;
+    padding: 6px 6px 18px;
+    border-radius: 4px;
+    border: 1px solid rgba(95, 5, 28, 0.12);
+    box-shadow: 0 14px 30px rgba(43, 2, 12, 0.24);
+    opacity: 0;
+    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease;
+    will-change: transform, opacity;
+}
+
+.p-card.p1 {
+    left: 22px;
+    top: -12px;
+    transform: translateY(20px) scale(0.7) rotate(0deg);
+    transition-delay: 0s;
+}
+
+.p-card.p2 {
+    left: 50%;
+    top: -18px;
+    transform: translateX(-50%) translateY(22px) scale(0.7) rotate(0deg);
+    transition-delay: 0.05s;
+}
+
+.p-card.p3 {
+    right: 22px;
+    top: -12px;
+    transform: translateY(20px) scale(0.7) rotate(0deg);
+    transition-delay: 0.1s;
+}
+
+/* Fan out smoothly on hover / tap */
+.about-point:hover .p-card.p1,
+.about-point.active .p-card.p1 {
+    opacity: 1;
+    transform: translateY(-64px) translateX(-8px) scale(1) rotate(-14deg);
+}
+
+.about-point:hover .p-card.p2,
+.about-point.active .p-card.p2 {
+    opacity: 1;
+    transform: translateX(-50%) translateY(-78px) scale(1.04) rotate(2deg);
+}
+
+.about-point:hover .p-card.p3,
+.about-point.active .p-card.p3 {
+    opacity: 1;
+    transform: translateY(-62px) translateX(8px) scale(1) rotate(13deg);
+}
+
+.p-photo {
+    width: 100%;
+    height: 100%;
+    border-radius: 2px;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(145deg, var(--wine) 0%, var(--wine-deep) 100%);
+}
+
+/* Subtle distinct aesthetic tones for placeholder frames */
+.p-card.p2 .p-photo {
+    background: linear-gradient(145deg, var(--olive) 0%, var(--olive-deep) 100%);
+}
+
+.p-card.p3 .p-photo {
+    background: linear-gradient(145deg, var(--wine-deep) 0%, var(--olive) 100%);
+}
+
+/* Subtle placeholder mark (hidden automatically once an <img> is inside) */
+.p-photo:empty::after {
+    content: '✦';
+    font-size: 0.85rem;
+    color: rgba(255, 207, 197, 0.55);
+}
+
+.p-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Center Image */
+.about-img-box {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.about-img {
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid var(--wine);
+    outline: 1.5px solid var(--olive);
+    outline-offset: 8px;
+    aspect-ratio: 1/1;
+    width: 310px;
+    height: 310px;
+    margin: 0 auto;
+    box-shadow: 0 18px 48px rgba(95, 5, 28, 0.22);
+    transition: all 0.5s var(--ease);
+    background: var(--wine);
+}
+
+.about-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: contrast(1.04);
+    transition: all 0.5s var(--ease);
+}
+
+.about-img:hover {
+    outline-offset: 12px;
+    transform: scale(1.02);
+}
+
+.about-img:hover img {
+    transform: scale(1.04);
+}
+
+/* Responsive Styles */
+@media (max-width: 1024px) {
+    .about-layout {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .about-img-box {
+        order: -1;
+        margin-bottom: 12px;
+    }
+
+    .about-left,
+    .about-right {
+        text-align: left;
+    }
+
+    .about-left .about-point,
+    .about-right .about-point {
+        margin: 0 auto;
+        max-width: 540px;
+    }
+
+    .about-left .about-point:hover .point-body,
+    .about-right .about-point:hover .point-body,
+    .about-left .about-point.active .point-body,
+    .about-right .about-point.active .point-body {
+        transform: translateY(-4px);
+    }
+
+    .about-img {
+        width: 240px;
+        height: 240px;
+    }
+}
+
+@media (max-width: 540px) {
+    .p-card {
+        width: 70px;
+        height: 84px;
+        padding: 5px 5px 14px;
+    }
+
+    .about-point:hover .p-card.p1,
+    .about-point.active .p-card.p1 {
+        transform: translateY(-54px) translateX(-4px) scale(1) rotate(-12deg);
+    }
+
+    .about-point:hover .p-card.p2,
+    .about-point.active .p-card.p2 {
+        transform: translateX(-50%) translateY(-64px) scale(1.03) rotate(2deg);
+    }
+
+    .about-point:hover .p-card.p3,
+    .about-point.active .p-card.p3 {
+        transform: translateY(-52px) translateX(4px) scale(1) rotate(12deg);
+    }
+}

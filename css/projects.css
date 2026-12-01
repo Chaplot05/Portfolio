@@ -1,0 +1,428 @@
+/* ============================================================
+   PROJECTS — 3D CASSETTE-POLAROID COVERFLOW SHOWCASE
+   ============================================================ */
+
+#projects .container {
+    max-width: 1240px;
+}
+
+.projects-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.projects-hint {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: var(--blush-muted);
+    margin-bottom: 36px;
+}
+
+/* 3D Coverflow Stage */
+.cf-stage-wrap {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    padding: 20px 0 12px;
+    background: radial-gradient(ellipse 46% 62% at 50% 48%, rgba(154, 161, 66, 0.16) 0%, rgba(255, 207, 197, 0.08) 38%, transparent 72%);
+}
+
+.cf-stage {
+    position: relative;
+    height: 555px;
+    perspective: 1200px;
+    transform-style: preserve-3d;
+    user-select: none;
+}
+
+.cf-card {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 390px;
+    min-height: 495px;
+    border-radius: 20px;
+    background: var(--wine);
+    border: 1.5px solid var(--blush-border);
+    box-shadow: 0 26px 64px rgba(15, 0, 4, 0.65);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.65s var(--ease), opacity 0.55s ease, border-color 0.4s ease, box-shadow 0.55s ease, filter 0.55s ease;
+    cursor: pointer;
+    will-change: transform, opacity;
+}
+
+/* Coverflow Positions */
+.cf-card[data-pos="0"] {
+    transform: translate(-50%, -50%) scale(1) rotateY(0deg);
+    opacity: 1;
+    z-index: 10;
+    border-color: var(--olive);
+    box-shadow: 0 28px 72px rgba(10, 0, 3, 0.78), 0 0 38px rgba(154, 161, 66, 0.2);
+    cursor: default;
+}
+
+.cf-card[data-pos="-1"] {
+    transform: translate(calc(-50% - 285px), -50%) scale(0.84) rotateY(15deg);
+    opacity: 0.72;
+    z-index: 6;
+    filter: brightness(0.84);
+}
+
+.cf-card[data-pos="1"] {
+    transform: translate(calc(-50% + 285px), -50%) scale(0.84) rotateY(-15deg);
+    opacity: 0.72;
+    z-index: 6;
+    filter: brightness(0.84);
+}
+
+.cf-card[data-pos="-2"] {
+    transform: translate(calc(-50% - 495px), -50%) scale(0.68) rotateY(24deg);
+    opacity: 0.34;
+    z-index: 2;
+    filter: brightness(0.62);
+}
+
+.cf-card[data-pos="2"] {
+    transform: translate(calc(-50% + 495px), -50%) scale(0.68) rotateY(-24deg);
+    opacity: 0.34;
+    z-index: 2;
+    filter: brightness(0.62);
+}
+
+.cf-card[data-pos="-1"]:hover,
+.cf-card[data-pos="1"]:hover {
+    opacity: 0.92;
+    border-color: var(--blush);
+}
+
+/* Top Cassette / Polaroid Label Header */
+.cf-cassette {
+    background: var(--blush);
+    color: var(--wine);
+    padding: 15px 18px 16px;
+    border-bottom: 3px solid var(--olive);
+    position: relative;
+}
+
+.cf-cassette-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 11px;
+}
+
+.cf-side-label {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--wine-deep);
+}
+
+.cf-track-badge {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--wine-dark);
+    background: var(--olive);
+    padding: 3px 9px;
+    border-radius: 999px;
+    letter-spacing: 0.8px;
+}
+
+/* Tape Reels Window */
+.cf-tape-window {
+    background: var(--wine-dark);
+    border-radius: 10px;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border: 1.5px solid rgba(95, 5, 28, 0.35);
+}
+
+.cf-reel {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 2px dashed var(--blush);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.cf-reel::after {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--olive);
+}
+
+.cf-card[data-pos="0"] .cf-reel {
+    animation: reelSpin 7s linear infinite;
+}
+
+@keyframes reelSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.cf-tape-bridge {
+    flex: 1;
+    height: 12px;
+    border-radius: 4px;
+    background: repeating-linear-gradient(
+        90deg,
+        rgba(255, 207, 197, 0.14) 0px,
+        rgba(255, 207, 197, 0.14) 4px,
+        transparent 4px,
+        transparent 8px
+    );
+    border-top: 1px solid rgba(255, 207, 197, 0.18);
+    border-bottom: 1px solid rgba(255, 207, 197, 0.18);
+}
+
+/* Lower Product Content Body */
+.cf-body {
+    padding: 20px 22px 24px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 27px,
+        rgba(255, 207, 197, 0.04) 27px,
+        rgba(255, 207, 197, 0.04) 28px
+    );
+}
+
+.bc-title {
+    font-family: var(--display);
+    font-size: 1.28rem;
+    font-weight: 700;
+    color: var(--blush);
+    margin-bottom: 10px;
+    line-height: 1.24;
+    letter-spacing: -0.01em;
+}
+
+.bc-problem {
+    font-size: 0.8rem;
+    color: var(--blush-cream);
+    line-height: 1.5;
+    margin-bottom: 10px;
+    padding: 8px 12px;
+    border-left: 3px solid var(--olive);
+    background: rgba(43, 2, 12, 0.42);
+    border-radius: 0 8px 8px 0;
+}
+
+.bc-problem strong {
+    color: var(--olive-bright);
+    font-family: var(--mono);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.66rem;
+    letter-spacing: 0.8px;
+}
+
+.bc-desc {
+    font-size: 0.84rem;
+    color: var(--blush-soft);
+    line-height: 1.6;
+    margin-bottom: 14px;
+    flex: 1;
+}
+
+.bc-impact {
+    font-size: 0.76rem;
+    color: var(--blush);
+    line-height: 1.45;
+    margin-bottom: 14px;
+    padding: 8px 12px;
+    background: rgba(154, 161, 66, 0.12);
+    border: 1px solid rgba(154, 161, 66, 0.28);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.bc-impact span {
+    font-size: 0.95rem;
+    flex-shrink: 0;
+}
+
+.bc-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding-right: 44px;
+}
+
+.bc-tag {
+    font-family: var(--mono);
+    font-weight: 400;
+    font-size: 0.62rem;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(255, 207, 197, 0.06);
+    color: var(--blush-soft);
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    border: 1px solid var(--blush-border);
+}
+
+.bc-arrow {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--olive-border);
+    background: var(--olive-subtle);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--olive-bright);
+    font-size: 1rem;
+    transition: all 0.35s var(--ease);
+    text-decoration: none;
+}
+
+.bc-arrow:hover {
+    background: var(--olive);
+    border-color: var(--olive);
+    color: var(--wine-dark);
+    transform: rotate(12deg);
+}
+
+/* Controls below Stage */
+.cf-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 22px;
+    flex-wrap: wrap;
+}
+
+.cf-btn {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1.5px solid var(--blush-border);
+    background: var(--wine);
+    color: var(--blush);
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s var(--ease);
+}
+
+.cf-btn:hover {
+    background: var(--olive);
+    border-color: var(--olive);
+    color: var(--wine-dark);
+    transform: scale(1.08);
+}
+
+.cf-dots {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.cf-dot {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1px solid var(--blush-border);
+    background: transparent;
+    color: var(--blush-muted);
+    cursor: pointer;
+    transition: all 0.3s var(--ease);
+}
+
+.cf-dot:hover {
+    border-color: var(--blush);
+    color: var(--blush);
+}
+
+.cf-dot.active {
+    background: var(--olive);
+    border-color: var(--olive);
+    color: var(--wine-dark);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 1000px) {
+    .cf-card {
+        width: 340px;
+        min-height: 480px;
+    }
+
+    .cf-card[data-pos="-1"] {
+        transform: translate(calc(-50% - 220px), -50%) scale(0.84) rotateY(14deg);
+    }
+
+    .cf-card[data-pos="1"] {
+        transform: translate(calc(-50% + 220px), -50%) scale(0.84) rotateY(-14deg);
+    }
+
+    .cf-card[data-pos="-2"] {
+        transform: translate(calc(-50% - 380px), -50%) scale(0.68) rotateY(22deg);
+    }
+
+    .cf-card[data-pos="2"] {
+        transform: translate(calc(-50% + 380px), -50%) scale(0.68) rotateY(-22deg);
+    }
+}
+
+@media (max-width: 640px) {
+    .cf-stage {
+        height: 540px;
+    }
+
+    .cf-card {
+        width: 296px;
+        min-height: 475px;
+    }
+
+    .cf-card[data-pos="-1"] {
+        transform: translate(calc(-50% - 140px), -50%) scale(0.8) rotateY(14deg);
+        opacity: 0.5;
+    }
+
+    .cf-card[data-pos="1"] {
+        transform: translate(calc(-50% + 140px), -50%) scale(0.8) rotateY(-14deg);
+        opacity: 0.5;
+    }
+
+    .cf-card[data-pos="-2"],
+    .cf-card[data-pos="2"] {
+        opacity: 0;
+        pointer-events: none;
+    }
+}

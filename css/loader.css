@@ -1,0 +1,105 @@
+/* ============================================================
+   LOADER — Tiny Developing Polaroid + Name
+   ============================================================ */
+.loader {
+    position: fixed;
+    inset: 0;
+    background: var(--wine-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100000;
+    transition: opacity 0.55s var(--ease), transform 0.65s var(--ease), visibility 0.55s;
+}
+
+.loader.hidden {
+    opacity: 0;
+    transform: translateY(-12px);
+    visibility: hidden;
+}
+
+.loader-inner {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+}
+
+/* Very small Polaroid frame */
+.polaroid-loader {
+    width: 42px;
+    height: 50px;
+    background: var(--blush);
+    padding: 4px 4px 11px;
+    border-radius: 3px;
+    box-shadow: 0 10px 26px rgba(10, 0, 3, 0.55);
+    transform: rotate(-5deg);
+    animation: polaroidRock 1.4s ease-in-out infinite alternate;
+    position: relative;
+}
+
+.polaroid-photo {
+    width: 100%;
+    height: 100%;
+    border-radius: 1.5px;
+    background: var(--wine-deep);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Developing gradient inside the tiny Polaroid */
+.polaroid-photo::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(155deg, var(--olive) 0%, var(--wine) 62%, var(--wine-dark) 100%);
+    opacity: 0.15;
+    animation: developPolaroid 1s var(--ease) forwards;
+}
+
+/* Tiny shimmer sweep */
+.polaroid-photo::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 30%, rgba(255, 207, 197, 0.35) 50%, transparent 70%);
+    transform: translateX(-100%);
+    animation: polaroidSheen 1s 0.15s ease-out forwards;
+}
+
+.loader-name {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    font-weight: 400;
+    color: var(--blush);
+    letter-spacing: 4px;
+    text-transform: lowercase;
+}
+
+@keyframes polaroidRock {
+    0% {
+        transform: rotate(-6deg) translateY(0);
+    }
+    100% {
+        transform: rotate(3deg) translateY(-3px);
+    }
+}
+
+@keyframes developPolaroid {
+    0% {
+        opacity: 0.1;
+        filter: brightness(0.4);
+    }
+    100% {
+        opacity: 1;
+        filter: brightness(1);
+    }
+}
+
+@keyframes polaroidSheen {
+    to {
+        transform: translateX(120%);
+    }
+}

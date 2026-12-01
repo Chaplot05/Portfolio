@@ -1,0 +1,46 @@
+/* ============================================================
+   FOOTER SECTION
+   ============================================================ */
+.footer {
+    text-align: center;
+    padding: 32px 0;
+    background: var(--blush);
+    border-top: 1px solid rgba(95, 5, 28, 0.14);
+}
+
+.footer p {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--wine-deep);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.footer .heart {
+    color: var(--wine);
+    animation: pulse 1.4s infinite;
+    display: inline-block;
+}
+
+.footer-wine {
+    background: var(--wine-dark);
+    border-top: 1px solid var(--blush-border);
+}
+
+.footer-wine p {
+    color: var(--blush-muted);
+}
+
+.footer-wine .heart {
+    color: var(--olive);
+}
+
+@keyframes pulse {
+    0%,
+    100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.25);
+    }
+}

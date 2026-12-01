@@ -1,0 +1,123 @@
+/* ============================================================
+   SKILLS & INTERESTS — Deep Wine Editorial
+   ============================================================ */
+
+.skills-categorized {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    margin-top: 40px;
+    text-align: left;
+}
+
+.skill-category {
+    background: var(--wine-deep);
+    border: 1px solid var(--blush-border);
+    border-radius: 16px;
+    padding: 26px;
+    transition: all 0.4s var(--ease);
+}
+
+.skill-category:hover {
+    border-color: var(--olive);
+    transform: translateY(-3px);
+    box-shadow: 0 14px 36px rgba(15, 0, 4, 0.4);
+}
+
+.skill-cat-label {
+    font-family: var(--display);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--blush);
+    letter-spacing: 0.5px;
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--blush-border);
+}
+
+.skill-cat-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.skill {
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    font-weight: 400;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    border: 1px solid var(--blush-border);
+    color: var(--blush-soft);
+    background: rgba(255, 207, 197, 0.04);
+    transition: all 0.3s var(--ease);
+    cursor: default;
+}
+
+.skill:hover {
+    border-color: var(--blush);
+    color: var(--blush);
+    transform: translateY(-2px);
+}
+
+.skill.lit {
+    border-color: var(--olive);
+    color: var(--wine-dark);
+    background: var(--olive);
+    font-weight: 700;
+}
+
+.skill.lit:hover {
+    background: var(--olive-bright);
+    border-color: var(--olive-bright);
+    color: var(--wine-dark);
+}
+
+@media (max-width: 768px) {
+    .skills-categorized {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Interests layout */
+.interest-row {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.interest {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 22px;
+    border-radius: 999px;
+    background: var(--wine-deep);
+    border: 1px solid var(--blush-border);
+    transition: all 0.3s var(--ease);
+}
+
+.interest:hover {
+    border-color: var(--olive);
+    transform: translateY(-3px);
+}
+
+.interest-icon {
+    font-size: 1.15rem;
+    color: var(--olive);
+    font-weight: 700;
+    line-height: 1;
+}
+
+.interest-name {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    font-weight: 400;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--blush);
+}

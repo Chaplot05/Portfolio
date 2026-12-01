@@ -1,0 +1,113 @@
+{
+  "gistId": "",
+  "items": [
+    {
+      "id": "item-1796151815275",
+      "category": "teardown",
+      "badge": "Product Teardown",
+      "title": "RIDDHI RESUME",
+      "summary": "resume",
+      "takeaway": "",
+      "body": "",
+      "tags": [],
+      "ctaLabel": "Open PDF",
+      "externalUrl": "./uploads/RIDDHI_RESUME.pdf"
+    },
+    {
+      "id": "coredump-prd",
+      "category": "prd",
+      "badge": "PRD & Architecture",
+      "title": "CoreDump: 0→1 Temporal Code Intelligence",
+      "summary": "Full Product Requirements Document defining user personas, drift detection algorithms, JTBD, and GTM strategy for developer knowledge retention.",
+      "takeaway": "Engineers rarely struggle to read today's code — they struggle to understand why the architecture changed over the last 200 commits.",
+      "body": "### Problem Statement\nEngineering teams lose architectural context across rapid sprints and handoffs. Commit logs show what changed line-by-line, not how high-level concepts drifted.\n\n### Target Personas\n- Staff / Senior Engineers onboarding onto legacy repositories.\n- Engineering Managers auditing technical debt hotspots.\n\n### Core Product Lenses\n- Drift Wave: Tracks semantic shifts across release windows using CodeBERT embeddings.\n- Ghost Concepts: Surfaces modules and abstractions that faded out over time.\n- Architecture Map & Health Summary: UMAP clustering + actionable repo health signals.",
+      "tags": [
+        "Developer Tools",
+        "Semantic Vectors",
+        "B2B SaaS"
+      ],
+      "externalUrl": "https://coredump.onrender.com",
+      "ctaLabel": "Explore Live Product"
+    },
+    {
+      "id": "swiggy-teardown",
+      "category": "teardown",
+      "badge": "Product Teardown",
+      "title": "Swiggy Onboarding & Hyper-Local Retention",
+      "summary": "Reverse engineering how Swiggy minimizes friction prior to value discovery and maintains retention through automated location and contextual delivery prompts.",
+      "takeaway": "Reduce friction before value delivery. Let users experience the product before asking for commitment.",
+      "body": "### What Swiggy Gets Right\nSwiggy collapses time-to-first-value by auto-detecting location and surfacing hyper-local restaurants within 3 taps — with zero mandatory sign-up wall before browsing.\n\n### Key Growth Loops\n- Progressive Profiling: Phone OTP only appears at checkout when intent is highest.\n- Contextual Urgency: Dynamic ETA badges and live order tracking reduce post-purchase anxiety.",
+      "tags": [
+        "Q-Commerce",
+        "UX Teardown",
+        "Growth"
+      ],
+      "externalUrl": "",
+      "ctaLabel": "Read Teardown"
+    },
+    {
+      "id": "notion-pricing-teardown",
+      "category": "teardown",
+      "badge": "Teardown & Monetization",
+      "title": "Notion: The Viral PLG & Pricing Wedge",
+      "summary": "Deconstruction of Notion's free-to-paid conversion mechanics, multi-seat workplace mechanics, and pricing psychologies that turned students into enterprise champions.",
+      "takeaway": "Free-to-paid conversion works best when the upgrade unlocks collaboration, not just individual features.",
+      "body": "### The PLG Engine\nNotion gives solo users and students virtually unlimited room to build personal knowledge bases, creating deep switching costs before any monetization gate.\n\n### The Monetization Wedge\nOnce a user shares a workspace with teammates, team permissions, shared block limits, and admin controls naturally trigger paid workspace upgrades.",
+      "tags": [
+        "PLG",
+        "Monetization",
+        "SaaS Strategy"
+      ],
+      "externalUrl": "",
+      "ctaLabel": "Read Teardown"
+    },
+    {
+      "id": "cred-gamification",
+      "category": "teardown",
+      "badge": "Behavioral Teardown",
+      "title": "CRED: Habit Loops in Low-Frequency Actions",
+      "summary": "How CRED turned mundane credit card utility bills into high-frequency dopamine triggers with scratch cards, coin economies, and tiered exclusivity.",
+      "takeaway": "Gamification works when the reward feels earned and the core action becomes the trigger for the next loop.",
+      "body": "### Turning Utility into Habit\nPaying a monthly credit card bill is traditionally a chore with low emotional payoff.\n\n### Hook Model Breakdown\n- Trigger: Due-date reminders & reward streaks.\n- Action: 1-tap bill settlement.\n- Variable Reward: Mystery cashback jackpots, curated store drops, and CRED Coins.",
+      "tags": [
+        "FinTech",
+        "Gamification",
+        "Hook Model"
+      ],
+      "externalUrl": "",
+      "ctaLabel": "Read Teardown"
+    },
+    {
+      "id": "ai-caption-studio",
+      "category": "casestudy",
+      "badge": "Case Study",
+      "title": "Emotion-Centric AI Caption Generation",
+      "summary": "Discovery, latency optimization, and prompt-tuning evaluation for multimodal image-to-text AI models addressing social media creator workflows.",
+      "takeaway": "Generic accuracy metrics miss tone — mood alignment and sub-2s latency drove creator adoption.",
+      "body": "### Opportunity\nCreators spend disproportionate time rewriting robotic AI captions that miss aesthetic mood and voice.\n\n### Solution & Trade-offs\nPaired CLIP visual embeddings with fine-tuned GPT-2 across 12 curated mood styles and 8K+ pairs, optimizing inference below 2 seconds via FastAPI.",
+      "tags": [
+        "Multimodal AI",
+        "Creator Economy",
+        "User Testing"
+      ],
+      "externalUrl": "",
+      "ctaLabel": "Read Case Study"
+    },
+    {
+      "id": "hypothesis-ai-spec",
+      "category": "prd",
+      "badge": "PRD & User Journey",
+      "title": "HypothesisAI: Automated Literature Review",
+      "summary": "Feature specification prioritizing arXiv search integration, statistical evaluation heuristics, and trust-verification UX for academic researchers.",
+      "takeaway": "In research AI, source citations and statistical transparency matter more than fluent prose.",
+      "body": "### User Pain Points\nResearchers manually sift through dozens of preprints just to validate whether an early hypothesis holds statistical water.\n\n### Feature Prioritization\n- Automated arXiv retrieval linked directly to claims.\n- Side-by-side statistical interpretation + raw confidence signals so users never blindly trust a hallucination.",
+      "tags": [
+        "Research Tech",
+        "Information Retrieval",
+        "PRD"
+      ],
+      "externalUrl": "",
+      "ctaLabel": "Read Spec"
+    }
+  ]
+}

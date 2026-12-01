@@ -1,0 +1,180 @@
+/* ============================================================
+   VIBE MUSIC FLOATING PLAYER — Deep Wine · Olive · Blush
+   ============================================================ */
+
+.vibe-player {
+    position: fixed;
+    bottom: 24px;
+    left: 28px;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    background: rgba(43, 2, 12, 0.88);
+    border: 1px solid var(--blush-border);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-radius: 40px;
+    padding: 6px 14px 6px 8px;
+    box-shadow: 0 12px 32px rgba(20, 1, 6, 0.45);
+    transition: all 0.35s var(--ease);
+    gap: 10px;
+    user-select: none;
+}
+
+.vibe-player:hover {
+    border-color: var(--olive);
+    box-shadow: 0 14px 38px rgba(20, 1, 6, 0.6), 0 0 20px rgba(154, 161, 66, 0.22);
+    transform: translateY(-2px);
+}
+
+/* Vinyl / Disk Icon rotating when playing */
+.vibe-disc {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--olive) 20%, var(--wine-dark) 22%, #1d0108 55%, #3a0311 80%, var(--wine-dark) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    box-shadow: inset 0 0 0 1.5px var(--blush-border);
+    transition: transform 0.3s ease;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.vibe-disc::after {
+    content: '';
+    width: 7px;
+    height: 7px;
+    background: var(--wine-dark);
+    border-radius: 50%;
+    border: 2px solid var(--blush);
+}
+
+.vibe-player.is-playing .vibe-disc {
+    animation: rotateVinyl 4s linear infinite;
+}
+
+@keyframes rotateVinyl {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Audio wave equalizer bars */
+.vibe-waves {
+    display: flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 14px;
+    width: 14px;
+}
+
+.vibe-wave-bar {
+    width: 2.5px;
+    background: var(--olive);
+    border-radius: 2px;
+    height: 4px;
+    transition: height 0.2s ease;
+}
+
+.vibe-player.is-playing .vibe-wave-bar:nth-child(1) {
+    animation: waveBounce 0.8s ease-in-out infinite alternate;
+}
+.vibe-player.is-playing .vibe-wave-bar:nth-child(2) {
+    animation: waveBounce 0.6s ease-in-out 0.2s infinite alternate;
+}
+.vibe-player.is-playing .vibe-wave-bar:nth-child(3) {
+    animation: waveBounce 0.9s ease-in-out 0.4s infinite alternate;
+}
+
+@keyframes waveBounce {
+    0% { height: 3px; }
+    100% { height: 14px; }
+}
+
+/* Track details */
+.vibe-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.vibe-title {
+    font-family: var(--body);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    color: var(--blush);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    line-height: 1.2;
+}
+
+.vibe-artist {
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    color: var(--blush-muted);
+    line-height: 1.3;
+}
+
+/* Play/Pause Button */
+.vibe-btn {
+    background: rgba(255, 207, 197, 0.12);
+    border: none;
+    color: var(--blush);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    transition: background 0.2s, color 0.2s, transform 0.2s;
+    margin-left: 2px;
+}
+
+.vibe-btn:hover {
+    background: var(--olive);
+    color: var(--wine-dark);
+    transform: scale(1.1);
+}
+
+.vibe-btn svg {
+    width: 11px;
+    height: 11px;
+    fill: currentColor;
+}
+
+/* Spotify Pill Link */
+.spotify-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--olive-bright);
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-left: 1px solid var(--blush-border);
+    padding-left: 10px;
+    margin-left: 4px;
+    transition: color 0.2s;
+}
+
+.spotify-pill:hover {
+    color: var(--blush);
+}
+
+@media (max-width: 768px) {
+    .vibe-player {
+        bottom: 16px;
+        left: 16px;
+        padding: 5px 10px 5px 6px;
+    }
+    .spotify-pill {
+        display: none;
+    }
+}

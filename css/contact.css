@@ -1,0 +1,102 @@
+/* ============================================================
+   CONTACT SECTION — Blush Pink Finale
+   ============================================================ */
+.contact {
+    text-align: center;
+    padding: var(--gap) 0;
+    background: var(--blush);
+    color: var(--wine);
+}
+
+.contact-heading {
+    font-family: var(--display);
+    font-size: clamp(2.8rem, 7vw, 5.4rem);
+    font-weight: 800;
+    line-height: 1.02;
+    color: var(--wine);
+    margin-bottom: 24px;
+    letter-spacing: -0.02em;
+    text-transform: lowercase;
+}
+
+.contact-heading i {
+    font-style: italic;
+    font-weight: 500;
+    color: var(--wine);
+    font-family: var(--serif);
+    font-size: 1.02em;
+    text-transform: lowercase;
+    letter-spacing: 0;
+    text-decoration: underline;
+    text-decoration-color: var(--olive);
+    text-decoration-thickness: 4px;
+    text-underline-offset: 8px;
+}
+
+.contact-sub {
+    font-size: 1.02rem;
+    color: var(--wine-deep);
+    max-width: 460px;
+    margin: 0 auto 44px;
+    line-height: 1.75;
+}
+
+.contact-sub strong {
+    color: var(--wine-dark) !important;
+    background: rgba(154, 161, 66, 0.35);
+    padding: 2px 8px;
+    border-radius: 6px;
+}
+
+.contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 44px;
+}
+
+.c-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 28px;
+    background: rgba(255, 255, 255, 0.45);
+    border: 1.5px solid rgba(95, 5, 28, 0.22);
+    border-radius: 999px;
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--wine);
+    transition: all 0.35s var(--ease);
+}
+
+.c-link:hover {
+    background: var(--wine);
+    border-color: var(--wine);
+    color: var(--blush);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(95, 5, 28, 0.22);
+}
+
+.c-link svg {
+    width: 16px;
+    height: 16px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+}
+
+.contact-note {
+    font-family: var(--mono);
+    font-size: 0.84rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: var(--wine-dark);
+    display: inline-block;
+    padding: 8px 18px;
+    border-radius: 999px;
+    background: var(--olive);
+}

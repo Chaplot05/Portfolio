@@ -1,0 +1,146 @@
+/* ============================================================
+   CURSOR — Liquid Reticle, Context Pill & Click Ripple
+   ============================================================ */
+
+@media (hover: hover) and (pointer: fine) {
+    body.has-custom-cursor,
+    body.has-custom-cursor * {
+        cursor: none !important;
+    }
+}
+
+.cursor-ring {
+    width: 36px;
+    height: 36px;
+    border: 1.5px solid rgba(154, 161, 66, 0.78);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 99998;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: translate(-50%, -50%);
+    transition: width 0.32s var(--ease),
+                height 0.32s var(--ease),
+                padding 0.32s var(--ease),
+                background 0.28s ease,
+                border-color 0.28s ease,
+                opacity 0.25s ease,
+                box-shadow 0.28s ease;
+    box-shadow: 0 0 18px rgba(154, 161, 66, 0.15);
+    opacity: 0;
+    will-change: left, top, transform;
+}
+
+.cursor-ring.visible {
+    opacity: 1;
+}
+
+.cursor-label {
+    font-family: var(--mono);
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--wine-dark);
+    white-space: nowrap;
+    opacity: 0;
+    transform: scale(0.8);
+    transition: opacity 0.2s ease, transform 0.25s var(--ease);
+}
+
+/* Link / Button Hover */
+.cursor-ring.hover {
+    width: 52px;
+    height: 52px;
+    border-color: var(--olive-bright);
+    background: rgba(154, 161, 66, 0.18);
+    box-shadow: 0 0 24px rgba(154, 161, 66, 0.28);
+}
+
+/* Context Pill Morph */
+.cursor-ring.has-label {
+    width: auto;
+    min-width: 78px;
+    height: 32px;
+    padding: 0 14px;
+    border-radius: 999px;
+    background: var(--olive);
+    border-color: var(--olive);
+    box-shadow: 0 10px 28px rgba(20, 1, 6, 0.38);
+}
+
+.cursor-ring.has-label .cursor-label {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Pressing down */
+.cursor-ring.clicking {
+    transform: translate(-50%, -50%) scale(0.85) !important;
+}
+
+/* Precision Diamond Dot */
+.cursor-dot {
+    width: 9px;
+    height: 9px;
+    background: var(--olive);
+    border: 1.5px solid var(--wine-dark);
+    border-radius: 2px;
+    position: fixed;
+    pointer-events: none;
+    z-index: 99999;
+    transform: translate(-50%, -50%) rotate(45deg);
+    transition: transform 0.22s var(--ease), opacity 0.2s ease, background 0.2s ease;
+    opacity: 0;
+    will-change: left, top, transform;
+}
+
+.cursor-dot.visible {
+    opacity: 1;
+}
+
+.cursor-dot.hidden-dot {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(45deg) scale(0);
+}
+
+.cursor-dot.clicking {
+    background: var(--blush);
+    transform: translate(-50%, -50%) rotate(135deg) scale(1.3);
+}
+
+/* Click Ripple */
+.cursor-ripple {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    border: 1.5px solid var(--olive);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 99997;
+    transform: translate(-50%, -50%);
+    animation: cursorRipple 0.5s var(--ease) forwards;
+}
+
+@keyframes cursorRipple {
+    0% {
+        width: 10px;
+        height: 10px;
+        opacity: 0.9;
+    }
+    100% {
+        width: 56px;
+        height: 56px;
+        opacity: 0;
+    }
+}
+
+@media (hover: none), (pointer: coarse), (max-width: 768px) {
+    .cursor-ring,
+    .cursor-dot,
+    .cursor-ripple {
+        display: none !important;
+    }
+}

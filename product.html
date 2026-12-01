@@ -1,0 +1,1587 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Product Portfolio · Case Studies, PRDs & Teardowns — Riddhi Chaplot</title>
+    <meta name="description" content="Curated collection of Product Case Studies, PRDs, Teardowns, and Feature Specs by Riddhi Chaplot." />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/cursor.css" />
+    <link rel="stylesheet" href="css/nav.css" />
+    <link rel="stylesheet" href="css/footer.css" />
+    <style>
+        .pm-hero {
+            padding: 136px 0 36px;
+            text-align: left;
+            position: relative;
+        }
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: var(--mono);
+            font-size: 0.76rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--olive);
+            font-weight: 700;
+            margin-bottom: 22px;
+            transition: transform 0.3s var(--ease), color 0.3s;
+        }
+        .back-link:hover {
+            color: var(--blush);
+            transform: translateX(-4px);
+        }
+        .pm-title {
+            font-family: var(--display);
+            font-size: clamp(3rem, 7.5vw, 5.8rem);
+            font-weight: 800;
+            line-height: 0.96;
+            color: var(--blush);
+            letter-spacing: -0.02em;
+            margin-bottom: 18px;
+            text-transform: lowercase;
+        }
+        .pm-title span {
+            font-family: var(--serif);
+            font-style: italic;
+            font-weight: 500;
+            color: var(--olive);
+        }
+        .pm-subtitle {
+            font-size: 1.04rem;
+            max-width: 640px;
+            color: var(--blush-soft);
+            line-height: 1.75;
+        }
+
+        /* Controls Bar: Filters + Plus Button */
+        .pm-controls {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            margin: 34px 0 32px;
+            flex-wrap: wrap;
+        }
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .filter-btn {
+            background: var(--wine-deep);
+            border: 1px solid var(--blush-border);
+            color: var(--blush-soft);
+            padding: 9px 18px;
+            border-radius: 999px;
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s var(--ease);
+        }
+        .filter-btn:hover {
+            border-color: var(--olive);
+            color: var(--blush);
+            transform: translateY(-2px);
+        }
+        .filter-btn.active {
+            background: var(--olive);
+            border-color: var(--olive);
+            color: var(--wine-dark);
+        }
+        .plus-add-btn {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 1.5px solid var(--olive-border);
+            background: var(--olive-subtle);
+            color: var(--olive-bright);
+            font-family: var(--display);
+            font-size: 1.5rem;
+            font-weight: 700;
+            line-height: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s var(--ease);
+            flex-shrink: 0;
+        }
+        .plus-add-btn:hover {
+            background: var(--olive);
+            border-color: var(--olive);
+            color: var(--wine-dark);
+            transform: rotate(90deg) scale(1.06);
+        }
+
+        /* File Upload Dropzone inside Editor */
+        .upload-dropzone {
+            border: 1.5px dashed var(--olive-border);
+            border-radius: 14px;
+            padding: 18px 20px;
+            text-align: center;
+            background: rgba(154, 161, 66, 0.08);
+            margin-bottom: 20px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+        .upload-dropzone:hover,
+        .upload-dropzone.dragover {
+            border-color: var(--olive-bright);
+            background: rgba(154, 161, 66, 0.16);
+        }
+        .upload-dropzone strong {
+            display: block;
+            font-family: var(--mono);
+            font-size: 0.76rem;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: var(--olive-bright);
+            margin-bottom: 4px;
+        }
+        .upload-dropzone span {
+            font-size: 0.8rem;
+            color: var(--blush-muted);
+        }
+        .reader-pdf {
+            width: 100%;
+            height: 440px;
+            border: 1px solid var(--blush-border);
+            border-radius: 12px;
+            margin-top: 16px;
+            background: var(--wine-dark);
+        }
+
+        /* Admin Studio Bar */
+        .admin-bar {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: wrap;
+            padding: 16px 22px;
+            margin-bottom: 32px;
+            border-radius: 16px;
+            background: rgba(43, 2, 12, 0.72);
+            border: 1.5px solid var(--olive);
+            box-shadow: 0 14px 36px rgba(15, 0, 4, 0.45);
+        }
+        .admin-bar.open {
+            display: flex;
+        }
+        .admin-bar-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .admin-pill {
+            font-family: var(--mono);
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            color: var(--wine-dark);
+            background: var(--olive);
+            padding: 5px 12px;
+            border-radius: 999px;
+        }
+        .admin-status {
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            color: var(--blush-soft);
+        }
+        .admin-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .adm-btn {
+            padding: 8px 16px;
+            border-radius: 999px;
+            font-family: var(--mono);
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border: 1px solid var(--blush-border);
+            background: var(--wine);
+            color: var(--blush);
+            cursor: pointer;
+            transition: all 0.25s var(--ease);
+        }
+        .adm-btn:hover {
+            border-color: var(--olive);
+            transform: translateY(-2px);
+        }
+        .adm-btn.primary {
+            background: var(--blush);
+            border-color: var(--blush);
+            color: var(--wine);
+        }
+        .adm-btn.primary:hover {
+            background: var(--olive);
+            border-color: var(--olive);
+            color: var(--wine-dark);
+        }
+
+        /* Grid */
+        .case-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+            gap: 24px;
+            margin-bottom: 84px;
+        }
+        .case-card {
+            background: var(--wine-deep);
+            border: 1px solid var(--blush-border);
+            border-radius: 18px;
+            padding: 30px 26px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            transition: transform 0.4s var(--ease), border-color 0.4s, box-shadow 0.4s;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        .case-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--olive);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s var(--ease);
+        }
+        .case-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--olive);
+            box-shadow: 0 18px 42px rgba(15, 0, 4, 0.45);
+        }
+        .case-card:hover::before {
+            transform: scaleX(1);
+        }
+        .case-top-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+        .case-badge {
+            display: inline-block;
+            font-family: var(--mono);
+            font-size: 0.66rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 5px 12px;
+            border-radius: 999px;
+            background: var(--olive-subtle);
+            color: var(--olive-bright);
+            border: 1px solid var(--olive-border);
+        }
+        .card-admin-tools {
+            display: none;
+            gap: 6px;
+        }
+        body.admin-mode .card-admin-tools {
+            display: inline-flex;
+        }
+        .mini-adm {
+            padding: 4px 9px;
+            border-radius: 999px;
+            border: 1px solid var(--blush-border);
+            background: var(--wine);
+            color: var(--blush);
+            font-family: var(--mono);
+            font-size: 0.64rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .mini-adm:hover {
+            background: var(--olive);
+            border-color: var(--olive);
+            color: var(--wine-dark);
+        }
+        .mini-adm.danger:hover {
+            background: #ff6b6b;
+            border-color: #ff6b6b;
+            color: var(--wine-dark);
+        }
+        .case-card h3 {
+            font-family: var(--display);
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: var(--blush);
+            margin-bottom: 12px;
+            line-height: 1.3;
+        }
+        .case-desc {
+            font-size: 0.9rem;
+            color: var(--blush-soft);
+            line-height: 1.65;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+        .case-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 22px;
+        }
+        .case-tag {
+            font-family: var(--mono);
+            font-size: 0.66rem;
+            color: var(--blush-muted);
+            background: rgba(255, 207, 197, 0.05);
+            padding: 4px 10px;
+            border-radius: 999px;
+            border: 1px solid var(--blush-border);
+        }
+        .case-foot {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .case-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: var(--mono);
+            font-size: 0.76rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--olive-bright);
+            transition: color 0.2s, gap 0.2s;
+        }
+        .case-card:hover .case-cta {
+            color: var(--blush);
+            gap: 12px;
+        }
+        .case-ext-link {
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            color: var(--blush-soft);
+            border: 1px solid var(--blush-border);
+            padding: 5px 11px;
+            border-radius: 999px;
+            transition: all 0.25s ease;
+        }
+        .case-ext-link:hover {
+            background: var(--olive);
+            border-color: var(--olive);
+            color: var(--wine-dark);
+        }
+
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 60px 24px;
+            border: 1px dashed var(--blush-border);
+            border-radius: 18px;
+            color: var(--blush-soft);
+        }
+
+        /* Blush Pink CTA Banner */
+        .add-note {
+            background: var(--blush);
+            color: var(--wine);
+            border-radius: 20px;
+            padding: 44px 36px;
+            text-align: center;
+            margin-bottom: 84px;
+            box-shadow: 0 20px 50px rgba(20, 1, 6, 0.35);
+        }
+        .add-note h4 {
+            font-family: var(--display);
+            font-size: 1.45rem;
+            font-weight: 800;
+            color: var(--wine);
+            margin-bottom: 10px;
+        }
+        .add-note p {
+            color: var(--wine-deep);
+            font-size: 0.96rem;
+            max-width: 540px;
+            margin: 0 auto 24px;
+            line-height: 1.65;
+        }
+        .add-note-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 28px;
+            border-radius: 999px;
+            background: var(--wine);
+            color: var(--blush);
+            font-family: var(--mono);
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            transition: all 0.3s var(--ease);
+        }
+        .add-note-btn:hover {
+            background: var(--olive);
+            color: var(--wine-dark);
+            transform: translateY(-2px);
+        }
+
+        /* Footer Admin Trigger */
+        .admin-trigger {
+            background: none;
+            border: none;
+            color: var(--blush-muted);
+            font-family: var(--mono);
+            font-size: 0.68rem;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            margin-left: 14px;
+            cursor: pointer;
+            opacity: 0.55;
+            transition: opacity 0.25s, color 0.25s;
+        }
+        .admin-trigger:hover {
+            opacity: 1;
+            color: var(--olive-bright);
+        }
+
+        /* ============================================================
+           MODALS (Reader, Editor, Passcode, Cloud Sync)
+           ============================================================ */
+        .pm-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(25, 1, 7, 0.84);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            z-index: 10000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            overflow-y: auto;
+        }
+        .pm-modal.open {
+            display: flex;
+        }
+        .pm-dialog {
+            width: 100%;
+            max-width: 720px;
+            max-height: 88vh;
+            overflow-y: auto;
+            background: var(--wine-deep);
+            border: 1.5px solid var(--blush-border);
+            border-radius: 22px;
+            padding: 36px;
+            position: relative;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.65);
+            color: var(--blush-cream);
+        }
+        .pm-dialog.sm {
+            max-width: 460px;
+        }
+        .pm-close {
+            position: absolute;
+            top: 22px;
+            right: 22px;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 1px solid var(--blush-border);
+            background: var(--wine);
+            color: var(--blush);
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.25s ease;
+        }
+        .pm-close:hover {
+            background: var(--olive);
+            border-color: var(--olive);
+            color: var(--wine-dark);
+        }
+
+        /* Reader Modal Typography */
+        .reader-title {
+            font-family: var(--display);
+            font-size: clamp(1.6rem, 3.2vw, 2.2rem);
+            font-weight: 800;
+            color: var(--blush);
+            line-height: 1.2;
+            margin: 14px 0 18px;
+            padding-right: 40px;
+        }
+        .reader-takeaway {
+            background: rgba(154, 161, 66, 0.14);
+            border-left: 3px solid var(--olive);
+            padding: 14px 18px;
+            border-radius: 0 12px 12px 0;
+            margin-bottom: 24px;
+            font-size: 0.94rem;
+            color: var(--blush);
+            line-height: 1.6;
+        }
+        .reader-takeaway strong {
+            display: block;
+            font-family: var(--mono);
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--olive-bright);
+            margin-bottom: 4px;
+        }
+        .reader-body h4 {
+            font-family: var(--display);
+            font-size: 1.12rem;
+            color: var(--olive-bright);
+            margin: 22px 0 8px;
+        }
+        .reader-body p {
+            font-size: 0.96rem;
+            color: var(--blush-soft);
+            line-height: 1.75;
+            margin-bottom: 12px;
+        }
+        .reader-body ul {
+            margin: 0 0 14px 20px;
+            color: var(--blush-soft);
+        }
+        .reader-body li {
+            margin-bottom: 6px;
+            line-height: 1.65;
+            font-size: 0.94rem;
+        }
+        .reader-actions {
+            margin-top: 26px;
+            padding-top: 20px;
+            border-top: 1px solid var(--blush-border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        /* Editor & Form Controls */
+        .form-title {
+            font-family: var(--display);
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--blush);
+            margin-bottom: 20px;
+            padding-right: 40px;
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        .form-field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 14px;
+        }
+        .form-field.full {
+            grid-column: 1 / -1;
+        }
+        .form-field label {
+            font-family: var(--mono);
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            color: var(--olive-bright);
+        }
+        .form-field input,
+        .form-field select,
+        .form-field textarea {
+            width: 100%;
+            padding: 11px 14px;
+            border-radius: 10px;
+            border: 1px solid var(--blush-border);
+            background: var(--wine);
+            color: var(--blush);
+            font-family: var(--body);
+            font-size: 0.9rem;
+            outline: none;
+            transition: border-color 0.25s ease;
+        }
+        .form-field textarea {
+            resize: vertical;
+            min-height: 90px;
+            line-height: 1.6;
+        }
+        .form-field input:focus,
+        .form-field select:focus,
+        .form-field textarea:focus {
+            border-color: var(--olive);
+        }
+        .form-hint {
+            font-size: 0.76rem;
+            color: var(--blush-muted);
+            line-height: 1.5;
+        }
+        .form-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+        @media (max-width: 640px) {
+            .pm-dialog {
+                padding: 24px 20px;
+            }
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- CURSOR -->
+    <div class="cursor-ring" id="cursorRing"><span class="cursor-label" id="cursorLabel"></span></div>
+    <div class="cursor-dot" id="cursorDot"></div>
+
+    <!-- NAV -->
+    <nav class="nav scrolled" id="nav">
+        <a href="index.html" class="nav-logo">RC</a>
+        <ul class="nav-links">
+            <li><a href="index.html#about">About</a></li>
+            <li><a href="index.html#journey">Journey</a></li>
+            <li><a href="index.html#projects">Projects</a></li>
+            <li><a href="product.html" class="nav-product">Product Portfolio</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+        <button class="menu-btn" id="menuBtn" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <!-- MOBILE NAV -->
+    <div class="mobile-nav" id="mobileNav">
+        <a href="index.html#about" class="mob-link">About</a>
+        <a href="index.html#journey" class="mob-link">Journey</a>
+        <a href="index.html#projects" class="mob-link">Projects</a>
+        <a href="product.html" class="mob-link" style="color: var(--olive);">Product Portfolio</a>
+        <a href="index.html#contact" class="mob-link">Contact</a>
+    </div>
+
+    <main class="container">
+        <!-- Hero Header -->
+        <section class="pm-hero">
+            <a href="index.html" class="back-link">← Back to Portfolio</a>
+            <h1 class="pm-title">product <span>portfolio.</span></h1>
+            <p class="pm-subtitle">
+                A repository of my product teardowns, feature specifications, 0→1 PRDs, and strategic market analyses.
+                Rooted in deep customer discovery, business viability, and AI-enabled architecture.
+            </p>
+
+            <!-- Filter + Plus Upload Button -->
+            <div class="pm-controls">
+                <div class="filter-bar" id="filterBar">
+                    <button class="filter-btn active" data-cat="all">All Work</button>
+                    <button class="filter-btn" data-cat="prd">PRDs & Specs</button>
+                    <button class="filter-btn" data-cat="teardown">Teardowns</button>
+                    <button class="filter-btn" data-cat="casestudy">Case Studies</button>
+                </div>
+                <button class="plus-add-btn" id="plusAddBtn" type="button" title="Upload / Add Teardown or PRD" aria-label="Upload or add teardown or PRD">+</button>
+            </div>
+        </section>
+
+        <!-- Admin Studio Toolbar (only visible when unlocked) -->
+        <div class="admin-bar" id="adminBar">
+            <div class="admin-bar-left">
+                <span class="admin-pill">Admin Studio</span>
+                <span class="admin-status" id="adminStatus">Ready</span>
+            </div>
+            <div class="admin-actions">
+                <button class="adm-btn primary" id="newItemBtn">+ Add Teardown / PRD</button>
+                <button class="adm-btn" id="cloudSyncBtn">Cloud Sync</button>
+                <button class="adm-btn" id="exportJsonBtn">Export JSON</button>
+                <button class="adm-btn" id="exitAdminBtn">Exit Admin</button>
+            </div>
+        </div>
+
+        <!-- Dynamic Grid of Product Artefacts -->
+        <div class="case-grid" id="caseGrid"></div>
+
+        <!-- Contact Banner -->
+        <div class="add-note">
+            <h4>Have a specific PRD or teardown you want to review?</h4>
+            <p>New teardowns, market models, and user research frameworks are uploaded regularly. Reach out directly to collaborate on product explorations.</p>
+            <a href="index.html#contact" class="add-note-btn">Get in Touch ↗</a>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer footer-wine">
+        <p>
+            designed & built with <span class="heart">♥</span> by riddhi chaplot · 2026
+            <button class="admin-trigger" id="adminTrigger" type="button">✦ Admin</button>
+        </p>
+    </footer>
+
+    <!-- READER MODAL -->
+    <div class="pm-modal" id="readerModal" role="dialog" aria-modal="true">
+        <div class="pm-dialog">
+            <button class="pm-close" id="closeReader" aria-label="Close">×</button>
+            <span class="case-badge" id="readerBadge"></span>
+            <h2 class="reader-title" id="readerTitle"></h2>
+            <div class="reader-takeaway" id="readerTakeawayWrap">
+                <strong>Key Insight</strong>
+                <span id="readerTakeaway"></span>
+            </div>
+            <div class="reader-body" id="readerBody"></div>
+            <iframe class="reader-pdf" id="readerPdf" style="display:none;" title="Document Preview"></iframe>
+            <div class="reader-actions">
+                <div class="case-meta" id="readerTags" style="margin-bottom:0;"></div>
+                <a href="#" target="_blank" rel="noopener noreferrer" class="adm-btn primary" id="readerExtLink" style="display:none;">Open Link ↗</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- EDITOR MODAL -->
+    <div class="pm-modal" id="editorModal" role="dialog" aria-modal="true">
+        <div class="pm-dialog">
+            <button class="pm-close" id="closeEditor" aria-label="Close">×</button>
+            <h2 class="form-title" id="editorHeading">Add / Upload Entry</h2>
+            <div class="upload-dropzone" id="uploadDropzone">
+                <input type="file" id="docFileInput" accept=".pdf,.md,.txt" style="display:none;" />
+                <strong id="uploadLabel">+ Drop or click to upload a PDF, Markdown (.md), or Text file</strong>
+                <span>Auto-fills your teardown or attaches your PDF directly</span>
+            </div>
+            <form id="editorForm">
+                <input type="hidden" id="editId" />
+                <div class="form-grid">
+                    <div class="form-field">
+                        <label for="editCategory">Category</label>
+                        <select id="editCategory" required>
+                            <option value="teardown">Teardown</option>
+                            <option value="prd">PRD & Specs</option>
+                            <option value="casestudy">Case Study</option>
+                        </select>
+                    </div>
+                    <div class="form-field">
+                        <label for="editBadge">Badge Label</label>
+                        <input type="text" id="editBadge" placeholder="e.g. Product Teardown" required />
+                    </div>
+                    <div class="form-field full">
+                        <label for="editTitle">Title</label>
+                        <input type="text" id="editTitle" placeholder="e.g. Zepto's 10-Minute Checkout Teardown" required />
+                    </div>
+                    <div class="form-field full">
+                        <label for="editSummary">Card Summary</label>
+                        <textarea id="editSummary" rows="2" placeholder="2-3 sentence summary shown on the card..." required></textarea>
+                    </div>
+                    <div class="form-field full">
+                        <label for="editTakeaway">Key Insight / Takeaway (optional)</label>
+                        <input type="text" id="editTakeaway" placeholder="Core lesson or takeaway highlighted in the reader..." />
+                    </div>
+                    <div class="form-field full">
+                        <label for="editBody">Full Teardown / PRD Content</label>
+                        <textarea id="editBody" rows="7" placeholder="Use ### for section headings and - for bullet points..."></textarea>
+                        <span class="form-hint">Tip: Start a line with <code>### </code> for headings and <code>- </code> for bullets.</span>
+                    </div>
+                    <div class="form-field">
+                        <label for="editTags">Tags (comma-separated)</label>
+                        <input type="text" id="editTags" placeholder="Growth, Onboarding, AI" />
+                    </div>
+                    <div class="form-field">
+                        <label for="editCta">Button Label</label>
+                        <input type="text" id="editCta" placeholder="Read Teardown" />
+                    </div>
+                    <div class="form-field full">
+                        <label for="editExternalUrl">External Link or Uploaded PDF Path (optional)</label>
+                        <input type="text" id="editExternalUrl" placeholder="https://... or upload a PDF above" />
+                    </div>
+                </div>
+                <div class="form-footer">
+                    <button type="button" class="adm-btn" id="cancelEditor">Cancel</button>
+                    <button type="submit" class="adm-btn primary">Save & Publish</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- PASSCODE MODAL -->
+    <div class="pm-modal" id="passModal" role="dialog" aria-modal="true">
+        <div class="pm-dialog sm">
+            <button class="pm-close" id="closePass" aria-label="Close">×</button>
+            <h2 class="form-title">Unlock Admin Studio</h2>
+            <form id="passForm">
+                <div class="form-field">
+                    <label for="passInput">Admin Passcode</label>
+                    <input type="password" id="passInput" placeholder="Enter passcode (default: riddhi2026)" required />
+                    <span class="form-hint" id="passError" style="color:#ff9494;display:none;">Incorrect passcode. Try again.</span>
+                </div>
+                <div class="form-footer">
+                    <button type="submit" class="adm-btn primary">Unlock</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- CLOUD SYNC / SETTINGS MODAL -->
+    <div class="pm-modal" id="syncModal" role="dialog" aria-modal="true">
+        <div class="pm-dialog sm">
+            <button class="pm-close" id="closeSync" aria-label="Close">×</button>
+            <h2 class="form-title">Cloud Sync & Settings</h2>
+            <form id="syncForm">
+                <p class="form-hint" style="margin-bottom:16px;">
+                    When running locally, saves write directly to <code>public/product-data.json</code>.
+                    To publish live changes from any browser on your deployed site without touching code, link a public GitHub Gist containing <code>product-data.json</code>.
+                </p>
+                <div class="form-field">
+                    <label for="syncGistId">Public GitHub Gist ID (optional)</label>
+                    <input type="text" id="syncGistId" placeholder="e.g. a1b2c3d4e5f6..." />
+                </div>
+                <div class="form-field">
+                    <label for="syncToken">GitHub Token (stored only in this browser)</label>
+                    <input type="password" id="syncToken" placeholder="ghp_... (gist scope)" />
+                </div>
+                <div class="form-field">
+                    <label for="syncPasscode">Update Admin Passcode (optional)</label>
+                    <input type="password" id="syncPasscode" placeholder="Leave blank to keep current" />
+                </div>
+                <div class="form-footer">
+                    <button type="button" class="adm-btn" id="cancelSync">Cancel</button>
+                    <button type="submit" class="adm-btn primary">Save & Sync Now</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // ============================================================
+        // CURSOR & MOBILE NAV
+        // ============================================================
+        const ring = document.getElementById('cursorRing');
+        const dot = document.getElementById('cursorDot');
+        const cursorLabel = document.getElementById('cursorLabel');
+        const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+        function setCursorLabel(text) {
+            if (!isFinePointer || !ring || !dot) return;
+            if (text) {
+                cursorLabel.textContent = text;
+                ring.classList.add('has-label');
+                ring.classList.remove('hover');
+                dot.classList.add('hidden-dot');
+            } else {
+                ring.classList.remove('has-label');
+                dot.classList.remove('hidden-dot');
+            }
+        }
+
+        if (isFinePointer && ring && dot) {
+            let rx = window.innerWidth / 2, ry = window.innerHeight / 2;
+            let dx = rx, dy = ry, mx = rx, my = ry;
+            let cursorActive = false;
+
+            document.addEventListener('mousemove', e => {
+                mx = e.clientX;
+                my = e.clientY;
+                if (!cursorActive) {
+                    cursorActive = true;
+                    document.body.classList.add('has-custom-cursor');
+                    ring.classList.add('visible');
+                    dot.classList.add('visible');
+                }
+            });
+
+            document.addEventListener('mouseleave', () => {
+                ring.classList.remove('visible');
+                dot.classList.remove('visible');
+                cursorActive = false;
+            });
+
+            document.addEventListener('mousedown', e => {
+                ring.classList.add('clicking');
+                dot.classList.add('clicking');
+                const ripple = document.createElement('div');
+                ripple.className = 'cursor-ripple';
+                ripple.style.left = e.clientX + 'px';
+                ripple.style.top = e.clientY + 'px';
+                document.body.appendChild(ripple);
+                setTimeout(() => ripple.remove(), 500);
+            });
+
+            document.addEventListener('mouseup', () => {
+                ring.classList.remove('clicking');
+                dot.classList.remove('clicking');
+            });
+
+            function renderCursor() {
+                dx += (mx - dx) * 0.42;
+                dy += (my - dy) * 0.42;
+                dot.style.left = dx + 'px';
+                dot.style.top = dy + 'px';
+
+                const vx = mx - rx;
+                const vy = my - ry;
+                rx += vx * 0.14;
+                ry += vy * 0.14;
+                ring.style.left = rx + 'px';
+                ring.style.top = ry + 'px';
+
+                if (!ring.classList.contains('has-label') && !ring.classList.contains('clicking')) {
+                    const speed = Math.min(Math.hypot(vx, vy), 45);
+                    const stretch = 1 + (speed / 45) * 0.35;
+                    const squash = 1 - (speed / 45) * 0.18;
+                    const angle = Math.atan2(vy, vx) * (180 / Math.PI);
+                    ring.style.transform = `translate(-50%, -50%) rotate(${angle}deg) scale(${stretch}, ${squash})`;
+                } else if (!ring.classList.contains('clicking')) {
+                    ring.style.transform = 'translate(-50%, -50%)';
+                }
+
+                requestAnimationFrame(renderCursor);
+            }
+            renderCursor();
+        }
+
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileNav = document.getElementById('mobileNav');
+        menuBtn.addEventListener('click', () => {
+            menuBtn.classList.toggle('active');
+            mobileNav.classList.toggle('open');
+            document.body.style.overflow = mobileNav.classList.contains('open') ? 'hidden' : '';
+        });
+
+        // ============================================================
+        // PRODUCT PORTFOLIO DATA & ADMIN STUDIO
+        // ============================================================
+        const STORAGE_KEY = 'rc_product_portfolio_v1';
+        const PASS_KEY = 'rc_admin_pass_v1';
+        const GIST_TOKEN_KEY = 'rc_gist_token_v1';
+        const GIST_ID_KEY = 'rc_gist_id_v1';
+        const DEFAULT_PASS = 'riddhi2026';
+
+        let portfolioData = { gistId: '', items: [] };
+        let activeCategory = 'all';
+        let isAdmin = false;
+        let openEditorAfterUnlock = false;
+
+        const caseGrid = document.getElementById('caseGrid');
+        const adminBar = document.getElementById('adminBar');
+        const adminStatus = document.getElementById('adminStatus');
+
+        function isSafeUrl(url) {
+            if (!url) return false;
+            try {
+                const u = new URL(url, window.location.href);
+                return u.protocol === 'http:' || u.protocol === 'https:';
+            } catch {
+                return false;
+            }
+        }
+
+        function setStatus(msg) {
+            adminStatus.textContent = msg;
+        }
+
+        async function loadPortfolio() {
+            // 1. Load baseline from ./product-data.json
+            try {
+                const res = await fetch('./product-data.json', { cache: 'no-store' });
+                if (res.ok) {
+                    const base = await res.json();
+                    if (base && Array.isArray(base.items)) {
+                        portfolioData = base;
+                    }
+                }
+            } catch (err) {
+                console.warn('Could not fetch product-data.json:', err);
+            }
+
+            // 2. If Gist ID exists (either in product-data.json or local settings), fetch live cloud copy
+            const gistId = localStorage.getItem(GIST_ID_KEY) || portfolioData.gistId;
+            if (gistId) {
+                try {
+                    const gRes = await fetch(`https://api.github.com/gists/${encodeURIComponent(gistId)}`);
+                    if (gRes.ok) {
+                        const gistJson = await gRes.json();
+                        const file = gistJson.files && (gistJson.files['product-data.json'] || Object.values(gistJson.files)[0]);
+                        if (file && file.content) {
+                            const parsed = JSON.parse(file.content);
+                            if (parsed && Array.isArray(parsed.items)) {
+                                portfolioData = { gistId, items: parsed.items };
+                            }
+                        }
+                    }
+                } catch (err) {
+                    console.warn('Could not load Gist data:', err);
+                }
+            }
+
+            // 3. If local admin draft exists in browser and baseline failed or admin unlocked
+            const localRaw = localStorage.getItem(STORAGE_KEY);
+            if (localRaw && (!portfolioData.items.length || isAdmin)) {
+                try {
+                    const localParsed = JSON.parse(localRaw);
+                    if (localParsed && Array.isArray(localParsed.items) && localParsed.items.length) {
+                        portfolioData = localParsed;
+                    }
+                } catch { /* ignore malformed cache */ }
+            }
+
+            renderCards();
+        }
+
+        async function persistPortfolio() {
+            const gistId = localStorage.getItem(GIST_ID_KEY) || portfolioData.gistId || '';
+            const payload = { gistId, items: portfolioData.items };
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+
+            let savedLocalDisk = false;
+            let savedCloud = false;
+
+            // 1. Local Vite dev persistence -> public/product-data.json
+            try {
+                const res = await fetch('/api/products', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                if (res.ok) savedLocalDisk = true;
+            } catch {
+                /* Static deployment has no /api/products */
+            }
+
+            // 2. Optional GitHub Gist cloud publish
+            const token = localStorage.getItem(GIST_TOKEN_KEY);
+            if (gistId && token) {
+                try {
+                    const gRes = await fetch(`https://api.github.com/gists/${encodeURIComponent(gistId)}`, {
+                        method: 'PATCH',
+                        headers: {
+                            'Authorization': `Bearer ${token}`,
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            files: {
+                                'product-data.json': {
+                                    content: JSON.stringify(payload, null, 2)
+                                }
+                            }
+                        })
+                    });
+                    if (gRes.ok) savedCloud = true;
+                } catch (err) {
+                    console.error('Gist sync failed:', err);
+                }
+            }
+
+            if (savedCloud && savedLocalDisk) setStatus('Saved locally & published to Cloud ✓');
+            else if (savedCloud) setStatus('Published live to Cloud ✓');
+            else if (savedLocalDisk) setStatus('Saved to product-data.json ✓');
+            else setStatus('Saved in this browser (Export JSON or link Cloud Sync to publish)');
+        }
+
+        function renderCards() {
+            caseGrid.textContent = '';
+
+            const filtered = portfolioData.items.filter(item => {
+                return activeCategory === 'all' || item.category === activeCategory;
+            });
+
+            if (!filtered.length) {
+                const empty = document.createElement('div');
+                empty.className = 'empty-state';
+                empty.textContent = 'No teardowns or PRDs in this category yet.';
+                caseGrid.appendChild(empty);
+                return;
+            }
+
+            filtered.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'case-card';
+                card.addEventListener('click', () => openReader(item));
+                card.addEventListener('mouseenter', () => {
+                    if (!isAdmin) setCursorLabel('READ ↗');
+                });
+                card.addEventListener('mouseleave', () => setCursorLabel(''));
+
+                const top = document.createElement('div');
+
+                const topRow = document.createElement('div');
+                topRow.className = 'case-top-row';
+
+                const badge = document.createElement('span');
+                badge.className = 'case-badge';
+                badge.textContent = item.badge || item.category;
+                topRow.appendChild(badge);
+
+                // Admin per-card controls
+                const tools = document.createElement('div');
+                tools.className = 'card-admin-tools';
+
+                const upBtn = document.createElement('button');
+                upBtn.className = 'mini-adm';
+                upBtn.type = 'button';
+                upBtn.textContent = '↑';
+                upBtn.title = 'Move up';
+                upBtn.addEventListener('click', e => {
+                    e.stopPropagation();
+                    moveItem(item.id, -1);
+                });
+
+                const downBtn = document.createElement('button');
+                downBtn.className = 'mini-adm';
+                downBtn.type = 'button';
+                downBtn.textContent = '↓';
+                downBtn.title = 'Move down';
+                downBtn.addEventListener('click', e => {
+                    e.stopPropagation();
+                    moveItem(item.id, 1);
+                });
+
+                const editBtn = document.createElement('button');
+                editBtn.className = 'mini-adm';
+                editBtn.type = 'button';
+                editBtn.textContent = 'Edit';
+                editBtn.addEventListener('click', e => {
+                    e.stopPropagation();
+                    openEditor(item);
+                });
+
+                const delBtn = document.createElement('button');
+                delBtn.className = 'mini-adm danger';
+                delBtn.type = 'button';
+                delBtn.textContent = 'Delete';
+                delBtn.addEventListener('click', e => {
+                    e.stopPropagation();
+                    deleteItem(item.id, item.title);
+                });
+
+                tools.append(upBtn, downBtn, editBtn, delBtn);
+                topRow.appendChild(tools);
+                top.appendChild(topRow);
+
+                const h3 = document.createElement('h3');
+                h3.textContent = item.title;
+                top.appendChild(h3);
+
+                const p = document.createElement('p');
+                p.className = 'case-desc';
+                p.textContent = item.summary;
+                top.appendChild(p);
+
+                const meta = document.createElement('div');
+                meta.className = 'case-meta';
+                (item.tags || []).forEach(tagText => {
+                    const span = document.createElement('span');
+                    span.className = 'case-tag';
+                    span.textContent = tagText;
+                    meta.appendChild(span);
+                });
+                top.appendChild(meta);
+
+                const foot = document.createElement('div');
+                foot.className = 'case-foot';
+
+                const cta = document.createElement('span');
+                cta.className = 'case-cta';
+                cta.textContent = `${item.ctaLabel || 'Read'} →`;
+                foot.appendChild(cta);
+
+                if (isSafeUrl(item.externalUrl)) {
+                    const ext = document.createElement('a');
+                    ext.className = 'case-ext-link';
+                    ext.href = item.externalUrl;
+                    ext.target = '_blank';
+                    ext.rel = 'noopener noreferrer';
+                    ext.textContent = 'Live ↗';
+                    ext.addEventListener('click', e => e.stopPropagation());
+                    foot.appendChild(ext);
+                }
+
+                card.append(top, foot);
+                caseGrid.appendChild(card);
+            });
+        }
+
+        // ============================================================
+        // SAFE FORMATTED READER MODAL
+        // ============================================================
+        const readerModal = document.getElementById('readerModal');
+        function renderBodyContent(container, rawText) {
+            container.textContent = '';
+            const lines = (rawText || '').split('\n');
+            let currentList = null;
+
+            lines.forEach(line => {
+                const trimmed = line.trim();
+                if (!trimmed) {
+                    currentList = null;
+                    return;
+                }
+                if (trimmed.startsWith('### ')) {
+                    currentList = null;
+                    const h4 = document.createElement('h4');
+                    h4.textContent = trimmed.slice(4);
+                    container.appendChild(h4);
+                } else if (trimmed.startsWith('- ')) {
+                    if (!currentList) {
+                        currentList = document.createElement('ul');
+                        container.appendChild(currentList);
+                    }
+                    const li = document.createElement('li');
+                    li.textContent = trimmed.slice(2);
+                    currentList.appendChild(li);
+                } else {
+                    currentList = null;
+                    const p = document.createElement('p');
+                    p.textContent = trimmed;
+                    container.appendChild(p);
+                }
+            });
+        }
+
+        function openReader(item) {
+            document.getElementById('readerBadge').textContent = item.badge || item.category;
+            document.getElementById('readerTitle').textContent = item.title;
+
+            const takeawayWrap = document.getElementById('readerTakeawayWrap');
+            const takeawayText = document.getElementById('readerTakeaway');
+            if (item.takeaway) {
+                takeawayText.textContent = item.takeaway;
+                takeawayWrap.style.display = 'block';
+            } else {
+                takeawayWrap.style.display = 'none';
+            }
+
+            const bodyContent = item.body && item.body.trim() ? item.body : item.summary;
+            renderBodyContent(document.getElementById('readerBody'), bodyContent);
+
+            const tagsEl = document.getElementById('readerTags');
+            tagsEl.textContent = '';
+            (item.tags || []).forEach(t => {
+                const s = document.createElement('span');
+                s.className = 'case-tag';
+                s.textContent = t;
+                tagsEl.appendChild(s);
+            });
+
+            const extLink = document.getElementById('readerExtLink');
+            const readerPdf = document.getElementById('readerPdf');
+            if (isSafeUrl(item.externalUrl)) {
+                extLink.href = item.externalUrl;
+                extLink.textContent = `${item.ctaLabel || 'Open Link'} ↗`;
+                extLink.style.display = 'inline-flex';
+                if (/\.pdf(\?|$)/i.test(item.externalUrl)) {
+                    readerPdf.src = item.externalUrl;
+                    readerPdf.style.display = 'block';
+                } else {
+                    readerPdf.removeAttribute('src');
+                    readerPdf.style.display = 'none';
+                }
+            } else {
+                extLink.style.display = 'none';
+                readerPdf.removeAttribute('src');
+                readerPdf.style.display = 'none';
+            }
+
+            readerModal.classList.add('open');
+            setCursorLabel('');
+        }
+
+        document.getElementById('closeReader').addEventListener('click', () => readerModal.classList.remove('open'));
+        readerModal.addEventListener('click', e => {
+            if (e.target === readerModal) readerModal.classList.remove('open');
+        });
+
+        // ============================================================
+        // ADMIN ACTIONS (Add, Edit, Delete, Reorder, Export, Sync)
+        // ============================================================
+        const editorModal = document.getElementById('editorModal');
+        const editorForm = document.getElementById('editorForm');
+
+        function openEditor(item = null) {
+            document.getElementById('editorHeading').textContent = item ? 'Edit Entry' : 'Add / Upload Entry';
+            document.getElementById('uploadLabel').textContent = '+ Drop or click to upload a PDF, Markdown (.md), or Text file';
+            document.getElementById('docFileInput').value = '';
+            document.getElementById('editId').value = item ? item.id : '';
+            document.getElementById('editCategory').value = item ? item.category : 'teardown';
+            document.getElementById('editBadge').value = item ? item.badge : 'Product Teardown';
+            document.getElementById('editTitle').value = item ? item.title : '';
+            document.getElementById('editSummary').value = item ? item.summary : '';
+            document.getElementById('editTakeaway').value = item ? (item.takeaway || '') : '';
+            document.getElementById('editBody').value = item ? (item.body || '') : '';
+            document.getElementById('editTags').value = item ? (item.tags || []).join(', ') : '';
+            document.getElementById('editCta').value = item ? (item.ctaLabel || '') : 'Read Teardown';
+            document.getElementById('editExternalUrl').value = item ? (item.externalUrl || '') : '';
+            editorModal.classList.add('open');
+        }
+
+        // File upload handler (PDF, Markdown, Text)
+        const uploadDropzone = document.getElementById('uploadDropzone');
+        const docFileInput = document.getElementById('docFileInput');
+        const uploadLabel = document.getElementById('uploadLabel');
+
+        async function handleDocFile(file) {
+            if (!file) return;
+            const ext = file.name.split('.').pop().toLowerCase();
+            const cleanBaseName = file.name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').trim();
+
+            if (ext === 'md' || ext === 'txt') {
+                const text = await file.text();
+                const lines = text.split('\n');
+                let title = cleanBaseName;
+                if (lines[0] && lines[0].trim().startsWith('#')) {
+                    title = lines[0].replace(/^#+\s*/, '').trim();
+                    lines.shift();
+                }
+                const cleanedBody = lines.join('\n').trim();
+                const firstPara = cleanedBody.split(/\n\s*\n/).find(p => p && !p.trim().startsWith('#')) || '';
+                if (!document.getElementById('editTitle').value) document.getElementById('editTitle').value = title;
+                if (!document.getElementById('editSummary').value) document.getElementById('editSummary').value = firstPara.slice(0, 220);
+                document.getElementById('editBody').value = cleanedBody;
+                uploadLabel.textContent = `Loaded "${file.name}" ✓`;
+            } else if (ext === 'pdf') {
+                uploadLabel.textContent = `Uploading "${file.name}"...`;
+                const reader = new FileReader();
+                reader.onload = async () => {
+                    const base64 = String(reader.result).split(',')[1] || '';
+                    try {
+                        const res = await fetch('/api/upload', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ filename: file.name, base64 })
+                        });
+                        if (res.ok) {
+                            const data = await res.json();
+                            document.getElementById('editExternalUrl').value = data.url;
+                            if (!document.getElementById('editTitle').value) document.getElementById('editTitle').value = cleanBaseName;
+                            if (!document.getElementById('editCta').value || document.getElementById('editCta').value === 'Read Teardown') {
+                                document.getElementById('editCta').value = 'Open PDF';
+                            }
+                            uploadLabel.textContent = `Uploaded "${file.name}" ✓`;
+                        } else {
+                            uploadLabel.textContent = 'Upload failed — paste a Drive/Notion PDF link below instead';
+                        }
+                    } catch {
+                        uploadLabel.textContent = 'Local upload unavailable here — paste a Drive/Notion link below';
+                    }
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        uploadDropzone.addEventListener('click', () => docFileInput.click());
+        docFileInput.addEventListener('change', e => handleDocFile(e.target.files[0]));
+        uploadDropzone.addEventListener('dragover', e => {
+            e.preventDefault();
+            uploadDropzone.classList.add('dragover');
+        });
+        uploadDropzone.addEventListener('dragleave', () => uploadDropzone.classList.remove('dragover'));
+        uploadDropzone.addEventListener('drop', e => {
+            e.preventDefault();
+            uploadDropzone.classList.remove('dragover');
+            handleDocFile(e.dataTransfer.files[0]);
+        });
+
+        editorForm.addEventListener('submit', async e => {
+            e.preventDefault();
+            const existingId = document.getElementById('editId').value;
+            const tagsRaw = document.getElementById('editTags').value;
+            const newItem = {
+                id: existingId || ('item-' + Date.now()),
+                category: document.getElementById('editCategory').value,
+                badge: document.getElementById('editBadge').value.trim(),
+                title: document.getElementById('editTitle').value.trim(),
+                summary: document.getElementById('editSummary').value.trim(),
+                takeaway: document.getElementById('editTakeaway').value.trim(),
+                body: document.getElementById('editBody').value.trim(),
+                tags: tagsRaw.split(',').map(s => s.trim()).filter(Boolean),
+                ctaLabel: document.getElementById('editCta').value.trim() || 'Read',
+                externalUrl: document.getElementById('editExternalUrl').value.trim()
+            };
+
+            if (existingId) {
+                const idx = portfolioData.items.findIndex(x => x.id === existingId);
+                if (idx !== -1) portfolioData.items[idx] = newItem;
+            } else {
+                portfolioData.items.unshift(newItem);
+            }
+
+            editorModal.classList.remove('open');
+            renderCards();
+            await persistPortfolio();
+        });
+
+        async function deleteItem(id, title) {
+            if (!confirm(`Delete "${title}"?`)) return;
+            portfolioData.items = portfolioData.items.filter(x => x.id !== id);
+            renderCards();
+            await persistPortfolio();
+        }
+
+        async function moveItem(id, delta) {
+            const idx = portfolioData.items.findIndex(x => x.id === id);
+            const target = idx + delta;
+            if (idx < 0 || target < 0 || target >= portfolioData.items.length) return;
+            const [item] = portfolioData.items.splice(idx, 1);
+            portfolioData.items.splice(target, 0, item);
+            renderCards();
+            await persistPortfolio();
+        }
+
+        document.getElementById('newItemBtn').addEventListener('click', () => openEditor(null));
+        document.getElementById('closeEditor').addEventListener('click', () => editorModal.classList.remove('open'));
+        document.getElementById('cancelEditor').addEventListener('click', () => editorModal.classList.remove('open'));
+
+        document.getElementById('exportJsonBtn').addEventListener('click', () => {
+            const blob = new Blob([JSON.stringify(portfolioData, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'product-data.json';
+            a.click();
+            URL.revokeObjectURL(url);
+            setStatus('Downloaded product-data.json');
+        });
+
+        // ============================================================
+        // PASSCODE & CLOUD SYNC MODALS
+        // ============================================================
+        const passModal = document.getElementById('passModal');
+        const passForm = document.getElementById('passForm');
+        const passInput = document.getElementById('passInput');
+        const passError = document.getElementById('passError');
+
+        function enterAdminMode() {
+            isAdmin = true;
+            document.body.classList.add('admin-mode');
+            adminBar.classList.add('open');
+            setStatus('Admin unlocked');
+            renderCards();
+        }
+
+        function exitAdminMode() {
+            isAdmin = false;
+            document.body.classList.remove('admin-mode');
+            adminBar.classList.remove('open');
+            renderCards();
+        }
+
+        function promptAdmin() {
+            if (isAdmin) return;
+            passError.style.display = 'none';
+            passInput.value = '';
+            passModal.classList.add('open');
+            setTimeout(() => passInput.focus(), 50);
+        }
+
+        passForm.addEventListener('submit', e => {
+            e.preventDefault();
+            const expected = localStorage.getItem(PASS_KEY) || DEFAULT_PASS;
+            if (passInput.value === expected) {
+                passModal.classList.remove('open');
+                enterAdminMode();
+                if (openEditorAfterUnlock) {
+                    openEditorAfterUnlock = false;
+                    openEditor(null);
+                }
+            } else {
+                passError.style.display = 'block';
+            }
+        });
+
+        document.getElementById('plusAddBtn').addEventListener('click', () => {
+            if (isAdmin) {
+                openEditor(null);
+            } else {
+                openEditorAfterUnlock = true;
+                promptAdmin();
+            }
+        });
+
+        document.getElementById('adminTrigger').addEventListener('click', () => {
+            openEditorAfterUnlock = false;
+            promptAdmin();
+        });
+        document.getElementById('closePass').addEventListener('click', () => passModal.classList.remove('open'));
+        document.getElementById('exitAdminBtn').addEventListener('click', exitAdminMode);
+
+        // Cloud Sync Modal
+        const syncModal = document.getElementById('syncModal');
+        document.getElementById('cloudSyncBtn').addEventListener('click', () => {
+            document.getElementById('syncGistId').value = localStorage.getItem(GIST_ID_KEY) || portfolioData.gistId || '';
+            document.getElementById('syncToken').value = localStorage.getItem(GIST_TOKEN_KEY) || '';
+            document.getElementById('syncPasscode').value = '';
+            syncModal.classList.add('open');
+        });
+
+        document.getElementById('syncForm').addEventListener('submit', async e => {
+            e.preventDefault();
+            const gistId = document.getElementById('syncGistId').value.trim();
+            const token = document.getElementById('syncToken').value.trim();
+            const newPass = document.getElementById('syncPasscode').value;
+
+            if (gistId) localStorage.setItem(GIST_ID_KEY, gistId);
+            else localStorage.removeItem(GIST_ID_KEY);
+
+            if (token) localStorage.setItem(GIST_TOKEN_KEY, token);
+            if (newPass) localStorage.setItem(PASS_KEY, newPass);
+
+            portfolioData.gistId = gistId;
+            syncModal.classList.remove('open');
+            await persistPortfolio();
+        });
+
+        document.getElementById('closeSync').addEventListener('click', () => syncModal.classList.remove('open'));
+        document.getElementById('cancelSync').addEventListener('click', () => syncModal.classList.remove('open'));
+
+        // Filters
+        document.querySelectorAll('#filterBar .filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('#filterBar .filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                activeCategory = btn.dataset.cat;
+                renderCards();
+            });
+        });
+
+        // Shortcut Ctrl+Shift+A or ?admin=1
+        document.addEventListener('keydown', e => {
+            if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'a') {
+                e.preventDefault();
+                promptAdmin();
+            }
+            if (e.key === 'Escape') {
+                readerModal.classList.remove('open');
+                editorModal.classList.remove('open');
+                passModal.classList.remove('open');
+                syncModal.classList.remove('open');
+            }
+        });
+
+        if (new URLSearchParams(window.location.search).get('admin') === '1') {
+            promptAdmin();
+        }
+
+        // Initial load
+        loadPortfolio();
+    </script>
+</body>
+</html>
