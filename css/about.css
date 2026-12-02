@@ -64,7 +64,7 @@
     transition: z-index 0s;
 }
 
-.about-point:hover,
+.about-point.scroll-hover,
 .about-point.active {
     z-index: 25;
 }
@@ -99,12 +99,12 @@
     transition: transform 0.3s var(--ease);
 }
 
-.about-point:hover .point-num,
+.about-point.scroll-hover .point-num,
 .about-point.active .point-num {
     transform: scale(1.06);
 }
 
-.about-left .about-point:hover .point-body,
+.about-left .about-point.scroll-hover .point-body,
 .about-left .about-point.active .point-body {
     border-color: var(--wine);
     background: var(--wine);
@@ -112,7 +112,7 @@
     box-shadow: 0 14px 36px rgba(95, 5, 28, 0.28);
 }
 
-.about-right .about-point:hover .point-body,
+.about-right .about-point.scroll-hover .point-body,
 .about-right .about-point.active .point-body {
     border-color: var(--wine);
     background: var(--wine);
@@ -129,7 +129,7 @@
     transition: color 0.3s ease;
 }
 
-.about-point:hover p,
+.about-point.scroll-hover p,
 .about-point.active p {
     color: var(--blush);
 }
@@ -179,20 +179,20 @@
     transition-delay: 0.1s;
 }
 
-/* Fan out smoothly on hover / tap */
-.about-point:hover .p-card.p1,
+/* Fan out smoothly on hover / scroll-under-pointer / tap */
+.about-point.scroll-hover .p-card.p1,
 .about-point.active .p-card.p1 {
     opacity: 1;
     transform: translateY(-64px) translateX(-8px) scale(1) rotate(-14deg);
 }
 
-.about-point:hover .p-card.p2,
+.about-point.scroll-hover .p-card.p2,
 .about-point.active .p-card.p2 {
     opacity: 1;
     transform: translateX(-50%) translateY(-78px) scale(1.04) rotate(2deg);
 }
 
-.about-point:hover .p-card.p3,
+.about-point.scroll-hover .p-card.p3,
 .about-point.active .p-card.p3 {
     opacity: 1;
     transform: translateY(-62px) translateX(8px) scale(1) rotate(13deg);

@@ -1,21 +1,80 @@
 /* ============================================================
-   LEADERSHIP & COMMUNITY — Deep Wine Room
+   LEADERSHIP & COMMUNITY (STICKY HORIZONTAL CARDS) — Deep Wine Room
    ============================================================ */
-.lead-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 20px;
-    margin-top: 40px;
+
+.lead-section {
+    position: relative;
+    padding: 0;
 }
 
+.lead-sticky {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 84px 0 36px;
+}
+
+.lead-track {
+    display: flex;
+    align-items: stretch;
+    gap: 28px;
+    padding-left: max(40px, calc((100vw - 1220px) / 2 + 40px));
+    padding-right: 120px;
+    width: max-content;
+    will-change: transform;
+}
+
+/* Left Intro Panel */
+.lead-intro {
+    width: 340px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-right: 16px;
+}
+
+.lead-kicker {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--olive-bright);
+    margin-bottom: 16px;
+}
+
+.lead-intro .sec-heading {
+    margin-bottom: 18px;
+}
+
+.lead-hint {
+    font-size: 0.94rem;
+    color: var(--blush-soft);
+    line-height: 1.6;
+    max-width: 270px;
+}
+
+/* Horizontal Leadership Card */
 .lead-card {
+    width: 390px;
+    min-height: 310px;
+    flex-shrink: 0;
     background: var(--wine);
-    border: 1px solid var(--blush-border);
-    border-radius: 16px;
+    border: 1.5px solid var(--blush-border);
+    border-radius: 20px;
     padding: 28px;
-    transition: all 0.4s var(--ease);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: border-color 0.35s ease, transform 0.35s var(--ease), box-shadow 0.35s ease;
     position: relative;
     overflow: hidden;
+    box-shadow: 0 18px 44px rgba(15, 0, 4, 0.36);
 }
 
 .lead-card::before {
@@ -34,27 +93,47 @@
 .lead-card:hover {
     border-color: var(--olive);
     transform: translateY(-4px);
-    box-shadow: 0 16px 40px rgba(15, 0, 4, 0.4);
+    box-shadow: 0 24px 56px rgba(15, 0, 4, 0.52);
 }
 
 .lead-card:hover::before {
     transform: scaleX(1);
 }
 
-.lead-emoji {
-    font-size: 1.4rem;
+.lead-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
     margin-bottom: 14px;
+}
+
+.lead-num {
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--wine-dark);
+    background: var(--olive);
+    padding: 3px 10px;
+    border-radius: 999px;
+    letter-spacing: 1px;
+}
+
+.lead-emoji {
+    font-size: 1.25rem;
     color: var(--olive);
     font-weight: 700;
+    line-height: 1;
 }
 
 .lead-role {
     font-family: var(--display);
-    font-size: 1.2rem;
-    font-weight: 700;
+    font-size: 1.45rem;
+    font-weight: 800;
     color: var(--blush);
     margin-bottom: 6px;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
 }
 
 .lead-org {
@@ -63,25 +142,77 @@
     color: var(--olive-bright);
     text-transform: uppercase;
     letter-spacing: 1.5px;
-    margin-bottom: 8px;
+    margin-bottom: 6px;
 }
 
 .lead-time {
     font-family: var(--mono);
     font-weight: 400;
-    font-size: 0.74rem;
+    font-size: 0.72rem;
     color: var(--blush-muted);
-    margin-bottom: 14px;
+    margin-bottom: 16px;
 }
 
 .lead-info {
     font-size: 0.88rem;
     color: var(--blush-soft);
     line-height: 1.65;
+    padding-top: 16px;
+    border-top: 1px solid var(--blush-border);
 }
 
+/* Bottom Progress Wire */
+.lead-wire-bar {
+    max-width: 1220px;
+    width: 100%;
+    margin: 38px auto 0;
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+/* Mobile Fallback */
 @media (max-width: 768px) {
-    .lead-grid {
-        grid-template-columns: 1fr;
+    .lead-section {
+        height: auto !important;
+        padding: var(--gap) 0;
+    }
+
+    .lead-sticky {
+        position: static;
+        height: auto;
+        overflow: visible;
+        padding: 0;
+    }
+
+    .lead-track {
+        width: 100%;
+        overflow-x: auto;
+        padding: 0 24px 12px;
+        gap: 18px;
+        transform: none !important;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+    }
+
+    .lead-track::-webkit-scrollbar {
+        display: none;
+    }
+
+    .lead-intro {
+        width: 260px;
+        scroll-snap-align: start;
+    }
+
+    .lead-card {
+        width: 300px;
+        min-height: 290px;
+        padding: 24px;
+        scroll-snap-align: start;
+    }
+
+    .lead-wire-bar {
+        display: none;
     }
 }

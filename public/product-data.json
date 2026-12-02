@@ -2,16 +2,36 @@
   "gistId": "",
   "items": [
     {
-      "id": "item-1796151815275",
+      "id": "fampay-teardown",
       "category": "teardown",
       "badge": "Product Teardown",
-      "title": "RIDDHI RESUME",
-      "summary": "resume",
-      "takeaway": "",
-      "body": "",
-      "tags": [],
-      "ctaLabel": "Open PDF",
-      "externalUrl": "./uploads/RIDDHI_RESUME.pdf"
+      "title": "FamPay: The 18-Year-Old Retention Cliff",
+      "summary": "A first-hand PM teardown of India's first teen neobank — analyzing the 2023 IDFC crisis, the baked-in age-18 expiry date, and a retention-first roadmap to graduate teens into adult banking.",
+      "takeaway": "FamPay was designed for ages 13–18 without building what happens at 18 — every user had an expiry date baked in.",
+      "body": "### What FamPay Built\nIndia's first teen neobank (ages 13–18) with a numberless prepaid card + UPI and dual interfaces for teens and parents, scaling from 1.35M users (2021) to 10M users (2022).\n\n### The Crisis & Retention Cliff\nWhen IDFC cut ties in Feb 2023 after Zeta scrapped Fusion, FamPay scrambled to migrate to Tri O Tech (~30% user drop-off, revenue down 51.5% in FY23) — surfacing the deeper gap that the adult banking layer hadn't been built yet.\n\n### Retention-First Roadmap\n- FamSave: Goal-based savings jars to build habits before income arrives.\n- FamScore: A financial behaviour score built on saving and spending patterns rather than credit history.\n- FamGrad: An 18+ account with a secured credit card unlocked by FamScore, making turning 18 feel like a promotion.",
+      "tags": [
+        "FinTech",
+        "Retention",
+        "Teen Banking"
+      ],
+      "externalUrl": "./uploads/Fampay.pdf",
+      "ctaLabel": "Open PDF"
+    },
+    {
+      "id": "meesho-teardown",
+      "category": "teardown",
+      "badge": "Product Teardown",
+      "title": "Meesho: Growth vs. the Trust Ceiling",
+      "summary": "Deconstructing Meesho's 0% commission Bharat-first commerce engine (264M+ ATUs), its Hinglish search moat, and the three catalog and pricing failures eroding user trust.",
+      "takeaway": "Price-sensitive users have very little tolerance for surprises — fixing catalog data quality and checkout transparency unlocks Meesho's trust flywheel.",
+      "body": "### What Works: Bharat-First Moat\nServes 264M+ ATUs across Tier 2–4 India with 0% seller commission (monetizing via Valmo logistics, seller ads, Meesho Mall 2–5% fee, and Instant Cash) plus resilient Hinglish search (\"baccho k jute\" → child shoe).\n\n### Three Trust Breaks\n- Silent Cart Price Hike: Individual listing prices quietly increase when adding multiple items to cart with no fee explanation.\n- Catalog Integrity: Sellers duplicate listings under different fake brand names for the same image and ₹101 price, driving decision fatigue.\n- Sort Reliability: Price Low-to-High breaks on categories with messy upstream catalog data.\n\n### Prioritized PM Fixes\n- Cart price transparency before checkout.\n- Flagging duplicate images + prices across different \"brand\" names.\n- Fixing catalog data quality upstream to restore sort consistency.",
+      "tags": [
+        "E-Commerce",
+        "Trust & UX",
+        "Bharat Tech"
+      ],
+      "externalUrl": "./uploads/meesho.pdf",
+      "ctaLabel": "Open PDF"
     },
     {
       "id": "coredump-prd",
@@ -28,54 +48,6 @@
       ],
       "externalUrl": "https://coredump.onrender.com",
       "ctaLabel": "Explore Live Product"
-    },
-    {
-      "id": "swiggy-teardown",
-      "category": "teardown",
-      "badge": "Product Teardown",
-      "title": "Swiggy Onboarding & Hyper-Local Retention",
-      "summary": "Reverse engineering how Swiggy minimizes friction prior to value discovery and maintains retention through automated location and contextual delivery prompts.",
-      "takeaway": "Reduce friction before value delivery. Let users experience the product before asking for commitment.",
-      "body": "### What Swiggy Gets Right\nSwiggy collapses time-to-first-value by auto-detecting location and surfacing hyper-local restaurants within 3 taps — with zero mandatory sign-up wall before browsing.\n\n### Key Growth Loops\n- Progressive Profiling: Phone OTP only appears at checkout when intent is highest.\n- Contextual Urgency: Dynamic ETA badges and live order tracking reduce post-purchase anxiety.",
-      "tags": [
-        "Q-Commerce",
-        "UX Teardown",
-        "Growth"
-      ],
-      "externalUrl": "",
-      "ctaLabel": "Read Teardown"
-    },
-    {
-      "id": "notion-pricing-teardown",
-      "category": "teardown",
-      "badge": "Teardown & Monetization",
-      "title": "Notion: The Viral PLG & Pricing Wedge",
-      "summary": "Deconstruction of Notion's free-to-paid conversion mechanics, multi-seat workplace mechanics, and pricing psychologies that turned students into enterprise champions.",
-      "takeaway": "Free-to-paid conversion works best when the upgrade unlocks collaboration, not just individual features.",
-      "body": "### The PLG Engine\nNotion gives solo users and students virtually unlimited room to build personal knowledge bases, creating deep switching costs before any monetization gate.\n\n### The Monetization Wedge\nOnce a user shares a workspace with teammates, team permissions, shared block limits, and admin controls naturally trigger paid workspace upgrades.",
-      "tags": [
-        "PLG",
-        "Monetization",
-        "SaaS Strategy"
-      ],
-      "externalUrl": "",
-      "ctaLabel": "Read Teardown"
-    },
-    {
-      "id": "cred-gamification",
-      "category": "teardown",
-      "badge": "Behavioral Teardown",
-      "title": "CRED: Habit Loops in Low-Frequency Actions",
-      "summary": "How CRED turned mundane credit card utility bills into high-frequency dopamine triggers with scratch cards, coin economies, and tiered exclusivity.",
-      "takeaway": "Gamification works when the reward feels earned and the core action becomes the trigger for the next loop.",
-      "body": "### Turning Utility into Habit\nPaying a monthly credit card bill is traditionally a chore with low emotional payoff.\n\n### Hook Model Breakdown\n- Trigger: Due-date reminders & reward streaks.\n- Action: 1-tap bill settlement.\n- Variable Reward: Mystery cashback jackpots, curated store drops, and CRED Coins.",
-      "tags": [
-        "FinTech",
-        "Gamification",
-        "Hook Model"
-      ],
-      "externalUrl": "",
-      "ctaLabel": "Read Teardown"
     },
     {
       "id": "ai-caption-studio",

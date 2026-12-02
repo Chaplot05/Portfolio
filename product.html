@@ -708,8 +708,9 @@
             <div class="pm-controls">
                 <div class="filter-bar" id="filterBar">
                     <button class="filter-btn active" data-cat="all">All Work</button>
-                    <button class="filter-btn" data-cat="prd">PRDs & Specs</button>
                     <button class="filter-btn" data-cat="teardown">Teardowns</button>
+                    <button class="filter-btn" data-cat="proposal">Feature Proposals</button>
+                    <button class="filter-btn" data-cat="prd">PRDs & Specs</button>
                     <button class="filter-btn" data-cat="casestudy">Case Studies</button>
                 </div>
                 <button class="plus-add-btn" id="plusAddBtn" type="button" title="Upload / Add Teardown or PRD" aria-label="Upload or add teardown or PRD">+</button>
@@ -785,6 +786,7 @@
                         <label for="editCategory">Category</label>
                         <select id="editCategory" required>
                             <option value="teardown">Teardown</option>
+                            <option value="proposal">Feature Proposal</option>
                             <option value="prd">PRD & Specs</option>
                             <option value="casestudy">Case Study</option>
                         </select>
@@ -1138,7 +1140,7 @@
             if (!filtered.length) {
                 const empty = document.createElement('div');
                 empty.className = 'empty-state';
-                empty.textContent = 'No teardowns or PRDs in this category yet.';
+                empty.textContent = 'No items in this category yet — use + to add one.';
                 caseGrid.appendChild(empty);
                 return;
             }

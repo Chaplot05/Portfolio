@@ -56,7 +56,48 @@
 
     <!-- NAV -->
     <nav class="nav" id="nav">
-        <a href="#hero" class="nav-logo">RC</a>
+        <div class="nav-left">
+            <a href="#hero" class="nav-logo">RC</a>
+            <!-- COMPACT NAVBAR VIBE / SPOTIFY BLOB -->
+            <div class="vibe-wrap">
+                <div class="vibe-player" id="vibePlayer">
+                    <div class="vibe-disc" id="vibeDisc" title="Click to Play/Pause Vibe Track"></div>
+                    <div class="vibe-waves">
+                        <span class="vibe-wave-bar"></span>
+                        <span class="vibe-wave-bar"></span>
+                        <span class="vibe-wave-bar"></span>
+                    </div>
+                    <div class="vibe-info">
+                        <span class="vibe-title">Midnight Focus <span style="font-size:0.54rem;">🎧</span></span>
+                        <span class="vibe-artist">Lofi Study Chill · Riddhi's Mix</span>
+                    </div>
+                    <button class="vibe-btn" id="vibeToggleBtn" aria-label="Toggle Play">
+                        <svg id="vibeIconPlay" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                        <svg id="vibeIconPause" viewBox="0 0 24 24" style="display:none;"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
+                    </button>
+                    <button type="button" class="spotify-pill" id="spotifyDrawerToggle" title="Open Spotify Player">
+                        <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+                        <span>Spotify</span>
+                    </button>
+                </div>
+
+                <!-- EXPANDABLE SPOTIFY PLAYLIST DRAWER -->
+                <div class="spotify-drawer" id="spotifyDrawer">
+                    <div class="spotify-drawer-head">
+                        <span>Riddhi's Spotify</span>
+                        <button type="button" class="spotify-close" id="spotifyDrawerClose" aria-label="Close">×</button>
+                    </div>
+                    <iframe class="spotify-embed-frame" id="spotifyEmbedFrame" style="display:none;" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Spotify Player"></iframe>
+                    <div class="spotify-setup" id="spotifySetup">
+                        <p>Paste any public Spotify Playlist, Album, or Track link to preview it right here:</p>
+                        <div class="spotify-setup-row">
+                            <input type="text" id="spotifyUrlInput" placeholder="https://open.spotify.com/playlist/..." />
+                            <button type="button" id="spotifyUrlSave">Load</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
         <ul class="nav-links">
             <li><a href="#about">About</a></li>
             <li><a href="#journey">Journey</a></li>
@@ -713,8 +754,8 @@
         </div>
     </section>
 
-    <!-- ============ LEADERSHIP ============ -->
-    <section class="section section-wine-deep" id="leadership">
+    <!-- ============ LEADERSHIP (HORIZONTAL TOUCHPAD-SCROLL CARDS) ============ -->
+    <section class="lead-section section-wine-deep" id="leadership">
         <!-- Pinned Off-The-Track Polaroid on the far left margin -->
         <div class="off-polaroid pinned-polaroid reveal" id="interests">
             <div class="off-photo">
@@ -726,38 +767,81 @@
             </div>
             <div class="off-caption">off the track</div>
         </div>
-        <div class="container">
-            <h2 class="sec-heading reveal">Where I <i>lead & contribute</i></h2>
-            <div class="sec-line reveal"></div>
-            <div class="lead-grid">
-                <div class="lead-card reveal">
-                    <div class="lead-emoji">☆</div>
-                    <div class="lead-role">President</div>
-                    <div class="lead-org">RPA Club — Bennett University</div>
-                    <div class="lead-time">Aug 2024 — Aug 2025</div>
+
+        <div class="lead-sticky" id="leadSticky">
+            <div class="lead-track" id="leadTrack">
+                <!-- Left Intro -->
+                <div class="lead-intro">
+                    <span class="lead-kicker">Leadership &amp; Community (04)</span>
+                    <h2 class="sec-heading">Where I <i>lead &amp; contribute.</i></h2>
+                    <p class="lead-hint">Keep scrolling; it moves sideways →</p>
+                </div>
+
+                <!-- 01: President — RPA Club -->
+                <div class="lead-card">
+                    <div>
+                        <div class="lead-card-top">
+                            <span class="lead-num">01</span>
+                            <span class="lead-emoji">☆</span>
+                        </div>
+                        <div class="lead-role">President</div>
+                        <div class="lead-org">RPA Club — Bennett University</div>
+                        <div class="lead-time">Aug 2024 — Aug 2025</div>
+                    </div>
                     <div class="lead-info">Managed a product roadmap of 12+ events — workshops, hackathons, and tech talks. Ran user feedback surveys to iterate on event quality and drove community growth from the ground up.</div>
                 </div>
-                <div class="lead-card reveal">
-                    <div class="lead-emoji">⌂</div>
-                    <div class="lead-role">Student Section Representative</div>
-                    <div class="lead-org">IEEE — Bennett University</div>
-                    <div class="lead-time">2024 — Aug 2025</div>
+
+                <!-- 02: Student Section Representative — IEEE -->
+                <div class="lead-card">
+                    <div>
+                        <div class="lead-card-top">
+                            <span class="lead-num">02</span>
+                            <span class="lead-emoji">⌂</span>
+                        </div>
+                        <div class="lead-role">Student Section Representative</div>
+                        <div class="lead-org">IEEE — Bennett University</div>
+                        <div class="lead-time">2024 — Aug 2025</div>
+                    </div>
                     <div class="lead-info">Owned stakeholder communication between students and IEEE leadership. Organized cross-functional technical events and fostered a culture of research and innovation.</div>
                 </div>
-                <div class="lead-card reveal">
-                    <div class="lead-emoji">△</div>
-                    <div class="lead-role">Core Member</div>
-                    <div class="lead-org">Google Developer Groups on Campus</div>
-                    <div class="lead-time">2023 — Aug 2024</div>
+
+                <!-- 03: Core Member — GDG -->
+                <div class="lead-card">
+                    <div>
+                        <div class="lead-card-top">
+                            <span class="lead-num">03</span>
+                            <span class="lead-emoji">△</span>
+                        </div>
+                        <div class="lead-role">Core Member</div>
+                        <div class="lead-org">Google Developer Groups on Campus</div>
+                        <div class="lead-time">2023 — Aug 2024</div>
+                    </div>
                     <div class="lead-info">Organized developer events and study jams — bridging the gap between campus talent and industry skills through hands-on learning experiences.</div>
                 </div>
-                <div class="lead-card reveal">
-                    <div class="lead-emoji">◇</div>
-                    <div class="lead-role">Core Member</div>
-                    <div class="lead-org">AI Society — Bennett University</div>
-                    <div class="lead-time">2023 — Aug 2024</div>
+
+                <!-- 04: Core Member — AI Society -->
+                <div class="lead-card">
+                    <div>
+                        <div class="lead-card-top">
+                            <span class="lead-num">04</span>
+                            <span class="lead-emoji">◇</span>
+                        </div>
+                        <div class="lead-role">Core Member</div>
+                        <div class="lead-org">AI Society — Bennett University</div>
+                        <div class="lead-time">2023 — Aug 2024</div>
+                    </div>
                     <div class="lead-info">Drove AI awareness and hands-on learning on campus — from beginner workshops to advanced ML project showcases. Helped shape the community’s direction and programming.</div>
                 </div>
+            </div>
+
+            <!-- Bottom Progress Wire -->
+            <div class="lead-wire-bar" aria-hidden="true">
+                <span class="wire-num active" id="leadWireLeft">01</span>
+                <div class="wire-line">
+                    <div class="wire-fill" id="leadWireFill"></div>
+                    <div class="wire-node" id="leadWireNode"></div>
+                </div>
+                <span class="wire-num" id="leadWireRight">04</span>
             </div>
         </div>
     </section>
@@ -798,44 +882,6 @@
             <p class="contact-note reveal">✉️ drop me a line — let's make something amazing happen.</p>
         </div>
     </section>
-
-    <!-- FLOATING SPOTIFY VIBE PLAYER -->
-    <div class="vibe-player" id="vibePlayer">
-        <div class="vibe-disc" id="vibeDisc" title="Click to Play/Pause Vibe Track"></div>
-        <div class="vibe-waves">
-            <span class="vibe-wave-bar"></span>
-            <span class="vibe-wave-bar"></span>
-            <span class="vibe-wave-bar"></span>
-        </div>
-        <div class="vibe-info">
-            <span class="vibe-title">Midnight Focus <span style="font-size:0.6rem;">🎧</span></span>
-            <span class="vibe-artist">Lofi Study Chill · Riddhi's Mix</span>
-        </div>
-        <button class="vibe-btn" id="vibeToggleBtn" aria-label="Toggle Play">
-            <svg id="vibeIconPlay" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-            <svg id="vibeIconPause" viewBox="0 0 24 24" style="display:none;"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
-        </button>
-        <button type="button" class="spotify-pill" id="spotifyDrawerToggle" title="Open Spotify Player">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
-            Spotify
-        </button>
-    </div>
-
-    <!-- EXPANDABLE SPOTIFY PLAYLIST DRAWER -->
-    <div class="spotify-drawer" id="spotifyDrawer">
-        <div class="spotify-drawer-head">
-            <span>Riddhi's Spotify</span>
-            <button type="button" class="spotify-close" id="spotifyDrawerClose" aria-label="Close">×</button>
-        </div>
-        <iframe class="spotify-embed-frame" id="spotifyEmbedFrame" style="display:none;" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Spotify Player"></iframe>
-        <div class="spotify-setup" id="spotifySetup">
-            <p>Paste any public Spotify Playlist, Album, or Track link to preview it right here:</p>
-            <div class="spotify-setup-row">
-                <input type="text" id="spotifyUrlInput" placeholder="https://open.spotify.com/playlist/..." />
-                <button type="button" id="spotifyUrlSave">Load</button>
-            </div>
-        </div>
-    </div>
 
     <!-- AUDIO ELEMENT (Chill Royalty-Free Lo-Fi Stream) -->
     <audio id="vibeAudio" preload="none" loop>
@@ -1105,10 +1151,16 @@
             }, { passive: true });
         }
 
-        // Me Core: tap/click support so 3 Polaroids fan out on touch devices too
+        // Me Core: tap support (touch) + live hit-test hover on mousemove/wheel/scroll
         const aboutPoints = document.querySelectorAll('.about-point');
+        let lastDownType = 'mouse';
+        document.addEventListener('pointerdown', e => {
+            lastDownType = e.pointerType || 'mouse';
+        }, { passive: true });
+
         aboutPoints.forEach(pt => {
             pt.addEventListener('click', e => {
+                if (lastDownType === 'mouse' && isFinePointer) return;
                 e.stopPropagation();
                 const wasActive = pt.classList.contains('active');
                 aboutPoints.forEach(p => p.classList.remove('active'));
@@ -1118,6 +1170,54 @@
         document.addEventListener('click', () => {
             aboutPoints.forEach(p => p.classList.remove('active'));
         });
+
+        if (isFinePointer) {
+            let lastPointerX = 0;
+            let lastPointerY = 0;
+            let hasPointerPos = false;
+            let hoverRafPending = false;
+
+            function syncHoverUnderPointer() {
+                hoverRafPending = false;
+                if (!hasPointerPos) return;
+                const hit = document.elementFromPoint(lastPointerX, lastPointerY);
+                const hoveredPoint = hit ? hit.closest('.about-point') : null;
+                aboutPoints.forEach(p => p.classList.toggle('scroll-hover', p === hoveredPoint));
+                if (ring) {
+                    const interactive = hit ? hit.closest('a, button, .lead-card, .skill, .btn, .c-link, .teardown-card, .pm-step, .skill-category, .cf-card, .path-card, .about-point') : null;
+                    ring.classList.toggle('hover', Boolean(interactive));
+                }
+            }
+
+            function scheduleHoverSync() {
+                if (!hoverRafPending) {
+                    hoverRafPending = true;
+                    requestAnimationFrame(syncHoverUnderPointer);
+                }
+            }
+
+            document.addEventListener('mousemove', e => {
+                lastPointerX = e.clientX;
+                lastPointerY = e.clientY;
+                hasPointerPos = true;
+                scheduleHoverSync();
+            }, { passive: true });
+
+            document.addEventListener('wheel', e => {
+                lastPointerX = e.clientX;
+                lastPointerY = e.clientY;
+                hasPointerPos = true;
+                scheduleHoverSync();
+            }, { passive: true });
+
+            document.addEventListener('mouseleave', () => {
+                hasPointerPos = false;
+                aboutPoints.forEach(p => p.classList.remove('scroll-hover'));
+                if (ring) ring.classList.remove('hover');
+            });
+
+            window.addEventListener('scroll', scheduleHoverSync, { passive: true });
+        }
 
         // Navbar scroll + Adaptive Blush blending + Reading Progress Thread + Active section link
         const nav = document.getElementById('nav');
@@ -1190,58 +1290,77 @@
             });
         });
 
-        // Sticky Horizontal Scroll Tech Stack + Progress Wire
-        const skillsSection = document.getElementById('skills');
-        const skillsTrack = document.getElementById('skillsTrack');
-        const wireFill = document.getElementById('wireFill');
-        const wireNode = document.getElementById('wireNode');
-        const wireNumLeft = document.getElementById('wireNumLeft');
-        let skillsMaxX = 0;
+        // Sticky Horizontal Scroll Sections (Tech Stack & Leadership) + Progress Wire
+        function initHorizontalScroll({ sectionId, trackId, wireFillId, wireNodeId, wireNumId, totalCards }) {
+            const section = document.getElementById(sectionId);
+            const track = document.getElementById(trackId);
+            const wireFill = document.getElementById(wireFillId);
+            const wireNode = document.getElementById(wireNodeId);
+            const wireNumLeft = document.getElementById(wireNumId);
+            if (!section || !track) return;
 
-        function layoutSkillsScroll() {
-            if (!skillsSection || !skillsTrack) return;
-            if (window.innerWidth <= 768) {
-                skillsSection.style.height = '';
-                skillsTrack.style.transform = '';
-                return;
+            let maxX = 0;
+
+            function update() {
+                if (window.innerWidth <= 768) return;
+                const rect = section.getBoundingClientRect();
+                const traveled = Math.min(Math.max(-rect.top, 0), maxX);
+                const progress = maxX > 0 ? traveled / maxX : 0;
+
+                track.style.transform = `translate3d(${-traveled.toFixed(1)}px, 0, 0)`;
+
+                if (wireFill) wireFill.style.width = `${(progress * 100).toFixed(2)}%`;
+                if (wireNode) wireNode.style.left = `${(progress * 100).toFixed(2)}%`;
+                if (wireNumLeft) {
+                    const activeIdx = Math.min(totalCards, Math.max(1, Math.round(progress * (totalCards - 1)) + 1));
+                    wireNumLeft.textContent = String(activeIdx).padStart(2, '0');
+                }
             }
-            skillsMaxX = Math.max(0, skillsTrack.scrollWidth - window.innerWidth);
-            skillsSection.style.height = (window.innerHeight + skillsMaxX) + 'px';
-            updateSkillsScroll();
-        }
 
-        function updateSkillsScroll() {
-            if (!skillsSection || !skillsTrack || window.innerWidth <= 768) return;
-            const rect = skillsSection.getBoundingClientRect();
-            const traveled = Math.min(Math.max(-rect.top, 0), skillsMaxX);
-            const progress = skillsMaxX > 0 ? traveled / skillsMaxX : 0;
-
-            skillsTrack.style.transform = `translate3d(${-traveled.toFixed(1)}px, 0, 0)`;
-
-            if (wireFill) wireFill.style.width = `${(progress * 100).toFixed(2)}%`;
-            if (wireNode) wireNode.style.left = `${(progress * 100).toFixed(2)}%`;
-            if (wireNumLeft) {
-                const activeIdx = Math.min(5, Math.max(1, Math.round(progress * 4) + 1));
-                wireNumLeft.textContent = String(activeIdx).padStart(2, '0');
+            function layout() {
+                if (window.innerWidth <= 768) {
+                    section.style.height = '';
+                    track.style.transform = '';
+                    return;
+                }
+                maxX = Math.max(0, track.scrollWidth - window.innerWidth);
+                section.style.height = (window.innerHeight + maxX) + 'px';
+                update();
             }
-        }
 
-        if (skillsSection) {
-            skillsSection.addEventListener('wheel', e => {
+            section.addEventListener('wheel', e => {
                 if (window.innerWidth > 768 && Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
-                    const rect = skillsSection.getBoundingClientRect();
+                    const rect = section.getBoundingClientRect();
                     if (rect.top <= 0 && rect.bottom >= window.innerHeight) {
                         e.preventDefault();
                         window.scrollBy(0, e.deltaX);
                     }
                 }
             }, { passive: false });
+
+            window.addEventListener('scroll', update, { passive: true });
+            window.addEventListener('resize', layout, { passive: true });
+            window.addEventListener('load', layout);
+            layout();
         }
 
-        window.addEventListener('scroll', updateSkillsScroll, { passive: true });
-        window.addEventListener('resize', layoutSkillsScroll, { passive: true });
-        window.addEventListener('load', layoutSkillsScroll);
-        layoutSkillsScroll();
+        initHorizontalScroll({
+            sectionId: 'skills',
+            trackId: 'skillsTrack',
+            wireFillId: 'wireFill',
+            wireNodeId: 'wireNode',
+            wireNumId: 'wireNumLeft',
+            totalCards: 5
+        });
+
+        initHorizontalScroll({
+            sectionId: 'leadership',
+            trackId: 'leadTrack',
+            wireFillId: 'leadWireFill',
+            wireNodeId: 'leadWireNode',
+            wireNumId: 'leadWireLeft',
+            totalCards: 4
+        });
 
         // Magnetic buttons
         document.querySelectorAll('.btn, .c-link').forEach(b => {
