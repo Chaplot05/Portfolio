@@ -107,17 +107,17 @@
 .about-left .about-point:hover .point-body,
 .about-left .about-point.active .point-body {
     border-color: var(--wine);
-    background: rgba(255, 241, 238, 0.86);
+    background: var(--wine);
     transform: translateX(-6px);
-    box-shadow: 0 12px 32px rgba(95, 5, 28, 0.14);
+    box-shadow: 0 14px 36px rgba(95, 5, 28, 0.28);
 }
 
 .about-right .about-point:hover .point-body,
 .about-right .about-point.active .point-body {
     border-color: var(--wine);
-    background: rgba(255, 241, 238, 0.86);
+    background: var(--wine);
     transform: translateX(6px);
-    box-shadow: 0 12px 32px rgba(95, 5, 28, 0.14);
+    box-shadow: 0 14px 36px rgba(95, 5, 28, 0.28);
 }
 
 .about-point p {
@@ -126,6 +126,12 @@
     color: var(--wine);
     line-height: 1.55;
     margin-bottom: 0;
+    transition: color 0.3s ease;
+}
+
+.about-point:hover p,
+.about-point.active p {
+    color: var(--blush);
 }
 
 /* ============================================================

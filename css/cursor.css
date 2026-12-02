@@ -1,146 +1,177 @@
 /* ============================================================
-   CURSOR — Liquid Reticle, Context Pill & Click Ripple
+   CURSOR — Olive Harry Potter Wand + Green Energy Spell Bursts
    ============================================================ */
 
 @media (hover: hover) and (pointer: fine) {
+
     body.has-custom-cursor,
     body.has-custom-cursor * {
         cursor: none !important;
     }
 }
 
+/* Soft Lumos Aura Follower (never opaque, never covers text) */
 .cursor-ring {
-    width: 36px;
-    height: 36px;
-    border: 1.5px solid rgba(154, 161, 66, 0.78);
+    width: 34px;
+    height: 34px;
+    border: 1px solid rgba(154, 161, 66, 0.38);
     border-radius: 50%;
     position: fixed;
     pointer-events: none;
     z-index: 99998;
-    display: flex;
-    align-items: center;
-    justify-content: center;
     transform: translate(-50%, -50%);
-    transition: width 0.32s var(--ease),
-                height 0.32s var(--ease),
-                padding 0.32s var(--ease),
-                background 0.28s ease,
-                border-color 0.28s ease,
-                opacity 0.25s ease,
-                box-shadow 0.28s ease;
-    box-shadow: 0 0 18px rgba(154, 161, 66, 0.15);
+    transition: width 0.28s var(--ease),
+        height 0.28s var(--ease),
+        background 0.25s ease,
+        border-color 0.25s ease,
+        opacity 0.25s ease,
+        box-shadow 0.25s ease;
     opacity: 0;
     will-change: left, top, transform;
 }
 
 .cursor-ring.visible {
-    opacity: 1;
+    opacity: 0.75;
 }
 
-.cursor-label {
-    font-family: var(--mono);
-    font-size: 0.64rem;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    color: var(--wine-dark);
-    white-space: nowrap;
-    opacity: 0;
-    transform: scale(0.8);
-    transition: opacity 0.2s ease, transform 0.25s var(--ease);
-}
-
-/* Link / Button Hover */
 .cursor-ring.hover {
-    width: 52px;
-    height: 52px;
+    width: 48px;
+    height: 48px;
     border-color: var(--olive-bright);
-    background: rgba(154, 161, 66, 0.18);
-    box-shadow: 0 0 24px rgba(154, 161, 66, 0.28);
-}
-
-/* Context Pill Morph */
-.cursor-ring.has-label {
-    width: auto;
-    min-width: 78px;
-    height: 32px;
-    padding: 0 14px;
-    border-radius: 999px;
-    background: var(--olive);
-    border-color: var(--olive);
-    box-shadow: 0 10px 28px rgba(20, 1, 6, 0.38);
-}
-
-.cursor-ring.has-label .cursor-label {
+    background: radial-gradient(circle, rgba(179, 187, 86, 0.24) 0%, rgba(154, 161, 66, 0.04) 70%, transparent 100%);
+    box-shadow: 0 0 22px rgba(154, 161, 66, 0.32);
     opacity: 1;
-    transform: scale(1);
 }
 
-/* Pressing down */
-.cursor-ring.clicking {
-    transform: translate(-50%, -50%) scale(0.85) !important;
-}
-
-/* Precision Diamond Dot */
+/* Olive Magic Wand Pointer (hotspot at wand tip 5px, 5px) */
 .cursor-dot {
-    width: 9px;
-    height: 9px;
-    background: var(--olive);
-    border: 1.5px solid var(--wine-dark);
-    border-radius: 2px;
+    width: 34px;
+    height: 34px;
     position: fixed;
     pointer-events: none;
     z-index: 99999;
-    transform: translate(-50%, -50%) rotate(45deg);
-    transition: transform 0.22s var(--ease), opacity 0.2s ease, background 0.2s ease;
+    transform-origin: 5px 5px;
+    transform: translate(-5px, -5px) rotate(0deg);
+    transition: opacity 0.2s ease, filter 0.2s ease;
     opacity: 0;
+    filter: drop-shadow(0 0 6px rgba(154, 161, 66, 0.55));
     will-change: left, top, transform;
+}
+
+.cursor-dot svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    overflow: visible;
 }
 
 .cursor-dot.visible {
     opacity: 1;
 }
 
-.cursor-dot.hidden-dot {
-    opacity: 0;
-    transform: translate(-50%, -50%) rotate(45deg) scale(0);
+.cursor-dot.casting {
+    filter: drop-shadow(0 0 14px rgba(179, 187, 86, 0.95));
 }
 
-.cursor-dot.clicking {
-    background: var(--blush);
-    transform: translate(-50%, -50%) rotate(135deg) scale(1.3);
+/* Twinkling Stardust Trail from Wand Tip */
+.cursor-trail {
+    position: fixed;
+    pointer-events: none;
+    z-index: 99996;
+    color: var(--olive-bright);
+    font-size: 9px;
+    line-height: 1;
+    transform: translate(-50%, -50%);
+    text-shadow: 0 0 8px rgba(179, 187, 86, 0.85);
+    animation: wandStardust 0.55s ease-out forwards;
 }
 
-/* Click Ripple */
+@keyframes wandStardust {
+    0% {
+        opacity: 0.9;
+        transform: translate(-50%, -50%) scale(1) rotate(0deg);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(-50%, calc(-50% + 10px)) scale(0.25) rotate(60deg);
+    }
+}
+
+/* Green Energy Shockwave on Click */
 .cursor-ripple {
     position: fixed;
-    width: 10px;
-    height: 10px;
-    border: 1.5px solid var(--olive);
+    width: 12px;
+    height: 12px;
+    border: 2px solid var(--olive-bright);
     border-radius: 50%;
     pointer-events: none;
     z-index: 99997;
     transform: translate(-50%, -50%);
-    animation: cursorRipple 0.5s var(--ease) forwards;
+    box-shadow: 0 0 18px rgba(179, 187, 86, 0.75), inset 0 0 10px rgba(154, 161, 66, 0.45);
+    animation: greenEnergyWave 0.58s var(--ease) forwards;
 }
 
-@keyframes cursorRipple {
+@keyframes greenEnergyWave {
     0% {
         width: 10px;
         height: 10px;
-        opacity: 0.9;
+        opacity: 0.95;
     }
+
     100% {
-        width: 56px;
-        height: 56px;
+        width: 68px;
+        height: 68px;
         opacity: 0;
     }
 }
 
-@media (hover: none), (pointer: coarse), (max-width: 768px) {
+/* Radial Green Energy Sparks on Click */
+.wand-spark {
+    position: fixed;
+    pointer-events: none;
+    z-index: 99997;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--olive-bright);
+    box-shadow: 0 0 10px var(--olive-bright), 0 0 18px var(--olive);
+    transform: translate(-50%, -50%);
+    animation: sparkBurst 0.62s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.wand-spark.star {
+    width: auto;
+    height: auto;
+    background: none;
+    box-shadow: none;
+    color: var(--olive-bright);
+    font-size: 11px;
+    line-height: 1;
+    text-shadow: 0 0 10px var(--olive-bright);
+}
+
+@keyframes sparkBurst {
+    0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1) rotate(0deg);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(0.2) rotate(var(--rot, 90deg));
+    }
+}
+
+@media (hover: none),
+(pointer: coarse),
+(max-width: 768px) {
+
     .cursor-ring,
     .cursor-dot,
-    .cursor-ripple {
+    .cursor-trail,
+    .cursor-ripple,
+    .wand-spark {
         display: none !important;
     }
 }

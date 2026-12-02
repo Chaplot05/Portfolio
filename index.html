@@ -39,8 +39,20 @@
     </div>
 
     <!-- CURSOR -->
-    <div class="cursor-ring" id="cursorRing"><span class="cursor-label" id="cursorLabel"></span></div>
-    <div class="cursor-dot" id="cursorDot"></div>
+    <div class="cursor-ring" id="cursorRing"></div>
+    <div class="cursor-dot" id="cursorDot" aria-hidden="true">
+        <svg viewBox="0 0 36 36" fill="none">
+            <!-- Carved Olive Wood Wand Shaft -->
+            <path d="M6.8 5.2 L32.2 29.8 C33.2 30.8 33.2 32.1 32.1 33.1 C31.1 34.1 29.8 34.1 28.8 33.1 L5.2 6.8 Z" fill="#9AA142" stroke="#2B020C" stroke-width="1.2" stroke-linejoin="round"/>
+            <!-- Elder-Wand Style Handle Rings -->
+            <path d="M19.2 21.2 L21.2 19.2" stroke="#2B020C" stroke-width="1.6" stroke-linecap="round"/>
+            <circle cx="24" cy="24" r="1.5" fill="#5F051C" stroke="#FFCFC5" stroke-width="0.7"/>
+            <circle cx="27.8" cy="27.8" r="1.7" fill="#5F051C" stroke="#FFCFC5" stroke-width="0.7"/>
+            <!-- Glowing Lumos Tip -->
+            <circle cx="5" cy="5" r="3.4" fill="#B3BB56" opacity="0.65"/>
+            <path d="M5 0.4 L6 3.9 L9.6 5 L6 6.1 L5 9.6 L4 6.1 L0.4 5 L4 3.9 Z" fill="#FFF1EE" stroke="#9AA142" stroke-width="0.7"/>
+        </svg>
+    </div>
 
     <!-- NAV -->
     <nav class="nav" id="nav">
@@ -522,118 +534,198 @@
                 </div>
             </div>
 
-            <!-- Product Teardowns -->
-            <h3 class="pt-sub-heading reveal">Product Teardowns</h3>
-            <div class="teardown-grid">
-                <div class="teardown-card reveal">
-                    <div class="td-icon">🚲</div>
-                    <h4 class="td-product">Swiggy’s Onboarding Flow</h4>
-                    <p class="td-insight">Swiggy reduces time-to-first-order by auto-detecting location and showing hyper-local restaurants within 3 taps. The genius is in what they <em>remove</em> — no sign-up wall before browsing.</p>
-                    <div class="td-takeaway"><strong>Key Insight:</strong> Reduce friction before value delivery. Let users experience the product before asking for commitment.</div>
+            <!-- Creative Product Portfolio Portal -->
+            <a href="product.html" class="pt-portal reveal">
+                <div class="pt-marquee" aria-hidden="true">
+                    <div class="pt-marquee-track">
+                        <span>✦ Product Teardowns</span>
+                        <span>✦ 0→1 PRDs</span>
+                        <span>✦ Case Studies</span>
+                        <span>✦ Feature Specs</span>
+                        <span>✦ Growth Loops</span>
+                        <span>✦ Product Teardowns</span>
+                        <span>✦ 0→1 PRDs</span>
+                        <span>✦ Case Studies</span>
+                        <span>✦ Feature Specs</span>
+                        <span>✦ Growth Loops</span>
+                    </div>
                 </div>
-                <div class="teardown-card reveal">
-                    <div class="td-icon">📝</div>
-                    <h4 class="td-product">Notion’s Pricing Strategy</h4>
-                    <p class="td-insight">Notion’s free tier is generous enough to create power users, but team collaboration is the wedge that drives upgrades. The pricing page itself is a masterclass in value anchoring.</p>
-                    <div class="td-takeaway"><strong>Key Insight:</strong> Free-to-paid conversion works best when the upgrade unlocks collaboration, not just features.</div>
+                <div class="pt-portal-body">
+                    <div class="pt-portal-copy">
+                        <span class="pt-portal-kicker">For more...</span>
+                        <h4 class="pt-portal-title">Step into the full <i>Product Portfolio.</i></h4>
+                        <p class="pt-portal-sub">Explore all my teardowns, 0→1 PRDs, PDFs, and product deep-dives in one interactive space.</p>
+                    </div>
+                    <div class="pt-portal-stage" aria-hidden="true">
+                        <div class="pt-deck">
+                            <div class="pt-mini-card c1">
+                                <span>PRD</span>
+                                <div class="pt-mini-lines"><i></i><i></i><i></i></div>
+                            </div>
+                            <div class="pt-mini-card c2">
+                                <span>UX</span>
+                                <div class="pt-mini-lines"><i></i><i></i><i></i></div>
+                            </div>
+                            <div class="pt-mini-card c3">
+                                <span>0→1</span>
+                                <div class="pt-mini-lines"><i></i><i></i><i></i></div>
+                            </div>
+                        </div>
+                        <div class="pt-orbit-cta">
+                            <svg class="pt-orbit-svg" viewBox="0 0 100 100">
+                                <defs>
+                                    <path id="ptOrbitPath" d="M 50,50 m -38,0 a 38,38 0 1,1 76,0 a 38,38 0 1,1 -76,0" />
+                                </defs>
+                                <text>
+                                    <textPath href="#ptOrbitPath">OPEN PORTFOLIO · EXPLORE · </textPath>
+                                </text>
+                            </svg>
+                            <div class="pt-orbit-arrow">↗</div>
+                        </div>
+                    </div>
                 </div>
-                <div class="teardown-card reveal">
-                    <div class="td-icon">💳</div>
-                    <h4 class="td-product">CRED’s Gamification Loop</h4>
-                    <p class="td-insight">CRED turns the boring act of bill payment into a dopamine hit — scratch cards, coins, and exclusive rewards. They’ve built a habit loop around a traditionally low-engagement action.</p>
-                    <div class="td-takeaway"><strong>Key Insight:</strong> Gamification works when the reward feels earned and the core action becomes the trigger for the next loop.</div>
-                </div>
-            </div>
+            </a>
         </div>
     </section>
 
-    <!-- ============ SKILLS ============ -->
-    <section class="section" id="skills">
-        <div class="container" style="text-align:center;">
-            <h2 class="sec-heading reveal" style="text-align:center;">What I <i>work with</i></h2>
-            <div class="sec-line reveal" style="margin:0 auto 40px;"></div>
+    <!-- ============ SKILLS (HORIZONTAL TOUCHPAD-SCROLL CARDS) ============ -->
+    <section class="skills-section" id="skills">
+        <div class="skills-sticky" id="skillsSticky">
+            <div class="skills-track" id="skillsTrack">
+                <!-- Left Intro -->
+                <div class="skills-intro">
+                    <span class="skills-kicker">Skills &amp; Stack (05)</span>
+                    <h2 class="sec-heading">What I <i>work with.</i></h2>
+                    <p class="skills-hint">Keep scrolling; it moves sideways →</p>
+                </div>
 
-            <div class="skills-categorized reveal">
-                <div class="skill-category">
-                    <div class="skill-cat-label">🎯 Product</div>
+                <!-- 01: Product Management -->
+                <div class="tech-box">
+                    <div>
+                        <div class="tech-card-top">
+                            <span class="tech-num">01</span>
+                            <span class="tech-meta-tag">Strategy &amp; Product</span>
+                        </div>
+                        <h3 class="tech-card-title">Product Management</h3>
+                    </div>
                     <div class="skill-cat-tags">
                         <span class="skill lit">User Research</span>
                         <span class="skill lit">PRDs</span>
-                        <span class="skill">Wireframing</span>
+                        <span class="skill lit">Product Strategy</span>
+                        <span class="skill">User Personas</span>
+                        <span class="skill">Competitive Analysis</span>
                         <span class="skill">Roadmapping</span>
                         <span class="skill">Prioritization</span>
                         <span class="skill">Product Analytics</span>
-                        <span class="skill">Competitive Analysis</span>
+                        <span class="skill">0→1 Product Building</span>
                     </div>
                 </div>
-                <div class="skill-category">
-                    <div class="skill-cat-label">🤖 AI / Tech</div>
+
+                <!-- 02: Languages -->
+                <div class="tech-box">
+                    <div>
+                        <div class="tech-card-top">
+                            <span class="tech-num">02</span>
+                            <span class="tech-meta-tag">Code</span>
+                        </div>
+                        <h3 class="tech-card-title">Languages</h3>
+                    </div>
                     <div class="skill-cat-tags">
                         <span class="skill lit">Python</span>
+                        <span class="skill">C</span>
+                        <span class="skill">C++</span>
+                        <span class="skill lit">SQL</span>
+                    </div>
+                </div>
+
+                <!-- 03: Data & Generative AI -->
+                <div class="tech-box">
+                    <div>
+                        <div class="tech-card-top">
+                            <span class="tech-num">03</span>
+                            <span class="tech-meta-tag">Intelligence</span>
+                        </div>
+                        <h3 class="tech-card-title">Data &amp; Generative AI</h3>
+                    </div>
+                    <div class="skill-cat-tags">
                         <span class="skill lit">Machine Learning</span>
-                        <span class="skill">Deep Learning</span>
-                        <span class="skill lit">Generative AI</span>
-                        <span class="skill">NLP</span>
-                        <span class="skill">Computer Vision</span>
-                        <span class="skill">LLM APIs</span>
-                        <span class="skill">Vector Databases</span>
-                    </div>
-                </div>
-                <div class="skill-category">
-                    <div class="skill-cat-label">📊 Analytics</div>
-                    <div class="skill-cat-tags">
+                        <span class="skill lit">Deep Learning</span>
                         <span class="skill">Statistical Modeling</span>
-                        <span class="skill">Plotly</span>
-                        <span class="skill">Data Visualization</span>
-                        <span class="skill">A/B Testing</span>
+                        <span class="skill">Time Series Analysis</span>
+                        <span class="skill">LLMs (Basics)</span>
+                        <span class="skill">Prompt Engineering</span>
+                        <span class="skill lit">RAG</span>
+                        <span class="skill">AI Tools</span>
                     </div>
                 </div>
-                <div class="skill-category">
-                    <div class="skill-cat-label">🛠️ Tools</div>
+
+                <!-- 04: Frameworks & Libraries -->
+                <div class="tech-box">
+                    <div>
+                        <div class="tech-card-top">
+                            <span class="tech-num">04</span>
+                            <span class="tech-meta-tag">ML &amp; APIs</span>
+                        </div>
+                        <h3 class="tech-card-title">Frameworks &amp; Libraries</h3>
+                    </div>
                     <div class="skill-cat-tags">
-                        <span class="skill">Figma</span>
-                        <span class="skill">Notion</span>
-                        <span class="skill">Git & GitHub</span>
-                        <span class="skill">Streamlit</span>
+                        <span class="skill lit">PyTorch</span>
+                        <span class="skill">TensorFlow</span>
+                        <span class="skill">Keras</span>
+                        <span class="skill">Scikit-learn</span>
+                        <span class="skill">NumPy</span>
+                        <span class="skill">Pandas</span>
+                        <span class="skill lit">Streamlit</span>
                         <span class="skill">FastAPI</span>
-                        <span class="skill">Docker</span>
-                        <span class="skill">REST APIs</span>
+                        <span class="skill">OpenCV</span>
+                    </div>
+                </div>
+
+                <!-- 05: Tools & Platforms -->
+                <div class="tech-box">
+                    <div>
+                        <div class="tech-card-top">
+                            <span class="tech-num">05</span>
+                            <span class="tech-meta-tag">Cloud &amp; Git</span>
+                        </div>
+                        <h3 class="tech-card-title">Tools &amp; Platforms</h3>
+                    </div>
+                    <div class="skill-cat-tags">
+                        <span class="skill lit">Git</span>
+                        <span class="skill lit">GitHub</span>
+                        <span class="skill">Jupyter</span>
+                        <span class="skill">Google Colab</span>
+                        <span class="skill">AWS (Basics)</span>
+                        <span class="skill">Azure (Basics)</span>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
 
-    <!-- ============ INTERESTS ============ -->
-    <section class="section" style="padding-top:0;">
-        <div class="container" style="text-align:center;">
-            <div class="interest-row reveal">
-                <div class="interest">
-                    <div class="interest-icon">♪</div>
-                    <div class="interest-name">Radio Jockey</div>
+            <!-- Bottom Progress Wire -->
+            <div class="skills-wire-bar" aria-hidden="true">
+                <span class="wire-num active" id="wireNumLeft">01</span>
+                <div class="wire-line">
+                    <div class="wire-fill" id="wireFill"></div>
+                    <div class="wire-node" id="wireNode"></div>
                 </div>
-                <div class="interest">
-                    <div class="interest-icon">◎</div>
-                    <div class="interest-name">Badminton</div>
-                </div>
-                <div class="interest">
-                    <div class="interest-icon">⚾</div>
-                    <div class="interest-name">Softball</div>
-                </div>
-                <div class="interest">
-                    <div class="interest-icon">✿</div>
-                    <div class="interest-name">Painting</div>
-                </div>
-                <div class="interest">
-                    <div class="interest-icon">★</div>
-                    <div class="interest-name">Entrepreneurship</div>
-                </div>
+                <span class="wire-num" id="wireNumRight">05</span>
             </div>
         </div>
     </section>
 
     <!-- ============ LEADERSHIP ============ -->
     <section class="section section-wine-deep" id="leadership">
+        <!-- Pinned Off-The-Track Polaroid on the far left margin -->
+        <div class="off-polaroid pinned-polaroid reveal" id="interests">
+            <div class="off-photo">
+                <div class="off-item"><span>♪</span> Radio Jockey</div>
+                <div class="off-item"><span>◎</span> Badminton</div>
+                <div class="off-item"><span>⚾</span> Softball</div>
+                <div class="off-item"><span>✿</span> Painting</div>
+                <div class="off-item"><span>★</span> Entrepreneurship</div>
+            </div>
+            <div class="off-caption">off the track</div>
+        </div>
         <div class="container">
             <h2 class="sec-heading reveal">Where I <i>lead & contribute</i></h2>
             <div class="sec-line reveal"></div>
@@ -723,10 +815,26 @@
             <svg id="vibeIconPlay" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
             <svg id="vibeIconPause" viewBox="0 0 24 24" style="display:none;"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
         </button>
-        <a href="https://open.spotify.com" target="_blank" class="spotify-pill" title="Open in Spotify">
+        <button type="button" class="spotify-pill" id="spotifyDrawerToggle" title="Open Spotify Player">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
             Spotify
-        </a>
+        </button>
+    </div>
+
+    <!-- EXPANDABLE SPOTIFY PLAYLIST DRAWER -->
+    <div class="spotify-drawer" id="spotifyDrawer">
+        <div class="spotify-drawer-head">
+            <span>Riddhi's Spotify</span>
+            <button type="button" class="spotify-close" id="spotifyDrawerClose" aria-label="Close">×</button>
+        </div>
+        <iframe class="spotify-embed-frame" id="spotifyEmbedFrame" style="display:none;" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Spotify Player"></iframe>
+        <div class="spotify-setup" id="spotifySetup">
+            <p>Paste any public Spotify Playlist, Album, or Track link to preview it right here:</p>
+            <div class="spotify-setup-row">
+                <input type="text" id="spotifyUrlInput" placeholder="https://open.spotify.com/playlist/..." />
+                <button type="button" id="spotifyUrlSave">Load</button>
+            </div>
+        </div>
     </div>
 
     <!-- AUDIO ELEMENT (Chill Royalty-Free Lo-Fi Stream) -->
@@ -774,16 +882,66 @@
         vibeToggleBtn.addEventListener('click', toggleVibe);
         vibeDisc.addEventListener('click', toggleVibe);
 
-        // Velocity-aware Morphing Cursor + Context Pills + Click Ripple
+        // Spotify Embed Drawer (paste your public Spotify playlist/track URL here to make it permanent for all visitors)
+        const DEFAULT_SPOTIFY_URL = '';
+        const SPOTIFY_STORAGE_KEY = 'rc_spotify_url_v1';
+        const spotifyDrawer = document.getElementById('spotifyDrawer');
+        const spotifyDrawerToggle = document.getElementById('spotifyDrawerToggle');
+        const spotifyDrawerClose = document.getElementById('spotifyDrawerClose');
+        const spotifyEmbedFrame = document.getElementById('spotifyEmbedFrame');
+        const spotifySetup = document.getElementById('spotifySetup');
+        const spotifyUrlInput = document.getElementById('spotifyUrlInput');
+        const spotifyUrlSave = document.getElementById('spotifyUrlSave');
+
+        function toSpotifyEmbedUrl(rawUrl) {
+            if (!rawUrl) return '';
+            const match = rawUrl.match(/open\.spotify\.com\/(?:intl-[a-z-]+\/)?(playlist|track|album|artist)\/([a-zA-Z0-9]+)/i);
+            if (!match) return '';
+            return `https://open.spotify.com/embed/${match[1].toLowerCase()}/${match[2]}?utm_source=generator&theme=0`;
+        }
+
+        function applySpotifyUrl(rawUrl) {
+            const embedUrl = toSpotifyEmbedUrl(rawUrl);
+            if (embedUrl) {
+                spotifyEmbedFrame.src = embedUrl;
+                spotifyEmbedFrame.style.display = 'block';
+                spotifySetup.style.display = 'none';
+            } else {
+                spotifyEmbedFrame.style.display = 'none';
+                spotifySetup.style.display = 'flex';
+            }
+        }
+
+        applySpotifyUrl(DEFAULT_SPOTIFY_URL || localStorage.getItem(SPOTIFY_STORAGE_KEY) || '');
+
+        if (spotifyDrawerToggle) {
+            spotifyDrawerToggle.addEventListener('click', () => spotifyDrawer.classList.toggle('open'));
+        }
+        if (spotifyDrawerClose) {
+            spotifyDrawerClose.addEventListener('click', () => spotifyDrawer.classList.remove('open'));
+        }
+        if (spotifyUrlSave) {
+            spotifyUrlSave.addEventListener('click', () => {
+                const val = spotifyUrlInput.value.trim();
+                if (toSpotifyEmbedUrl(val)) {
+                    localStorage.setItem(SPOTIFY_STORAGE_KEY, val);
+                    applySpotifyUrl(val);
+                }
+            });
+        }
+
+        // Olive Harry Potter Wand Cursor + Stardust Trail + Green Energy Burst on Click
         const ring = document.getElementById('cursorRing');
         const dot = document.getElementById('cursorDot');
-        const cursorLabel = document.getElementById('cursorLabel');
         const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
         if (isFinePointer && ring && dot) {
             let rx = window.innerWidth / 2, ry = window.innerHeight / 2;
             let dx = rx, dy = ry, mx = rx, my = ry;
             let cursorActive = false;
+            let flickAngle = 0;
+            let castOffset = 0;
+            let lastTrailTime = 0;
 
             document.addEventListener('mousemove', e => {
                 mx = e.clientX;
@@ -802,82 +960,82 @@
                 cursorActive = false;
             });
 
-            document.addEventListener('mousedown', e => {
-                ring.classList.add('clicking');
-                dot.classList.add('clicking');
+            function spawnGreenEnergy(x, y) {
                 const ripple = document.createElement('div');
                 ripple.className = 'cursor-ripple';
-                ripple.style.left = e.clientX + 'px';
-                ripple.style.top = e.clientY + 'px';
+                ripple.style.left = x + 'px';
+                ripple.style.top = y + 'px';
                 document.body.appendChild(ripple);
-                setTimeout(() => ripple.remove(), 500);
+                setTimeout(() => ripple.remove(), 600);
+
+                const sparkCount = 9;
+                for (let i = 0; i < sparkCount; i++) {
+                    const spark = document.createElement('div');
+                    const isStar = i % 2 === 0;
+                    spark.className = isStar ? 'wand-spark star' : 'wand-spark';
+                    if (isStar) spark.textContent = '✦';
+
+                    const angle = (Math.PI * 2 * i) / sparkCount + (Math.random() - 0.5) * 0.4;
+                    const dist = 24 + Math.random() * 28;
+                    spark.style.left = x + 'px';
+                    spark.style.top = y + 'px';
+                    spark.style.setProperty('--tx', `${(Math.cos(angle) * dist).toFixed(1)}px`);
+                    spark.style.setProperty('--ty', `${(Math.sin(angle) * dist).toFixed(1)}px`);
+                    spark.style.setProperty('--rot', `${Math.round((Math.random() - 0.5) * 180)}deg`);
+                    document.body.appendChild(spark);
+                    setTimeout(() => spark.remove(), 650);
+                }
+            }
+
+            document.addEventListener('mousedown', e => {
+                castOffset = -22;
+                dot.classList.add('casting');
+                spawnGreenEnergy(e.clientX, e.clientY);
             });
 
             document.addEventListener('mouseup', () => {
-                ring.classList.remove('clicking');
-                dot.classList.remove('clicking');
+                dot.classList.remove('casting');
             });
 
             function renderCursor() {
-                dx += (mx - dx) * 0.42;
-                dy += (my - dy) * 0.42;
+                const vxDot = mx - dx;
+                const vyDot = my - dy;
+                dx += vxDot * 0.5;
+                dy += vyDot * 0.5;
                 dot.style.left = dx + 'px';
                 dot.style.top = dy + 'px';
 
-                const vx = mx - rx;
-                const vy = my - ry;
-                rx += vx * 0.14;
-                ry += vy * 0.14;
+                // Smooth wrist flick + spell-cast recoil
+                const targetFlick = Math.max(-20, Math.min(20, (vxDot - vyDot) * 0.65));
+                flickAngle += (targetFlick - flickAngle) * 0.2;
+                castOffset *= 0.82;
+                dot.style.transform = `translate(-5px, -5px) rotate(${(flickAngle + castOffset).toFixed(1)}deg)`;
+
+                // Subtle olive stardust trail while waving the wand
+                const now = performance.now();
+                if (cursorActive && Math.hypot(vxDot, vyDot) > 9 && now - lastTrailTime > 48) {
+                    lastTrailTime = now;
+                    const trail = document.createElement('div');
+                    trail.className = 'cursor-trail';
+                    trail.textContent = Math.random() > 0.45 ? '✦' : '•';
+                    trail.style.left = dx + 'px';
+                    trail.style.top = dy + 'px';
+                    document.body.appendChild(trail);
+                    setTimeout(() => trail.remove(), 550);
+                }
+
+                rx += (mx - rx) * 0.16;
+                ry += (my - ry) * 0.16;
                 ring.style.left = rx + 'px';
                 ring.style.top = ry + 'px';
-
-                if (!ring.classList.contains('has-label') && !ring.classList.contains('clicking')) {
-                    const speed = Math.min(Math.hypot(vx, vy), 45);
-                    const stretch = 1 + (speed / 45) * 0.35;
-                    const squash = 1 - (speed / 45) * 0.18;
-                    const angle = Math.atan2(vy, vx) * (180 / Math.PI);
-                    ring.style.transform = `translate(-50%, -50%) rotate(${angle}deg) scale(${stretch}, ${squash})`;
-                } else if (!ring.classList.contains('clicking')) {
-                    ring.style.transform = 'translate(-50%, -50%)';
-                }
 
                 requestAnimationFrame(renderCursor);
             }
             renderCursor();
 
-            function setCursorLabel(text) {
-                if (text) {
-                    cursorLabel.textContent = text;
-                    ring.classList.add('has-label');
-                    ring.classList.remove('hover');
-                    dot.classList.add('hidden-dot');
-                } else {
-                    ring.classList.remove('has-label');
-                    dot.classList.remove('hidden-dot');
-                }
-            }
-
-            // Contextual pills on rich elements
-            const labelMap = [
-                { sel: '.bc-arrow', label: 'LIVE ↗' },
-                { sel: '.teardown-card', label: 'INSIGHT' },
-                { sel: '.vibe-player', label: 'VIBE ♪' },
-                { sel: '.btn-vault', label: 'EXPLORE ↗' },
-                { sel: '.c-link', label: 'CONNECT ↗' }
-            ];
-
-            labelMap.forEach(({ sel, label }) => {
-                document.querySelectorAll(sel).forEach(el => {
-                    el.addEventListener('mouseenter', () => setCursorLabel(label));
-                    el.addEventListener('mouseleave', () => setCursorLabel(''));
-                });
-            });
-
-            // Standard ring expand for links & buttons
-            document.querySelectorAll('a:not(.btn-vault):not(.c-link):not(.bc-arrow), button, .lead-card, .skill, .btn:not(.btn-vault), .pm-step, .skill-category, .cf-card, .path-card').forEach(el => {
-                el.addEventListener('mouseenter', () => {
-                    if (!ring.classList.contains('has-label')) ring.classList.add('hover');
-                });
+            // Clean Lumos glow aura on interactive elements (never blocks text)
+            document.querySelectorAll('a, button, .lead-card, .skill, .btn, .c-link, .teardown-card, .pm-step, .skill-category, .cf-card, .path-card, .about-point').forEach(el => {
+                el.addEventListener('mouseenter', () => ring.classList.add('hover'));
                 el.addEventListener('mouseleave', () => ring.classList.remove('hover'));
             });
         }
@@ -1032,22 +1190,58 @@
             });
         });
 
-        // Stagger skills
-        const sw = document.querySelector('.skills-categorized');
-        const so = new IntersectionObserver(entries => {
-            entries.forEach(e => {
-                if (e.isIntersecting) {
-                    e.target.querySelectorAll('.skill').forEach((s, i) => {
-                        s.style.opacity = '0';
-                        s.style.transform = 'translateY(14px)';
-                        s.style.transition = `all 0.4s ${i * 0.025}s cubic-bezier(0.16, 1, 0.3, 1)`;
-                        setTimeout(() => { s.style.opacity = '1'; s.style.transform = 'translateY(0)'; }, 30);
-                    });
-                    so.unobserve(e.target);
+        // Sticky Horizontal Scroll Tech Stack + Progress Wire
+        const skillsSection = document.getElementById('skills');
+        const skillsTrack = document.getElementById('skillsTrack');
+        const wireFill = document.getElementById('wireFill');
+        const wireNode = document.getElementById('wireNode');
+        const wireNumLeft = document.getElementById('wireNumLeft');
+        let skillsMaxX = 0;
+
+        function layoutSkillsScroll() {
+            if (!skillsSection || !skillsTrack) return;
+            if (window.innerWidth <= 768) {
+                skillsSection.style.height = '';
+                skillsTrack.style.transform = '';
+                return;
+            }
+            skillsMaxX = Math.max(0, skillsTrack.scrollWidth - window.innerWidth);
+            skillsSection.style.height = (window.innerHeight + skillsMaxX) + 'px';
+            updateSkillsScroll();
+        }
+
+        function updateSkillsScroll() {
+            if (!skillsSection || !skillsTrack || window.innerWidth <= 768) return;
+            const rect = skillsSection.getBoundingClientRect();
+            const traveled = Math.min(Math.max(-rect.top, 0), skillsMaxX);
+            const progress = skillsMaxX > 0 ? traveled / skillsMaxX : 0;
+
+            skillsTrack.style.transform = `translate3d(${-traveled.toFixed(1)}px, 0, 0)`;
+
+            if (wireFill) wireFill.style.width = `${(progress * 100).toFixed(2)}%`;
+            if (wireNode) wireNode.style.left = `${(progress * 100).toFixed(2)}%`;
+            if (wireNumLeft) {
+                const activeIdx = Math.min(5, Math.max(1, Math.round(progress * 4) + 1));
+                wireNumLeft.textContent = String(activeIdx).padStart(2, '0');
+            }
+        }
+
+        if (skillsSection) {
+            skillsSection.addEventListener('wheel', e => {
+                if (window.innerWidth > 768 && Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
+                    const rect = skillsSection.getBoundingClientRect();
+                    if (rect.top <= 0 && rect.bottom >= window.innerHeight) {
+                        e.preventDefault();
+                        window.scrollBy(0, e.deltaX);
+                    }
                 }
-            });
-        }, { threshold: 0.2 });
-        if (sw) so.observe(sw);
+            }, { passive: false });
+        }
+
+        window.addEventListener('scroll', updateSkillsScroll, { passive: true });
+        window.addEventListener('resize', layoutSkillsScroll, { passive: true });
+        window.addEventListener('load', layoutSkillsScroll);
+        layoutSkillsScroll();
 
         // Magnetic buttons
         document.querySelectorAll('.btn, .c-link').forEach(b => {

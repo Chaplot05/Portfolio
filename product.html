@@ -658,8 +658,17 @@
 
 <body>
     <!-- CURSOR -->
-    <div class="cursor-ring" id="cursorRing"><span class="cursor-label" id="cursorLabel"></span></div>
-    <div class="cursor-dot" id="cursorDot"></div>
+    <div class="cursor-ring" id="cursorRing"></div>
+    <div class="cursor-dot" id="cursorDot" aria-hidden="true">
+        <svg viewBox="0 0 36 36" fill="none">
+            <path d="M6.8 5.2 L32.2 29.8 C33.2 30.8 33.2 32.1 32.1 33.1 C31.1 34.1 29.8 34.1 28.8 33.1 L5.2 6.8 Z" fill="#9AA142" stroke="#2B020C" stroke-width="1.2" stroke-linejoin="round"/>
+            <path d="M19.2 21.2 L21.2 19.2" stroke="#2B020C" stroke-width="1.6" stroke-linecap="round"/>
+            <circle cx="24" cy="24" r="1.5" fill="#5F051C" stroke="#FFCFC5" stroke-width="0.7"/>
+            <circle cx="27.8" cy="27.8" r="1.7" fill="#5F051C" stroke="#FFCFC5" stroke-width="0.7"/>
+            <circle cx="5" cy="5" r="3.4" fill="#B3BB56" opacity="0.65"/>
+            <path d="M5 0.4 L6 3.9 L9.6 5 L6 6.1 L5 9.6 L4 6.1 L0.4 5 L4 3.9 Z" fill="#FFF1EE" stroke="#9AA142" stroke-width="0.7"/>
+        </svg>
+    </div>
 
     <!-- NAV -->
     <nav class="nav scrolled" id="nav">
@@ -877,26 +886,15 @@
         // ============================================================
         const ring = document.getElementById('cursorRing');
         const dot = document.getElementById('cursorDot');
-        const cursorLabel = document.getElementById('cursorLabel');
         const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-
-        function setCursorLabel(text) {
-            if (!isFinePointer || !ring || !dot) return;
-            if (text) {
-                cursorLabel.textContent = text;
-                ring.classList.add('has-label');
-                ring.classList.remove('hover');
-                dot.classList.add('hidden-dot');
-            } else {
-                ring.classList.remove('has-label');
-                dot.classList.remove('hidden-dot');
-            }
-        }
 
         if (isFinePointer && ring && dot) {
             let rx = window.innerWidth / 2, ry = window.innerHeight / 2;
             let dx = rx, dy = ry, mx = rx, my = ry;
             let cursorActive = false;
+            let flickAngle = 0;
+            let castOffset = 0;
+            let lastTrailTime = 0;
 
             document.addEventListener('mousemove', e => {
                 mx = e.clientX;
@@ -915,48 +913,81 @@
                 cursorActive = false;
             });
 
-            document.addEventListener('mousedown', e => {
-                ring.classList.add('clicking');
-                dot.classList.add('clicking');
+            function spawnGreenEnergy(x, y) {
                 const ripple = document.createElement('div');
                 ripple.className = 'cursor-ripple';
-                ripple.style.left = e.clientX + 'px';
-                ripple.style.top = e.clientY + 'px';
+                ripple.style.left = x + 'px';
+                ripple.style.top = y + 'px';
                 document.body.appendChild(ripple);
-                setTimeout(() => ripple.remove(), 500);
+                setTimeout(() => ripple.remove(), 600);
+
+                const sparkCount = 9;
+                for (let i = 0; i < sparkCount; i++) {
+                    const spark = document.createElement('div');
+                    const isStar = i % 2 === 0;
+                    spark.className = isStar ? 'wand-spark star' : 'wand-spark';
+                    if (isStar) spark.textContent = '✦';
+
+                    const angle = (Math.PI * 2 * i) / sparkCount + (Math.random() - 0.5) * 0.4;
+                    const dist = 24 + Math.random() * 28;
+                    spark.style.left = x + 'px';
+                    spark.style.top = y + 'px';
+                    spark.style.setProperty('--tx', `${(Math.cos(angle) * dist).toFixed(1)}px`);
+                    spark.style.setProperty('--ty', `${(Math.sin(angle) * dist).toFixed(1)}px`);
+                    spark.style.setProperty('--rot', `${Math.round((Math.random() - 0.5) * 180)}deg`);
+                    document.body.appendChild(spark);
+                    setTimeout(() => spark.remove(), 650);
+                }
+            }
+
+            document.addEventListener('mousedown', e => {
+                castOffset = -22;
+                dot.classList.add('casting');
+                spawnGreenEnergy(e.clientX, e.clientY);
             });
 
             document.addEventListener('mouseup', () => {
-                ring.classList.remove('clicking');
-                dot.classList.remove('clicking');
+                dot.classList.remove('casting');
             });
 
             function renderCursor() {
-                dx += (mx - dx) * 0.42;
-                dy += (my - dy) * 0.42;
+                const vxDot = mx - dx;
+                const vyDot = my - dy;
+                dx += vxDot * 0.5;
+                dy += vyDot * 0.5;
                 dot.style.left = dx + 'px';
                 dot.style.top = dy + 'px';
 
-                const vx = mx - rx;
-                const vy = my - ry;
-                rx += vx * 0.14;
-                ry += vy * 0.14;
+                const targetFlick = Math.max(-20, Math.min(20, (vxDot - vyDot) * 0.65));
+                flickAngle += (targetFlick - flickAngle) * 0.2;
+                castOffset *= 0.82;
+                dot.style.transform = `translate(-5px, -5px) rotate(${(flickAngle + castOffset).toFixed(1)}deg)`;
+
+                const now = performance.now();
+                if (cursorActive && Math.hypot(vxDot, vyDot) > 9 && now - lastTrailTime > 48) {
+                    lastTrailTime = now;
+                    const trail = document.createElement('div');
+                    trail.className = 'cursor-trail';
+                    trail.textContent = Math.random() > 0.45 ? '✦' : '•';
+                    trail.style.left = dx + 'px';
+                    trail.style.top = dy + 'px';
+                    document.body.appendChild(trail);
+                    setTimeout(() => trail.remove(), 550);
+                }
+
+                rx += (mx - rx) * 0.16;
+                ry += (my - ry) * 0.16;
                 ring.style.left = rx + 'px';
                 ring.style.top = ry + 'px';
-
-                if (!ring.classList.contains('has-label') && !ring.classList.contains('clicking')) {
-                    const speed = Math.min(Math.hypot(vx, vy), 45);
-                    const stretch = 1 + (speed / 45) * 0.35;
-                    const squash = 1 - (speed / 45) * 0.18;
-                    const angle = Math.atan2(vy, vx) * (180 / Math.PI);
-                    ring.style.transform = `translate(-50%, -50%) rotate(${angle}deg) scale(${stretch}, ${squash})`;
-                } else if (!ring.classList.contains('clicking')) {
-                    ring.style.transform = 'translate(-50%, -50%)';
-                }
 
                 requestAnimationFrame(renderCursor);
             }
             renderCursor();
+
+            document.querySelectorAll('a, button, .case-card').forEach(el => {
+                el.addEventListener('mouseenter', () => ring.classList.add('hover'));
+                el.addEventListener('mouseleave', () => ring.classList.remove('hover'));
+            });
         }
 
         const menuBtn = document.getElementById('menuBtn');
@@ -1117,9 +1148,11 @@
                 card.className = 'case-card';
                 card.addEventListener('click', () => openReader(item));
                 card.addEventListener('mouseenter', () => {
-                    if (!isAdmin) setCursorLabel('READ ↗');
+                    if (ring) ring.classList.add('hover');
                 });
-                card.addEventListener('mouseleave', () => setCursorLabel(''));
+                card.addEventListener('mouseleave', () => {
+                    if (ring) ring.classList.remove('hover');
+                });
 
                 const top = document.createElement('div');
 
@@ -1302,7 +1335,6 @@
             }
 
             readerModal.classList.add('open');
-            setCursorLabel('');
         }
 
         document.getElementById('closeReader').addEventListener('click', () => readerModal.classList.remove('open'));
