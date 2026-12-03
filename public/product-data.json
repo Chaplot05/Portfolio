@@ -14,7 +14,10 @@
         "Retention",
         "Teen Banking"
       ],
-      "externalUrl": "./uploads/Fampay.pdf",
+      "externalUrl": "https://drive.google.com/file/d/1JtTleCiFoeOtsB01XlvAdBSACUw-Dcw3/view?usp=sharing",
+      "secondaryUrl": "https://lnkd.in/p/gVSaqJtn",
+      "secondaryLabel": "LinkedIn Post",
+      "directOpen": true,
       "ctaLabel": "Open PDF"
     },
     {
@@ -30,7 +33,10 @@
         "Trust & UX",
         "Bharat Tech"
       ],
-      "externalUrl": "./uploads/meesho.pdf",
+      "externalUrl": "https://drive.google.com/file/d/1PmA8nYjTc22Sbjqd0A5JWcUdnwG5mCTM/view?usp=sharing",
+      "secondaryUrl": "https://lnkd.in/p/gcJV6S_H",
+      "secondaryLabel": "LinkedIn Post",
+      "directOpen": true,
       "ctaLabel": "Open PDF"
     },
     {

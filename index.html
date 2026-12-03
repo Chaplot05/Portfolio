@@ -21,6 +21,19 @@
     <link rel="stylesheet" href="css/product-thinking.css" />
     <link rel="stylesheet" href="css/music.css" />
     <link rel="stylesheet" href="css/footer.css" />
+    <script>
+        (function () {
+            if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+            const navEntry = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+            const isReload = navEntry && navEntry.type === 'reload';
+            if (isReload || !window.location.hash) {
+                if (isReload && window.location.hash) {
+                    history.replaceState(null, '', window.location.pathname + window.location.search);
+                }
+                window.__landAtTop = true;
+            }
+        })();
+    </script>
 </head>
 
 <body>
@@ -895,9 +908,20 @@
 
     <!-- ============ JAVASCRIPT ============ -->
     <script>
-        // Loader
+        // Loader + ensure reload lands on hero top
+        if (window.__landAtTop) {
+            window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+        }
         window.addEventListener('load', () => {
+            if (window.__landAtTop) {
+                window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+            }
             setTimeout(() => document.getElementById('loader').classList.add('hidden'), 950);
+        });
+        window.addEventListener('pageshow', () => {
+            if (window.__landAtTop) {
+                window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+            }
         });
 
         // Floating Vibe / Spotify Player

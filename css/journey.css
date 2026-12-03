@@ -8,7 +8,6 @@
     padding: 56px 0 84px;
     background: var(--blush);
     color: var(--wine);
-    border-top: 1px solid rgba(95, 5, 28, 0.12);
 }
 
 .quote-block q {
