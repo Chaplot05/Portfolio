@@ -1207,6 +1207,8 @@
                 const hit = document.elementFromPoint(lastPointerX, lastPointerY);
                 const hoveredPoint = hit ? hit.closest('.about-point') : null;
                 aboutPoints.forEach(p => p.classList.toggle('scroll-hover', p === hoveredPoint));
+                const hoveredCard = hit ? hit.closest('.cf-card') : null;
+                cfCards.forEach(c => c.classList.toggle('scroll-hover', c === hoveredCard));
                 if (ring) {
                     const interactive = hit ? hit.closest('a, button, .lead-card, .skill, .btn, .c-link, .teardown-card, .pm-step, .skill-category, .cf-card, .path-card, .about-point') : null;
                     ring.classList.toggle('hover', Boolean(interactive));
@@ -1237,6 +1239,7 @@
             document.addEventListener('mouseleave', () => {
                 hasPointerPos = false;
                 aboutPoints.forEach(p => p.classList.remove('scroll-hover'));
+                cfCards.forEach(c => c.classList.remove('scroll-hover'));
                 if (ring) ring.classList.remove('hover');
             });
 
