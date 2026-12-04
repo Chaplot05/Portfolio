@@ -40,6 +40,91 @@
       "ctaLabel": "Open PDF"
     },
     {
+      "id": "paytm-piggybanks-proposal",
+      "category": "proposal",
+      "badge": "Feature Proposal",
+      "title": "PiggyBanks in Paytm",
+      "summary": "Feature proposal for goal-based micro-savings PiggyBanks inside Paytm.",
+      "takeaway": "",
+      "body": "",
+      "tags": [
+        "Paytm",
+        "FinTech",
+        "Feature Proposal"
+      ],
+      "externalUrl": "https://app.notion.com/p/PiggyBanks-in-Paytm-42c6aa950fb2805fb6fac625b330b6aa?source=copy_link",
+      "directOpen": true,
+      "ctaLabel": "Open in Notion"
+    },
+    {
+      "id": "paytm-piggybanks-casestudy",
+      "category": "casestudy",
+      "badge": "Case Study",
+      "title": "PiggyBanks in Paytm — Product Case Study",
+      "summary": "End-to-end product case study for PiggyBanks in Paytm.",
+      "takeaway": "",
+      "body": "",
+      "tags": [
+        "Paytm",
+        "Case Study",
+        "Strategy"
+      ],
+      "externalUrl": "https://app.notion.com/p/Product-Case-Study-42c6aa950fb28005a000d433c2a6baaa?source=copy_link",
+      "directOpen": true,
+      "ctaLabel": "Open in Notion"
+    },
+    {
+      "id": "paytm-piggybanks-prd",
+      "category": "prd",
+      "badge": "PRD & Specs",
+      "title": "PiggyBanks in Paytm — PRD",
+      "summary": "Full Product Requirements Document for PiggyBanks in Paytm.",
+      "takeaway": "",
+      "body": "",
+      "tags": [
+        "Paytm",
+        "PRD",
+        "Specifications"
+      ],
+      "externalUrl": "https://app.notion.com/p/PRD-42c6aa950fb28020a030e212f592e997?source=copy_link",
+      "directOpen": true,
+      "ctaLabel": "Open in Notion"
+    },
+    {
+      "id": "paytm-piggybanks-metrics",
+      "category": "metrics",
+      "badge": "Product Metrics",
+      "title": "PiggyBanks in Paytm — Product Metrics",
+      "summary": "North Star metric, funnel tracking, and success KPIs for PiggyBanks in Paytm.",
+      "takeaway": "",
+      "body": "",
+      "tags": [
+        "Paytm",
+        "KPIs",
+        "Analytics"
+      ],
+      "externalUrl": "https://app.notion.com/p/Product-Metrics-42c6aa950fb280a2a7bfecf189282aad?source=copy_link",
+      "directOpen": true,
+      "ctaLabel": "Open in Notion"
+    },
+    {
+      "id": "paytm-piggybanks-research",
+      "category": "research",
+      "badge": "User Research",
+      "title": "PiggyBanks in Paytm — User Research & Discovery",
+      "summary": "User discovery interviews, insights, and behavioral findings behind PiggyBanks in Paytm.",
+      "takeaway": "",
+      "body": "",
+      "tags": [
+        "Paytm",
+        "Discovery",
+        "User Research"
+      ],
+      "externalUrl": "https://app.notion.com/p/User-Research-Discovery-42c6aa950fb28072ab03fd8b62649162?source=copy_link",
+      "directOpen": true,
+      "ctaLabel": "Open in Notion"
+    },
+    {
       "id": "coredump-prd",
       "category": "prd",
       "badge": "PRD & Architecture",
